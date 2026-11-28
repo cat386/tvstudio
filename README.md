@@ -340,7 +340,7 @@ cargo run --bin tvs-import -- --examples ../tvision-rs examples
 | `formextract` | диалоги из кода → формы (интерпретатор подмножества Rust) |
 | `lsp` | клиент Language Server Protocol (rust-analyzer, crates-lsp) |
 | `words` | словарь проекта для подсказок без сервера LSP |
-| `ide` | `Ide`, `AppHandler`; `ide/menu` — меню и строка состояния; glue — `project`, `forms`, `app_model`, `commands`, `windows`, `lifecycle`, `ui`, `build`, `git`, `lsp` |
+| `ide` | `Ide`, `AppHandler`; `state`, `handler`, `paths`, `menu`; glue-каталоги — `commands`, `git`, `lsp`, `project`, `build`, плюс `forms`, `windows`, … |
 | `debug` | отладка после сборки (rust-lldb / gdb) |
 | `git` | вызов Git, merge/rebase, блоки patch (`git/hunks`) |
 

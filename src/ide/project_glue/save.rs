@@ -1,0 +1,44 @@
+//! Сохранение открытых окон и проекта.
+
+use super::imports::*;
+
+impl Ide {
+    pub(in crate::ide) fn dirty_windows(app: &Program) -> bool {
+        let code =
+            Self::windows::<CodeWindow>(app).into_iter().any(|id| app.find::<CodeWindow>(id).map(|w| w.editor().fe.editor.modified).unwrap_or(false));
+        let forms =
+            Self::windows::<DesignWindow>(app).into_iter().any(|id| app.find::<DesignWindow>(id).map(|w| w.doc.borrow().modified).unwrap_or(false));
+        code || forms
+    }
+
+    pub fn save_all(&mut self, app: &mut Program) -> Vec<String> {
+        let mut errs = Vec::new();
+        for id in Self::windows::<CodeWindow>(app) {
+            if let Some(w) = app.find_mut::<CodeWindow>(id) {
+                if w.editor().fe.editor.modified {
+                    w.editor_mut().format_now();
+                }
+                let fe = &mut w.editor_mut().fe;
+                if fe.editor.modified && !fe.file_name.as_os_str().is_empty() && !fe.save_file() {
+                    errs.push(fe.last_error.take().unwrap_or_default());
+                }
+            }
+        }
+        for id in Self::windows::<DesignWindow>(app) {
+            if let Some(w) = app.find::<DesignWindow>(id) {
+                let mut d = w.doc.borrow_mut();
+                if d.modified {
+                    if let Err(e) = d.save() {
+                        errs.push(e);
+                    }
+                }
+            }
+        }
+        if let Some(p) = &self.project {
+            if let Err(e) = p.save() {
+                errs.push(e);
+            }
+        }
+        errs
+    }
+}
