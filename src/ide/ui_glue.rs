@@ -4,17 +4,18 @@ use tvision::{cm, mf, HelpWindow, Program, Rect};
 
 use super::*;
 use crate::codeedit::CodeWindow;
-use crate::dialogs::{self, message_box_rect};
+use crate::dialogs;
 
 impl Ide {
     pub(super) fn about(app: &mut Program) {
-        message_box_rect(
-            app,
-            Rect::new(0, 0, 58, 13),
-            "\x03TV Studio 0.1\n\n\x03Среда визуальной разработки\n\x03текстовых приложений на tvision-rs\n\n\x03Формы • модель приложения • код на Rust\n\x03редактор • сборка cargo",
-            mf::INFORMATION | mf::OK_BUTTON,
-            true,
+        let text = format!(
+            "\x03TV Studio {}\n\n\x03Среда визуальной разработки\n\x03текстовых приложений на tvision-rs\n\n\x03Формы • модель приложения • код на Rust\n\x03редактор • сборка cargo",
+            env!("CARGO_PKG_VERSION")
         );
+        // Заголовок «О TV Studio», как у пункта меню, а не общий «Информация».
+        let mut d = dialogs::build_message_box(Rect::new(0, 0, 58, 13), &text, mf::INFORMATION | mf::OK_BUTTON);
+        d.win.title = "О TV Studio".into();
+        dialogs::exec(app, d);
     }
 
     pub(super) fn show_help(&mut self, app: &mut Program, ctx: u16) {

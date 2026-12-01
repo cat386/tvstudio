@@ -3,11 +3,11 @@
 use tvision::{bf, cm, mf, Button, Dialog, ListBox, Program, Rect, StaticText};
 
 use super::*;
-use crate::codeedit::CodeWindow;
 use crate::builder::{build_dialog, describe_data};
+use crate::codeedit::CodeWindow;
 use crate::designer::{DesignWindow, FormDoc};
 use crate::dialogs::{self, message_box_rect};
-use crate::model::{Form, is_ident};
+use crate::model::{is_ident, Form};
 
 const BUILTIN_NAME: &[(u16, &str)] = &[(cm::OK, "cm::OK"), (cm::CANCEL, "cm::CANCEL"), (cm::YES, "cm::YES"), (cm::NO, "cm::NO")];
 

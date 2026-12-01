@@ -22,7 +22,7 @@ impl StartPage {
         win.add(Button::new(Rect::new(3, 4, 24, 6), "~Н~овый проект", CM_NEW_PROJECT, bf::DEFAULT));
         win.add(Button::new(Rect::new(26, 4, 47, 6), "~О~ткрыть проект", CM_OPEN_PROJECT, bf::NORMAL));
         win.add(Button::new(Rect::new(49, 4, 72, 6), "~К~лонировать", CM_GIT_CLONE, bf::NORMAL));
-        win.add(StaticText::new(Rect::new(3, 8, 73, 9), "Недавние проекты — Enter: открыть; F4: полный путь"));
+        win.add(StaticText::new(Rect::new(3, 8, 73, 9), "Недавние проекты (Enter — открыть, F4 — полный путь)"));
         let scroll = win.add(ScrollBar::new(Rect::new(72, 9, 73, 16)));
         let mut list = ListBox::new(Rect::new(3, 9, 72, 16), 1, Some(scroll));
         list.set_items(if recent.is_empty() {

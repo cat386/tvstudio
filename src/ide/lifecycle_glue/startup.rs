@@ -9,10 +9,6 @@ impl Ide {
         MenuClock::install(app);
         let diag_hint = self.lsp_state.hint.clone();
         let hint: Box<dyn Fn(u16) -> String> = Box::new(move |ctx| match ctx {
-            HC_DESIGNER => String::new(),
-            HC_PALETTE => "Enter — добавить на форму".into(),
-            HC_PROJECT => "Enter — открыть".into(),
-            HC_MESSAGES => "Enter — к месту ошибки".into(),
             HC_EDITOR => diag_hint.borrow().clone(),
             _ => String::new(),
         });

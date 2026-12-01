@@ -28,7 +28,8 @@ impl Ide {
                 self.start_git(app, dir, "Чтение статуса", |git| Ok(status(git.snapshot()?, "")));
             }
             CM_GIT_CONFIG => {
-                if let Some(path) = input_box(app, "Настройка Git", "Команда или путь к git:", &self.cfg.git, 1024).filter(|s| !s.trim().is_empty())
+                if let Some(path) = input_box(app, "Git — путь к программе", "~К~оманда или путь к git", &self.cfg.git, 1024, "Со~х~ранить")
+                    .filter(|s| !s.trim().is_empty())
                 {
                     self.start_git(app, dir, "Проверка Git", move |git| {
                         let version = Git { executable: &path, ..git }.version()?;
@@ -37,7 +38,8 @@ impl Ide {
                 }
             }
             CM_GIT_INIT => {
-                if let Some(branch) = input_box(app, "Создать репозиторий", "Имя начальной ветки:", "main", 200).filter(|s| !s.trim().is_empty())
+                if let Some(branch) =
+                    input_box(app, "Git — новый репозиторий", "~И~мя начальной ветки", "main", 200, "~С~оздать").filter(|s| !s.trim().is_empty())
                 {
                     self.git.panel(app);
                     self.start_git(app, dir, "Создание репозитория", move |git| {
@@ -75,7 +77,8 @@ impl Ide {
             }
             CM_GIT_NEW_BRANCH => {
                 if self.git_worktree_ready(app) {
-                    if let Some(name) = input_box(app, "Новая ветка Git", "Имя ветки:", "", 200).filter(|s| !s.trim().is_empty()) {
+                    if let Some(name) = input_box(app, "Git — новая ветка", "~И~мя ветки", "", 200, "~С~оздать").filter(|s| !s.trim().is_empty())
+                    {
                         let result = Git { executable: &self.cfg.git, cwd: &dir }.switch_branch(Switch::Create(name.trim()));
                         self.git_worktree_done(app, result, "Новая ветка создана и открыта.");
                     }
@@ -115,7 +118,7 @@ impl Ide {
             }
             CM_GIT_CONTINUE => {
                 if self.git_worktree_ready(app) {
-                    self.start_git(app, dir, "Продолжение Git", |git| {
+                    self.start_git(app, dir, "Продолжение merge/rebase", |git| {
                         Ok(Outcome::Worktree(Box::new(git.operation_continue()?), "Операция продолжена.".into()))
                     })
                 }
@@ -155,7 +158,7 @@ impl Ide {
                 if Self::dirty_windows(app) {
                     self.say(app, "Git: есть несохранённые окна. В коммит попадёт текущее содержимое индекса.");
                 }
-                if let Some(message) = input_box(app, "Коммит из индекса", "Сообщение:", "", 1024).filter(|s| !s.trim().is_empty())
+                if let Some(message) = input_box(app, "Git — коммит из индекса", "~С~ообщение", "", 1024, "~К~оммит").filter(|s| !s.trim().is_empty())
                 {
                     self.start_git(app, dir, "Коммит", move |git| {
                         let output = git.commit(&message)?;
@@ -165,9 +168,10 @@ impl Ide {
             }
             CM_GIT_IDENTITY_LOCAL | CM_GIT_IDENTITY_GLOBAL => {
                 let local = command == CM_GIT_IDENTITY_LOCAL;
-                let title = if local { "Автор для репозитория" } else { "Автор Git глобально" };
-                if let Some(name) = input_box(app, title, "Имя автора:", "", 250).filter(|s| !s.trim().is_empty()) {
-                    if let Some(email) = input_box(app, title, "Email автора:", "", 250).filter(|s| !s.trim().is_empty()) {
+                let title = if local { "Git — автор в репозитории" } else { "Git — автор (глобально)" };
+                if let Some(name) = input_box(app, title, "~И~мя автора", "", 250, "~Д~алее").filter(|s| !s.trim().is_empty()) {
+                    if let Some(email) = input_box(app, title, "~E~mail автора", "", 250, "Со~х~ранить").filter(|s| !s.trim().is_empty())
+                    {
                         self.start_git(app, dir, "Настройка автора", move |git| {
                             git.identity(local, &name, &email).map(Outcome::Message)
                         });
@@ -175,7 +179,7 @@ impl Ide {
                 }
             }
             CM_GIT_ORIGIN => {
-                if let Some(url) = git_url(app, "Добавить origin") {
+                if let Some(url) = git_url(app, "Git — добавить origin") {
                     self.start_git(app, dir, "Настройка origin", move |git| git.add_origin(&url).map(Outcome::Message));
                 }
             }

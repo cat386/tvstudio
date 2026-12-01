@@ -572,8 +572,8 @@ impl FormClass {
     /// Подпись для пользователя.
     pub fn title(self) -> &'static str {
         match self {
-            FormClass::Dialog => "Dialog (модальный диалог)",
-            FormClass::Window => "Window (немодальное окно)",
+            FormClass::Dialog => "Диалог (Dialog, модальный)",
+            FormClass::Window => "Окно (Window, немодальное)",
         }
     }
 }

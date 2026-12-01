@@ -28,18 +28,22 @@ fn git_actions_fit_above_messages_and_empty_status_is_explicit() {
         let mut panel = Panel::open(&mut app);
         let window = app.find::<Window>(panel.window).unwrap();
         assert!(window.group.vs.origin.y + window.group.vs.size.y <= top);
-        panel.set(&mut app, Snapshot {
-            root: PathBuf::new(),
-            branch: "main".into(),
-            upstream: String::new(),
-            changes: vec![],
-            initial: false,
-            repo_state: crate::git::RepoState::Normal,
-        });
+        panel.set(
+            &mut app,
+            Snapshot {
+                root: PathBuf::new(),
+                branch: "main".into(),
+                upstream: String::new(),
+                changes: vec![],
+                initial: false,
+                repo_state: crate::git::RepoState::Normal,
+            },
+        );
         app.focus(messages); // Даже поверх активной панели окно сообщений не закрывает кнопки.
         app.redraw();
         let text = app.screen_text();
-        for label in ["Нет изменений", "Фильтр", "Открыть", "В индекс", "Из индекса", "Блоки", "Коммит", "Ветка"] {
+        for label in ["Нет изменений", "Фильтр", "Открыть", "В индекс", "Из индекса", "Блоки", "Коммит", "Ветка"]
+        {
             assert!(text.contains(label), "{label}: {text}");
         }
         assert!(panel.selected(&app).is_none());
@@ -68,16 +72,10 @@ fn git_status_labels_distinguish_staged_worktree_and_conflicts() {
 
 #[test]
 fn git_filter_hides_untracked_from_staged_list() {
-    let changes = vec![
+    let changes = [
         Change { path: "new.txt".into(), index: '?', worktree: '?', unmerged: false },
         Change { path: "src/a.rs".into(), index: 'M', worktree: '.', unmerged: false },
     ];
-    assert_eq!(
-        changes.iter().filter(|c| filter_matches(StatusFilter::Staged, c)).count(),
-        1
-    );
-    assert_eq!(
-        changes.iter().filter(|c| filter_matches(StatusFilter::Untracked, c)).count(),
-        1
-    );
+    assert_eq!(changes.iter().filter(|c| filter_matches(StatusFilter::Staged, c)).count(), 1);
+    assert_eq!(changes.iter().filter(|c| filter_matches(StatusFilter::Untracked, c)).count(), 1);
 }

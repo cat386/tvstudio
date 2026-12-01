@@ -3,7 +3,7 @@
 use super::imports::*;
 
 impl Ide {
-    pub(in crate::ide::commands_glue) fn command_files(&mut self, app: &mut Program, c: u16, info: &Info) -> bool {
+    pub(in crate::ide::commands_glue) fn command_files(&mut self, app: &mut Program, c: u16, _info: &Info) -> bool {
         match c {
             cm::NEW => {
                 self.open_file(app, Path::new(""), None);
@@ -50,7 +50,7 @@ impl Ide {
             }
             CM_GOTO => {
                 let Some(id) = Self::current_window(app).filter(|&id| app.find::<CodeWindow>(id).is_some()) else { return true };
-                if let Some(s) = input_box(app, "Перейти к строке", "~Н~омер строки", "", 10) {
+                if let Some(s) = input_box(app, "Перейти к строке", "~Н~омер строки", "", 10, "~П~ерейти") {
                     if let Ok(n) = s.trim().parse::<usize>() {
                         if let Some(w) = app.find_mut::<CodeWindow>(id) {
                             w.goto(n.max(1), 1);

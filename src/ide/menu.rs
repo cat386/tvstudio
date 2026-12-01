@@ -71,7 +71,7 @@ pub fn menu_bar() -> Menu {
                 .command(CM_FIND_REFS)
                 .command(CM_NAV_BACK)
                 .command(CM_CODE_ACTIONS)
-                .submenu("Серверы ~я~зыка", Menu::new().item("~Д~иагностика", CM_DIAGNOSTICS).item("~П~ерезапустить серверы", CM_LSP_RESTART))
+                .submenu("С~е~рверы LSP", Menu::new().item("~Д~иагностика", CM_DIAGNOSTICS).item("~П~ерезапустить серверы", CM_LSP_RESTART))
                 .separator()
                 .command(CM_NEXT_ERR)
                 .command(CM_PREV_ERR),
@@ -121,7 +121,7 @@ pub fn menu_bar() -> Menu {
                 .command(CM_DEBUG)
                 .item("Параметры с~б~орки...", CM_BUILD_OPTS)
                 .item("~Т~есты", CM_TEST)
-                .item("~О~чистить сборку", CM_CLEAN)
+                .item("О~ч~истить сборку", CM_CLEAN)
                 .separator()
                 .command(CM_SHOW_PROBLEMS)
                 .separator()
@@ -170,7 +170,25 @@ pub fn status_line() -> Vec<StatusDef> {
         v.extend(hidden());
         v
     };
+    // Окна-инструменты: действие Enter первым, дальше — обычный набор.
+    let tool = |ctx: u16, enter: &str| {
+        StatusDef::range(
+            ctx,
+            ctx,
+            with(vec![
+                hint_item(&format!("~Enter~ {enter}")),
+                StatusItem::new("~F1~ Справка", kb::F1, cm::HELP),
+                StatusItem::new("~F9~ Собрать", kb::f(9), CM_BUILD),
+                StatusItem::new("~Ctrl+F9~ Запустить", kb::ctrl_f(9), CM_RUN),
+                StatusItem::new("~F10~ Меню", kb::F10, cm::MENU),
+                StatusItem::new("~Alt+X~ Выход", kb::ALT_X, cm::QUIT),
+            ]),
+        )
+    };
     vec![
+        tool(HC_PALETTE, "Добавить на форму"),
+        tool(HC_PROJECT, "Открыть"),
+        tool(HC_MESSAGES, "К месту ошибки"),
         StatusDef::range(
             HC_DESIGNER,
             HC_DESIGNER,
@@ -209,7 +227,7 @@ pub fn status_line() -> Vec<StatusDef> {
             HC_PROBLEMS,
             HC_PROBLEMS,
             with(vec![
-                hint_item("~Enter~ К месту"),
+                hint_item("~Enter~ К месту ошибки"),
                 hint_item("~Tab~ Фильтр"),
                 StatusItem::new("~F9~ Собрать", kb::f(9), CM_BUILD),
                 StatusItem::new("~Alt+F9~ Проверить", kb::alt_f(9), CM_CHECK),

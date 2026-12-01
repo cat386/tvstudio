@@ -48,6 +48,7 @@ impl Ide {
         let finished = job.finished;
         let what = job.what.clone();
         let after = job.after;
+        let stopped = job.stopped();
         let secs = job.started.elapsed().as_secs_f32();
         let mut code_done = None;
         for m in msgs {
@@ -70,11 +71,16 @@ impl Ide {
         self.job = None;
         let code = code_done.flatten();
         let (errs, warns) = self.msgs(app).counts();
-        let ok = code == Some(0);
-        self.say(
-            app,
-            &format!("— {} {} за {:.1} с: ошибок {}, предупреждений {}", what, if ok { "завершена" } else { "не удалась" }, secs, errs, warns),
-        );
+        let ok = code == Some(0) && !stopped;
+        // «Сборка», «Тесты», «Очистка» — разного рода, поэтому итог отдельным словом.
+        let result = if ok {
+            "успешно"
+        } else if stopped {
+            "остановлено"
+        } else {
+            "с ошибками"
+        };
+        self.say(app, &format!("— {what}: {result} за {secs:.1} с (ошибок {errs}, предупреждений {warns})"));
         self.update_marks(app);
         if !ok && errs > 0 {
             if let Some(id) = self.messages {

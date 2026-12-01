@@ -161,10 +161,7 @@ fn shell_join(args: &[String]) -> String {
 }
 
 fn pause_return(code: Option<i32>) -> Option<i32> {
-    println!(
-        "\n— Сеанс отладки завершён (код {}). Нажмите Enter, чтобы вернуться в TV Studio…",
-        code.map(|c| c.to_string()).unwrap_or("?".into())
-    );
+    println!("\n— Сеанс отладки завершён (код {}). Нажмите Enter, чтобы вернуться в TV Studio…", code.map(|c| c.to_string()).unwrap_or("?".into()));
     let mut s = String::new();
     let _ = std::io::stdin().read_line(&mut s);
     code
@@ -189,23 +186,14 @@ pub fn debug_foreground(
                 cmd.arg("--");
                 cmd.args(prog_args);
             }
-            cmd.current_dir(workspace)
-                .status()
-                .map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?
+            cmd.current_dir(workspace).status().map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?
         }
         DebuggerKind::Lldb | DebuggerKind::Gdb => {
             let bin = binary_path(workspace, opts, file).ok_or_else(|| {
-                format!(
-                    "не найден исполняемый файл в {} — сначала соберите проект (F9)",
-                    target_exe_dir(workspace, opts).display()
-                )
+                format!("не найден исполняемый файл в {} — сначала соберите проект (F9)", target_exe_dir(workspace, opts).display())
             })?;
-            if dbg.kind == DebuggerKind::Lldb {
-                run_lldb(&dbg.program, &bin, prog_args)
-            } else {
-                run_gdb(&dbg.program, &bin, prog_args)
-            }
-            .map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?
+            if dbg.kind == DebuggerKind::Lldb { run_lldb(&dbg.program, &bin, prog_args) } else { run_gdb(&dbg.program, &bin, prog_args) }
+                .map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?
         }
     };
     Ok(pause_return(st.code()))

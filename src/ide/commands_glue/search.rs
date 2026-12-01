@@ -5,7 +5,7 @@ use super::imports::*;
 impl Ide {
     pub(in crate::ide::commands_glue) fn find_in_files(&mut self, app: &mut Program) {
         let Some(dir) = self.base_dir() else { return };
-        let Some(what) = input_box(app, "Найти в файлах", "~Т~екст", "", 128) else { return };
+        let Some(what) = input_box(app, "Найти в файлах", "~Т~екст", "", 128, "~Н~айти") else { return };
         if what.is_empty() {
             return;
         }

@@ -36,7 +36,6 @@ impl Ide {
             CM_STOP => {
                 if let Some(j) = &self.job {
                     j.kill();
-                    self.say(app, "— Остановлено.");
                 }
                 true
             }

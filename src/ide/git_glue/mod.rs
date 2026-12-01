@@ -1,11 +1,9 @@
 //! Связь Git с проектом TV Studio, окнами и очередью событий IDE.
 
 use super::*;
-use crate::codeedit::CodeWindow;
-use crate::designer::DesignWindow;
-use crate::git::{self, Branch, Change, Commit, Git, Snapshot, Switch, WorktreeUpdate};
-use crate::git_ui::{self, Panel};
-use std::sync::mpsc::{Receiver, TryRecvError};
+use crate::git::{self, Branch, Change, Commit, Snapshot, WorktreeUpdate};
+use crate::git_ui::Panel;
+use std::sync::mpsc::Receiver;
 
 pub(super) fn menu() -> Menu {
     Menu::new()
@@ -22,11 +20,11 @@ pub(super) fn menu() -> Menu {
         .item("Добавить ~o~rigin...", CM_GIT_ORIGIN)
         .item("Получить сс~ы~лки (fetch)", CM_GIT_FETCH)
         .item("~О~бновить ветку (pull)", CM_GIT_PULL)
-        .item("Pull с ~с~лиянием…", CM_GIT_PULL_MERGE)
+        .item("~P~ull со слиянием...", CM_GIT_PULL_MERGE)
         .item("Слить с ~u~pstream", CM_GIT_MERGE_UPSTREAM)
         .item("R~e~base на upstream", CM_GIT_REBASE_UPSTREAM)
-        .item("Пр~о~должить merge/rebase", CM_GIT_CONTINUE)
-        .item("~О~тменить merge/rebase", CM_GIT_ABORT)
+        .item("~П~родолжить merge/rebase", CM_GIT_CONTINUE)
+        .item("От~м~енить merge/rebase", CM_GIT_ABORT)
         .item("О~т~править ветку (push)...", CM_GIT_PUSH)
 }
 
@@ -75,7 +73,6 @@ impl State {
     }
 }
 
-
 mod clone;
 mod dispatch;
 mod imports;
@@ -88,14 +85,18 @@ pub(in crate::ide::git_glue) fn status(snapshot: Snapshot, message: &str) -> Out
 }
 
 pub(in crate::ide::git_glue) fn git_url(app: &mut Program, title: &str) -> Option<String> {
-    let url = input_box(app, title, "URL или путь:", "", 1024)?;
+    let url = crate::dialogs::input_box(app, title, "~U~RL или путь", "", 1024, "~Д~обавить")?;
     let url = url.trim();
     if url.is_empty() {
         return None;
     }
     if let Some(address) = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")) {
         if address.split('/').next().is_some_and(|authority| authority.contains('@')) {
-            message_box(app, "Введите URL без учётных данных. Для HTTPS Git использует credential helper.", mf::ERROR | mf::OK_BUTTON);
+            crate::dialogs::message_box(
+                app,
+                "Введите URL без учётных данных. Для HTTPS Git использует credential helper.",
+                mf::ERROR | mf::OK_BUTTON,
+            );
             return None;
         }
     }

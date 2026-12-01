@@ -75,12 +75,8 @@ impl Ide {
             Ok(Outcome::History(dir, commits)) => {
                 if commits.is_empty() {
                     self.say(app, "Git: в текущей ветке ещё нет коммитов.");
-                } else if let Some(index) = crate::dialogs::choose_indexed(
-                    app,
-                    "Git — история текущей ветки",
-                    commits.iter().map(|c| c.label.clone()).collect(),
-                    0,
-                )
+                } else if let Some(index) =
+                    crate::dialogs::choose_indexed(app, "Git — история текущей ветки", commits.iter().map(|c| c.label.clone()).collect(), 0)
                 {
                     let oid = commits[index].oid.clone();
                     self.start_git(app, dir, "Чтение коммита", move |git| {

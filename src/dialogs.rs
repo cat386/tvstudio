@@ -82,14 +82,16 @@ pub fn choose(app: &mut Program, title: &str, items: &[String]) -> Option<usize>
     d.win.group.find::<ListBox>(list_id).map(|l| l.focused).filter(|&i| i < items.len())
 }
 
-/// Окно ввода строки без тени (как `tvision::input_box`). `Some(текст)` — при OK.
-pub fn input_box(app: &mut Program, title: &str, label: &str, initial: &str, limit: usize) -> Option<String> {
+/// Окно ввода строки без тени (как `tvision::input_box`). `action` — надпись
+/// кнопки действия: глагол («~Н~айти», «Со~х~ранить»), а не «OK».
+/// `Some(текст)` — при подтверждении.
+pub fn input_box(app: &mut Program, title: &str, label: &str, initial: &str, limit: usize, action: &str) -> Option<String> {
     let label_w = tvision::text::cstr_width(label) as i32;
     let w = (label_w + 30).clamp(30, 70);
     let mut d = Dialog::centered(w, 8, title);
     let il = d.add(InputLine::new(Rect::new(4 + label_w, 2, w - 3, 3), limit));
     d.add(Label::new(Rect::new(2, 2, 3 + label_w, 3), label, Some(il)));
-    action_cancel(&mut d, 5, "Подтвердить");
+    action_cancel(&mut d, 5, action);
     d.select(il);
     if let Some(v) = d.win.group.find_mut::<InputLine>(il) {
         v.set_text(initial);
@@ -110,7 +112,7 @@ pub fn field(d: &mut Dialog, x: i32, y: i32, label: &str, text: &str, w: i32, co
     if let Some(items) = combo {
         d.add(Combo::new(Rect::new(x + iw, y, x + w, y + 1), id, cbx::NO_TRANSFER, items));
     }
-    d.add(Label::new(Rect::new(1, y, x, y + 1), label, Some(id)));
+    d.add(Label::new(Rect::new(2, y, x, y + 1), label, Some(id)));
     id
 }
 
@@ -198,14 +200,14 @@ pub fn props_dialog(form: &Form, sel: Option<usize>) -> (PagedDialog, Vec<Prop>)
             m.editor.set_text(&props::get_full(form, sel, *p));
             m.editor.modified = false;
             let id = d.add(m);
-            d.add(Label::new(Rect::new(1, y, x, y + 1), p.label(kind), Some(id)));
+            d.add(Label::new(Rect::new(2, y, x, y + 1), p.label(kind), Some(id)));
             first.get_or_insert(id);
             y += 4;
         } else if p.is_bool() {
             let mut checkbox = CheckBoxes::check_boxes(Rect::new(x, y, x + 48, y + 1), &[""]);
             checkbox.value = u32::from(props::parse_bool(&props::get(form, sel, *p)).unwrap_or(false));
             let id = d.add(checkbox);
-            d.add(Label::new(Rect::new(1, y, x, y + 1), p.label(kind), Some(id)));
+            d.add(Label::new(Rect::new(2, y, x, y + 1), p.label(kind), Some(id)));
             first.get_or_insert(id);
             y += 1;
         } else {
@@ -285,14 +287,14 @@ pub fn new_project_dialog(cfg: &Config, name: &str, title: &str, ask_kind: bool)
     field(&mut d, 16, 4 + dy, "~К~аталог", &cfg.default_parent().display().to_string(), 54, None);
     let dependency_start = d.win.group.children.len();
     field(&mut d, 16, 6 + dy, "~t~vision-rs", &cfg.dep_value, 54, None);
-    d.add(StaticText::new(Rect::new(2, 7 + dy, 70, 8 + dy), "  ссылка git (https://…) или путь к каталогу tvision-rs на диске"));
+    d.add(StaticText::new(Rect::new(3, 7 + dy, 70, 8 + dy), "ссылка git (https://…) или путь к каталогу tvision-rs на диске"));
     let dependency = pages::ids_since(&d, dependency_start);
     let about = if ask_kind {
         "Будет создан каталог «Каталог/Имя»: Cargo.toml, src/main.rs, файл\nпроекта .tvsp, а у приложения с формами — и форма «О программе»."
     } else {
         "Будет создан каталог «Каталог/Имя» с Cargo.toml, src/main.rs,\nфайлом проекта .tvsp и формой «О программе»."
     };
-    d.add(StaticText::new(Rect::new(2, 9 + dy, 70, 12 + dy), about));
+    d.add(StaticText::new(Rect::new(3, 9 + dy, 70, 12 + dy), about));
     action_cancel(&mut d, 13 + dy, "~С~оздать");
     d.select(kind.unwrap_or(first));
     ProjectDialog::new(d, kind, dependency)
@@ -349,7 +351,7 @@ pub fn build_options_dialog(o: &BuildOptions, packages: &[String]) -> Dialog {
     let mut rb = RadioButtons::radio_buttons(Rect::new(x, 2, x + 14, 5), &["~D~ebug", "~R~elease", "Сво~й~:"]);
     rb.value = sel;
     let prof = d.add(rb);
-    d.add(Label::new(Rect::new(1, 2, x, 3), "~П~рофиль", Some(prof)));
+    d.add(Label::new(Rect::new(2, 2, x, 3), "~П~рофиль", Some(prof)));
     let mut il = InputLine::new(Rect::new(x + 14, 4, 68, 5), 64);
     il.set_text(custom);
     d.add(il);
@@ -363,8 +365,8 @@ pub fn build_options_dialog(o: &BuildOptions, packages: &[String]) -> Dialog {
     field(&mut d, x, 13, "~Д~оп. аргументы cargo", &o.extra, 44, None);
     field(&mut d, x, 14, "Ар~г~ументы программы", &o.run_args, 44, None);
     d.add(StaticText::new(
-        Rect::new(2, 15, 68, 17),
-        "Для Alt+F9, F9, Ctrl+F9 и тестов; очистке — только профиль и цель.\nАргументы программы получает запуск: cargo run … -- аргументы.",
+        Rect::new(3, 15, 68, 17),
+        "Для Alt+F9, F9, Ctrl+F9 и тестов (очистка: профиль и цель).\nАргументы программы получает запуск: cargo run … -- аргументы.",
     ));
     d.add(Button::new(Rect::new(5, 18, 30, 20), "Сохранить и ~с~обрать", cm::OK, bf::DEFAULT));
     d.add(Button::new(Rect::new(31, 18, 47, 20), "Со~х~ранить", cm::YES, bf::NORMAL));
@@ -415,7 +417,7 @@ pub fn new_form_dialog(existing: &[String]) -> Dialog {
     let titles: Vec<&str> = FormClass::ALL.iter().map(|c| c.title()).collect();
     let class = d.add(RadioButtons::radio_buttons(Rect::new(16, 8, 52, 10), &titles));
     d.add(Label::new(Rect::new(2, 8, 16, 9), "~К~ласс", Some(class)));
-    d.add(StaticText::new(Rect::new(2, 11, 56, 13), "Имя: латиница, цифры и _.\nДиалог ждёт ответа; окно остаётся открытым."));
+    d.add(StaticText::new(Rect::new(3, 11, 56, 13), "Имя: латиница, цифры и _.\nДиалог ждёт ответа; окно остаётся открытым."));
     action_cancel(&mut d, 14, "~С~оздать");
     d.select(first);
     d
@@ -467,7 +469,7 @@ pub fn app_options_dialog(app: &AppModel, forms: &[String]) -> Dialog {
     let mut cb = CheckBoxes::check_boxes(Rect::new(18, 4, 56, 5), &["~Р~усские надписи tvision-rs"]);
     cb.value = u32::from(app.russian);
     let cb = d.add(cb);
-    d.add(Label::new(Rect::new(1, 4, 18, 5), "~Я~зык", Some(cb)));
+    d.add(Label::new(Rect::new(2, 4, 18, 5), "~Я~зык", Some(cb)));
     let items: Vec<&str> = forms.iter().map(|s| s.as_str()).collect();
     field(&mut d, 18, 6, "~С~тартовая форма", &app.startup_form, 30, Some(&items));
     action_cancel(&mut d, 9, "Со~х~ранить");
@@ -703,14 +705,14 @@ pub fn options_dialog(cfg: &Config) -> PagedDialog {
     groups.push(pages::ids_since(&d, start));
 
     let start = d.win.group.children.len();
-    let mut enabled = CheckBoxes::check_boxes(Rect::new(2, 4, 63, 5), &["Включить серверы ~я~зыка"]);
+    let mut enabled = CheckBoxes::check_boxes(Rect::new(2, 4, 63, 5), &["Включить серверы ~L~SP"]);
     enabled.value = u32::from(cfg.lsp_enabled);
     d.add(enabled);
     field(&mut d, 18, 7, "Сервер ~R~ust", &cfg.lsp_command, 44, None);
     field(&mut d, 18, 10, "Сервер ~T~OML", &cfg.toml_lsp_command, 44, None);
     d.add(StaticText::new(
         Rect::new(2, 12, 63, 15),
-        "Rust: rust-analyzer. TOML: crates-lsp.\nПустой сервер TOML — выключен.\nДиагностика — Код → Серверы языка.",
+        "Rust: rust-analyzer. TOML: crates-lsp.\nПустой сервер TOML — выключен.\nДиагностика — Код → Серверы LSP.",
     ));
     groups.push(pages::ids_since(&d, start));
 
@@ -732,7 +734,7 @@ pub fn options_dialog(cfg: &Config) -> PagedDialog {
         | (u32::from(cfg.auto_complete) << 4);
     d.add(editor);
     groups.push(pages::ids_since(&d, start));
-    d.add(StaticText::new(Rect::new(2, 17, 63, 18), "Ctrl+PgUp/PgDn — разделы. F1 — справка."));
+    d.add(StaticText::new(Rect::new(3, 17, 63, 18), "Ctrl+PgUp/PgDn — разделы. F1 — справка."));
     action_cancel(&mut d, 19, "Со~х~ранить");
     PagedDialog::new(d, ["~1~ Общие", "~2~ Инструменты", "~3~ Серверы", "~4~ Редактор"].into_iter().zip(groups).collect())
 }

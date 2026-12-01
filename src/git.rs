@@ -104,11 +104,7 @@ impl Git<'_> {
 
     /// Подготовить или снять один блок patch из индекса.
     pub fn apply_hunk(&self, patch: &str, reverse: bool) -> Result<()> {
-        let args: Vec<&str> = if reverse {
-            vec!["apply", "--cached", "--reverse"]
-        } else {
-            vec!["apply", "--cached"]
-        };
+        let args: Vec<&str> = if reverse { vec!["apply", "--cached", "--reverse"] } else { vec!["apply", "--cached"] };
         self.run_stdin(args, patch.as_bytes()).map(drop)
     }
 
@@ -388,14 +384,8 @@ fn terminate_git(child: &mut Child) {
 /// Porcelain v2 отделяет записи нулевым байтом. У обычных строк и
 /// конфликтов разное число полей, а хвост содержит путь целиком.
 fn parse_status(root: PathBuf, raw: &[u8]) -> Result<Snapshot> {
-    let mut snapshot = Snapshot {
-        root,
-        branch: String::new(),
-        upstream: String::new(),
-        changes: Vec::new(),
-        initial: false,
-        repo_state: RepoState::Normal,
-    };
+    let mut snapshot =
+        Snapshot { root, branch: String::new(), upstream: String::new(), changes: Vec::new(), initial: false, repo_state: RepoState::Normal };
     for row in raw.split(|&b| b == 0).filter(|row| !row.is_empty()) {
         if let Some(branch) = row.strip_prefix(b"# branch.head ") {
             snapshot.branch = display(branch);

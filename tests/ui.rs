@@ -434,7 +434,7 @@ fn build_finds_error_and_jumps() {
     }
     assert!(t.ide.job.is_none(), "cargo не завершился");
     let s = t.screen();
-    assert!(s.contains("не удалась"), "итог сборки:\n{}", s);
+    assert!(s.contains("с ошибками"), "итог сборки:\n{}", s);
     t.cmd(CM_NEXT_ERR);
     let ids = Ide::windows::<CodeWindow>(&t.app);
     let msgs: Vec<String> = t
@@ -479,7 +479,7 @@ fn build_finds_error_and_jumps() {
         .ide
         .messages
         .and_then(|id| t.app.find::<tvstudio::toolwins::MessagesWindow>(id))
-        .map(|m| m.entries.iter().any(|e| e.text.contains("завершена")))
+        .map(|m| m.entries.iter().any(|e| e.text.contains("успешно")))
         .unwrap_or(false);
     assert!(done, "{}", t.screen());
     // После исправления ошибок в окне больше нет.
@@ -890,7 +890,6 @@ fn completion_from_project_words_without_lsp() {
     let c = ed(&t).expect("из открытого текста");
     assert_eq!(c.items[c.shown[0]].label, "local_counter_value");
 }
-
 
 #[test]
 fn editor_pairs_keep_cursor_inside_and_paste_is_literal() {

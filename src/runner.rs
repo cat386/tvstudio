@@ -34,6 +34,8 @@ pub struct Job {
     pub started: Instant,
     pub after: After,
     pub finished: bool,
+    /// Остановлена пользователем (итог — «остановлено», а не «с ошибками»).
+    stopped: std::cell::Cell<bool>,
 }
 
 fn pump<R: Read + Send + 'static>(r: R, tx: Sender<JobMsg>) -> std::thread::JoinHandle<()> {
@@ -91,7 +93,7 @@ impl Job {
             };
             let _ = tx.send(JobMsg::Done(code));
         });
-        Ok(Job { rx, child, what: what.into(), started: Instant::now(), after, finished: false })
+        Ok(Job { rx, child, what: what.into(), started: Instant::now(), after, finished: false, stopped: Default::default() })
     }
 
     /// Забрать накопившийся вывод.
@@ -108,9 +110,15 @@ impl Job {
 
     /// Остановить процесс.
     pub fn kill(&self) {
+        self.stopped.set(true);
         if let Some(c) = self.child.lock().unwrap().as_mut() {
             let _ = c.kill();
         }
+    }
+
+    /// Была ли задача остановлена через [`Job::kill`].
+    pub fn stopped(&self) -> bool {
+        self.stopped.get()
     }
 
     /// Дождаться завершения (для тестов): весь вывод.

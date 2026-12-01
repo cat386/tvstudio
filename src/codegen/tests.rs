@@ -75,7 +75,7 @@ fn incremental_codegen_skips_unchanged() {
     let tv = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().join("tvision-rs");
     let p = Project::create(&dir, "incr_app", &Dependency::Path(tv.display().to_string())).unwrap();
     let f = about_form("x");
-    let first = generate_all(&p, &[f.clone()]).unwrap();
+    let first = generate_all(&p, std::slice::from_ref(&f)).unwrap();
     assert!(!first.is_empty());
     let ui = p.dir.join("src/ui.rs");
     let body = std::fs::read_to_string(&ui).unwrap();
@@ -88,7 +88,7 @@ fn incremental_codegen_skips_unchanged() {
 #[test]
 fn add_codegen_digest_replaces_stamp() {
     let raw = format!("{GENERATED_MARK}\n// old\nfoo();\n");
-    let d = 0xabc_du64;
+    let d = 0xabcd_u64;
     let stamped = add_codegen_digest(&raw, d);
     assert!(stamped.contains(&format!("{DIGEST_MARK} {d:016x}")));
     let again = add_codegen_digest(&stamped, d);

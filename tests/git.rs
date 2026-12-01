@@ -152,13 +152,13 @@ fn git_panel_stages_a_file_through_the_ide() {
     let mut ide = Ide::new(Config { lsp_enabled: false, ..Config::default() }, true);
     ide.startup(&mut app, vec![project.file().display().to_string()]);
     app.put_event(Event::command_event(CM_GIT_SHOW));
-    wait_screen(&mut app, &mut ide, "??   .gitignore");
+    wait_screen(&mut app, &mut ide, "??  Новый файл  .gitignore");
     assert!(app.screen_text().contains("Git — main"));
     app.put_event(Event::command_event(CM_GIT_STAGE));
-    wait_screen(&mut app, &mut ide, "A.   .gitignore");
+    wait_screen(&mut app, &mut ide, "A   В индексе  .gitignore");
     assert!(git.snapshot().unwrap().changes.iter().any(|entry| entry.index == 'A'));
     app.put_event(Event::command_event(CM_GIT_UNSTAGE));
-    wait_screen(&mut app, &mut ide, "??   .gitignore");
+    wait_screen(&mut app, &mut ide, "??  Новый файл  .gitignore");
     assert!(!git.snapshot().unwrap().changes.iter().any(|entry| entry.index == 'A'));
 }
 

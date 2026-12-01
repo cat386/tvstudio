@@ -2,7 +2,7 @@
 
 use super::imports::*;
 impl Ide {
-pub fn lsp_idle(&mut self, app: &mut Program) {
+    pub fn lsp_idle(&mut self, app: &mut Program) {
         self.lsp_follow_workspace_member(app);
         self.hover_idle(app);
         if !self.any_lsp() {
@@ -44,10 +44,7 @@ pub fn lsp_idle(&mut self, app: &mut Program) {
             }
             return;
         }
-        let path = Self::current_window(app)
-            .and_then(|id| app.find::<CodeWindow>(id))
-            .map(|w| w.path())
-            .filter(|p| !p.as_os_str().is_empty());
+        let path = Self::current_window(app).and_then(|id| app.find::<CodeWindow>(id)).map(|w| w.path()).filter(|p| !p.as_os_str().is_empty());
         let Some(path) = path else { return };
         let member = layout.member_dir_for_file(&root, &path);
         if self.lsp_state.member_dir.as_ref() == Some(&member) {

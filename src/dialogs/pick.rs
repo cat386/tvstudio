@@ -39,12 +39,8 @@ pub fn choose_indexed(app: &mut Program, title: &str, rows: Vec<String>, selecte
 pub fn browse_directory(app: &mut Program, start: PathBuf) -> Option<PathBuf> {
     let mut directory = start.ancestors().find(|p| p.is_dir())?.to_path_buf();
     loop {
-        let mut children: Vec<_> = std::fs::read_dir(&directory)
-            .ok()?
-            .filter_map(|entry| entry.ok())
-            .map(|entry| entry.path())
-            .filter(|path| path.is_dir())
-            .collect();
+        let mut children: Vec<_> =
+            std::fs::read_dir(&directory).ok()?.filter_map(|entry| entry.ok()).map(|entry| entry.path()).filter(|path| path.is_dir()).collect();
         children.sort();
         let rows = ["Выбрать этот каталог", ".. (выше)", "Диски и корни…"]
             .into_iter()

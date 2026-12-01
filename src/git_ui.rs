@@ -81,17 +81,17 @@ impl Panel {
         let filter_btn = button(&mut window, "Фильтр: все", CM_GIT_FILTER);
         let diff = button(&mut window, "~И~зменения", CM_GIT_DIFF);
         let staged = button(&mut window, "Изменения и~н~декса", CM_GIT_DIFF_STAGED);
-        let open = button(&mut window, "~О~ткрыть", CM_GIT_OPEN);
+        let open = button(&mut window, "Отк~р~ыть", CM_GIT_OPEN);
         let add = button(&mut window, "~+~ В индекс", CM_GIT_STAGE);
         let remove = button(&mut window, "~-~ Из индекса", CM_GIT_UNSTAGE);
-        let hunks = button(&mut window, "~Б~локи", CM_GIT_HUNKS);
-        let hunks_staged = button(&mut window, "−~Б~локи", CM_GIT_HUNKS_STAGED);
+        let hunks = button(&mut window, "~Б~локи +", CM_GIT_HUNKS);
+        let hunks_staged = button(&mut window, "Б~л~оки -", CM_GIT_HUNKS_STAGED);
         let commit = button(&mut window, "~К~оммит...", CM_GIT_COMMIT);
         let branch = button(&mut window, "~В~етка...", CM_GIT_BRANCH);
         let merge = button(&mut window, "~С~лить", CM_GIT_MERGE_UPSTREAM);
         let rebase = button(&mut window, "R~e~base", CM_GIT_REBASE_UPSTREAM);
-        let cont = button(&mut window, "~Д~алее", CM_GIT_CONTINUE);
-        let abort = button(&mut window, "О~т~мена", CM_GIT_ABORT);
+        let cont = button(&mut window, "~П~родолжить", CM_GIT_CONTINUE);
+        let abort = button(&mut window, "О~т~менить", CM_GIT_ABORT);
         window.set_layout(
             VBox::new()
                 .add(HBox::new().add(item(list_view).expand().stretch(1)).add(scroll1))
@@ -103,14 +103,7 @@ impl Panel {
         );
         window.select(list_view);
         let window = crate::dialogs::insert(app, window);
-        Self {
-            window,
-            list: list_view,
-            snapshot: None,
-            filter: StatusFilter::default(),
-            filter_btn,
-            visible: Vec::new(),
-        }
+        Self { window, list: list_view, snapshot: None, filter: StatusFilter::default(), filter_btn, visible: Vec::new() }
     }
 
     pub fn cycle_filter(&mut self, app: &mut Program) {
@@ -139,23 +132,11 @@ impl Panel {
     /// статуса меняется и номер строки может указывать на другой файл.
     pub fn set(&mut self, app: &mut Program, snapshot: Snapshot) {
         let keep: Option<PathBuf> = self.selected(app).map(|entry| entry.path.clone());
-        self.visible = snapshot
-            .changes
-            .iter()
-            .enumerate()
-            .filter_map(|(index, change)| filter_matches(self.filter, change).then_some(index))
-            .collect();
-        let mut rows = self
-            .visible
-            .iter()
-            .map(|&index| format_change_row(&snapshot.changes[index]))
-            .collect::<Vec<_>>();
+        self.visible =
+            snapshot.changes.iter().enumerate().filter_map(|(index, change)| filter_matches(self.filter, change).then_some(index)).collect();
+        let mut rows = self.visible.iter().map(|&index| format_change_row(&snapshot.changes[index])).collect::<Vec<_>>();
         if rows.is_empty() {
-            let hint = if snapshot.changes.is_empty() {
-                "Нет изменений"
-            } else {
-                "Нет файлов под этот фильтр"
-            };
+            let hint = if snapshot.changes.is_empty() { "Нет изменений" } else { "Нет файлов под этот фильтр" };
             rows.push(hint.into());
             self.visible.clear();
         }
@@ -175,11 +156,7 @@ impl Panel {
     pub fn ready_title(&self, app: &mut Program) {
         if let Some(snapshot) = &self.snapshot {
             let upstream = if snapshot.upstream.is_empty() { String::new() } else { format!(" → {}", snapshot.upstream) };
-            let op = if snapshot.repo_state != RepoState::Normal {
-                format!("  •  {}", snapshot.repo_state.label())
-            } else {
-                String::new()
-            };
+            let op = if snapshot.repo_state != RepoState::Normal { format!("  •  {}", snapshot.repo_state.label()) } else { String::new() };
             let conflicts = snapshot.changes.iter().filter(|c| c.unmerged).count();
             let conflict = if conflicts > 0 { format!("  •  конфликтов {conflicts}") } else { String::new() };
             let pending = snapshot.changes.iter().filter(|entry| !matches!(entry.index, '.' | '?') && !entry.unmerged).count();
@@ -192,7 +169,13 @@ impl Panel {
                 app,
                 format!(
                     "Git — {}{}{}{}  •  файлов {}  •  в индексе {}{}",
-                    snapshot.branch, upstream, op, conflict, snapshot.changes.len(), pending, filter
+                    snapshot.branch,
+                    upstream,
+                    op,
+                    conflict,
+                    snapshot.changes.len(),
+                    pending,
+                    filter
                 ),
             );
         } else {
@@ -297,11 +280,7 @@ pub fn pick_hunk(app: &mut Program, path: &std::path::Path, hunks: &[Hunk], unst
         return HunkPick::Close;
     }
     let rows: Vec<String> = hunks.iter().enumerate().map(|(i, h)| format!("{}. {}", i + 1, h.header.trim())).collect();
-    let title = if unstage {
-        format!("Блоки индекса — {}", path.display())
-    } else {
-        format!("Блоки — {}", path.display())
-    };
+    let title = if unstage { format!("Блоки индекса — {}", path.display()) } else { format!("Блоки — {}", path.display()) };
     let area = app.desktop().group.vs.extent();
     let mut dialog = Dialog::centered((area.width() - 2).clamp(36, 100), (rows.len().min(16) as i32 + 6).min((area.height() - 2).max(8)), &title);
     let scroll = dialog.win.standard_scroll_bar(true);
@@ -314,11 +293,7 @@ pub fn pick_hunk(app: &mut Program, path: &std::path::Path, hunks: &[Hunk], unst
     let view = dialog.add(Button::new(Rect::default(), "~П~росмотр", CM_GIT_HUNK_VIEW, bf::NORMAL));
     let stage = dialog.add(Button::new(Rect::default(), apply_label, apply_cmd, bf::DEFAULT));
     let close = dialog.add(Button::new(Rect::default(), "Закрыть", cm::CANCEL, bf::NORMAL));
-    dialog.set_layout(
-        VBox::new()
-            .add(item(list).expand().stretch(1))
-            .add(HBox::new().spacing(1).add(view).add(stage).add(close)),
-    );
+    dialog.set_layout(VBox::new().add(item(list).expand().stretch(1)).add(HBox::new().spacing(1).add(view).add(stage).add(close)));
     dialog.select(list);
     let (command, dialog) = crate::dialogs::exec(app, dialog);
     if command == cm::CANCEL {
@@ -376,7 +351,7 @@ pub fn clone_dialog(app: &mut Program, start: &std::path::Path) -> Option<CloneR
         dialog.add(Button::new(Rect::new(width / 2 - 15, 12, width / 2, 14), "К~л~онировать", cm::OK, bf::DEFAULT));
         dialog.add(Button::new(Rect::new(width - 21, 8, width - 2, 10), "~С~писок веток...", cm::NO, bf::NORMAL));
         dialog.add(Button::new(Rect::new(width / 2 + 1, 12, width / 2 + 13, 14), "Отмена", cm::CANCEL, bf::NORMAL));
-        dialog.add(StaticText::new(Rect::new(2, 10, width - 2, 12), "В каталоге назначения будет создана папка репозитория."));
+        dialog.add(StaticText::new(Rect::new(3, 10, width - 2, 12), "В каталоге назначения будет создана папка репозитория."));
         dialog.select(if focus_on_parent { destination } else { address });
         let (command, dialog) = crate::dialogs::exec(app, dialog);
         if !matches!(command, cm::YES | cm::OK | cm::NO) {

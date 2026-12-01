@@ -1,5 +1,8 @@
 use super::*;
 use crate::codeedit::CodeWindow;
+use crate::dialogs::Config;
+use crate::git::Git;
+use std::path::Path;
 use tvision::platform::HeadlessBackend;
 
 #[test]

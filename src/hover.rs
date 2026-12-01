@@ -263,9 +263,7 @@ impl Backend for HoverBackend {
                         return None;
                     }
                 }
-            } else if held {
-                return ev;
-            } else if previous == Some(*pos) {
+            } else if held || previous == Some(*pos) {
                 return ev;
             }
         }
@@ -444,7 +442,7 @@ impl Popup {
         }
         // Ползунок занимает правую рамку: текст не теряет колонку при прокрутке.
         let thumb_len = (visible * visible / lines.len()).max(1);
-        let thumb_at = if max_offset == 0 { 0 } else { offset * (visible - thumb_len) / max_offset };
+        let thumb_at = (offset * (visible - thumb_len)).checked_div(max_offset).unwrap_or(0);
         let mut result = vec![(y, x, format!("┌{}┐", "─".repeat(width)), vec![])];
         for (i, line) in lines.iter().skip(offset).take(limit).enumerate() {
             let used: usize = line.iter().map(|(c, _)| tvision::text::char_width(*c).max(1)).sum();

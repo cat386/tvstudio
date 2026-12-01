@@ -161,19 +161,18 @@ pub struct LspState {
     member_dir: Option<PathBuf>,
 }
 
-
-mod imports;
-mod server;
-mod idle;
-mod hover;
-mod hints;
 mod actions;
-mod events;
-mod sync;
-mod diagnostics;
-mod target;
 mod completion;
+mod diagnostics;
+mod events;
+mod hints;
+mod hover;
+mod idle;
+mod imports;
 mod navigation;
+mod server;
+mod sync;
+mod target;
 
 /// Применить правки к тексту редактора. Диапазоны — в единицах сервера
 /// (`enc`) относительно исходного текста, поэтому правки идут с конца к

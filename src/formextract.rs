@@ -20,6 +20,9 @@ use std::path::Path;
 use crate::importer::{lex, Tk, Tok};
 use crate::model::{is_ident, Control, Form, FormClass, Kind, Pal, BUILTIN_COMMANDS};
 
+/// Начало замечания о нераспознанном элементе.
+const UNRECOGNIZED: &str = "не распознан (свой виджет или вычисляемые координаты): ";
+
 // ======================================================================
 // Выражения
 // ======================================================================
@@ -878,7 +881,7 @@ impl<'a> Run<'a> {
             _ => {
                 let what: String = self.cur.split_whitespace().collect::<Vec<_>>().join(" ");
                 let what: String = what.chars().take(70).collect();
-                self.notes.push(format!("не распознан (свой виджет или вычисляемые координаты): {}", what));
+                self.notes.push(format!("{UNRECOGNIZED}{what}"));
             }
         }
     }
@@ -981,6 +984,12 @@ impl<'a> Run<'a> {
         self.var_idx.clear();
         let mut notes = std::mem::take(&mut self.notes);
         let commands = std::mem::take(&mut self.commands);
+        // Обычное окно со своими видами (наследники View) — не форма:
+        // без них окно потеряло бы смысл, поэтому оставляем его в коде.
+        if form.class == FormClass::Window && notes.iter().any(|n| n.starts_with(UNRECOGNIZED)) {
+            self.dvar = None;
+            return;
+        }
         // Переменная → номер элемента.
         let mut ctls: Vec<Pend> = Vec::new();
         let mut var_of: HashMap<String, usize> = HashMap::new();
@@ -1608,7 +1617,7 @@ pub struct FormsReport {
 
 impl FormsReport {
     pub fn summary(&self) -> String {
-        let mut s = format!("форм добавлено: {}", self.added.len());
+        let mut s = format!("добавлено форм: {}", self.added.len());
         if !self.existing.is_empty() {
             s.push_str(&format!(" (уже были: {})", self.existing.join(", ")));
         }

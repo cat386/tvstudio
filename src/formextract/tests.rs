@@ -80,3 +80,16 @@ fn extracts_layout_dialog() {
     assert!(x.notes.iter().any(|n| n.contains("условия")), "{:?}", x.notes);
     assert!(x.notes.iter().any(|n| n.contains("MyWidget")), "{:?}", x.notes);
 }
+
+#[test]
+fn window_with_custom_views_stays_in_code() {
+    let src = r#"
+fn open_window(app: &mut Program) {
+    let mut w = Window::new(Rect::new(10, 3, 46, 11), "Счётчики", 1);
+    w.add(StaticText::new(Rect::new(2, 1, 34, 2), "Пробел +1"));
+    w.add(Counter::new(2, 3));
+    app.insert_window(w);
+}
+"#;
+    assert!(extract(src, &HashMap::new()).is_empty());
+}

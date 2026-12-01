@@ -19,7 +19,14 @@ impl Ide {
         self.git_start_clone(app, dir, destination, url, branch);
     }
 
-    pub(in crate::ide::git_glue) fn git_start_clone(&mut self, app: &mut Program, dir: PathBuf, destination: PathBuf, url: String, branch: Option<String>) {
+    pub(in crate::ide::git_glue) fn git_start_clone(
+        &mut self,
+        app: &mut Program,
+        dir: PathBuf,
+        destination: PathBuf,
+        url: String,
+        branch: Option<String>,
+    ) {
         self.start_git(app, dir, "Клонирование", move |git| {
             Ok(Outcome::Cloned(Box::new(git.clone_into(&url, &destination, branch.as_deref())?)))
         });
