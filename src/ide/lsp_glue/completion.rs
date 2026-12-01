@@ -81,7 +81,7 @@ impl Ide {
         let enc = self.encoding(srv);
         let Some(w) = app.find_mut::<CodeWindow>(win) else { return };
         apply_text_edits(&mut w.editor_mut().fe.editor, edits, enc);
-        app.put_event(Event::Broadcast(Message::new(0xFFFE)));
+        app.put_event(Event::Broadcast(Message::new(crate::cmds::CM_REFRESH)));
         self.sync_docs(app, true);
     }
 

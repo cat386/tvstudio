@@ -1,5 +1,6 @@
 //! Запуск отладчика (rust-lldb, rust-gdb, lldb, gdb) после сборки.
 
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -128,23 +129,55 @@ pub fn cargo_run_prefix(opts: &BuildOptions) -> Vec<String> {
     v
 }
 
-fn run_lldb(program: &str, binary: &Path, prog_args: &[String]) -> std::io::Result<std::process::ExitStatus> {
-    let mut cmd = Command::new(program);
-    cmd.arg("-o").arg("run");
-    cmd.arg("--");
-    cmd.arg(binary);
-    cmd.args(prog_args);
-    cmd.status()
+/// Синтаксис команд отладчика: gdb (`-ex`) или lldb (`-o`); обёртки
+/// rust-gdb и rust-lldb принимают те же аргументы, что и сам отладчик.
+fn gdb_like(program: &str) -> bool {
+    stem(program).contains("gdb")
 }
 
-fn run_gdb(program: &str, binary: &Path, prog_args: &[String]) -> std::io::Result<std::process::ExitStatus> {
-    let mut cmd = Command::new(program);
-    cmd.arg("-q").arg(binary);
-    cmd.arg("-ex").arg("run");
-    if !prog_args.is_empty() {
-        cmd.arg("-ex").arg(format!("set args {}", shell_join(prog_args)));
+/// Аргументы отладчика: точки останова (по имени файла и строке — так их
+/// находят и lldb, и gdb), аргументы программы и запуск `binary`.
+pub fn debugger_args(gdb: bool, binary: &Path, prog_args: &[String], breakpoints: &[(PathBuf, usize)]) -> Vec<OsString> {
+    let mut v: Vec<OsString> = Vec::new();
+    let name = |f: &Path| {
+        let n = f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        if n.contains(' ') {
+            format!("\"{n}\"")
+        } else {
+            n
+        }
+    };
+    if gdb {
+        v.push("-q".into());
+        for (f, l) in breakpoints {
+            v.extend(["-ex".into(), format!("break {}:{l}", name(f)).into()]);
+        }
+        if !prog_args.is_empty() {
+            v.extend(["-ex".into(), format!("set args {}", shell_join(prog_args)).into()]);
+        }
+        v.extend(["-ex".into(), "run".into(), binary.as_os_str().to_owned()]);
+    } else {
+        for (f, l) in breakpoints {
+            v.extend(["-o".into(), format!("breakpoint set --file {} --line {l}", name(f)).into()]);
+        }
+        v.extend(["-o".into(), "run".into(), "--".into(), binary.as_os_str().to_owned()]);
+        v.extend(prog_args.iter().map(OsString::from));
     }
-    cmd.status()
+    v
+}
+
+/// Сдвиг точек останова (строки с 1) после правки: строки выше `pivot` и
+/// она сама не трогаются, ниже — на `delta`; точка из удалённых строк
+/// встаёт на `pivot`. Результат — по порядку, без повторов, в `1..=count`.
+pub fn shift_breakpoints(lines: &[usize], pivot: usize, delta: isize, count: usize) -> Vec<usize> {
+    let mut v: Vec<usize> = lines
+        .iter()
+        .map(|&l| if l > pivot { (l as isize + delta).max(pivot as isize) as usize } else { l })
+        .map(|l| l.clamp(1, count.max(1)))
+        .collect();
+    v.sort();
+    v.dedup();
+    v
 }
 
 fn shell_join(args: &[String]) -> String {
@@ -167,35 +200,22 @@ fn pause_return(code: Option<i32>) -> Option<i32> {
     code
 }
 
-/// Запуск отладчика в терминале (среда скрыта, как у `cargo run`).
+/// Запуск отладчика в терминале (среда скрыта, как у `cargo run`) на
+/// собранном бинарнике — и для обёрток rust-lldb/rust-gdb: под `cargo run`
+/// отлаживался бы сам cargo, и точки останова в программе не срабатывали бы.
 pub fn debug_foreground(
     workspace: &Path,
     dbg: &Debugger,
-    cargo: &str,
     opts: &BuildOptions,
     prog_args: &[String],
     file: Option<&Path>,
+    breakpoints: &[(PathBuf, usize)],
 ) -> Result<Option<i32>, String> {
-    let st = match dbg.kind {
-        DebuggerKind::RustWrapper => {
-            let prefix = cargo_run_prefix(opts);
-            let mut cmd = Command::new(&dbg.program);
-            cmd.arg("--").arg(cargo).arg("run");
-            cmd.args(&prefix);
-            if !prog_args.is_empty() {
-                cmd.arg("--");
-                cmd.args(prog_args);
-            }
-            cmd.current_dir(workspace).status().map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?
-        }
-        DebuggerKind::Lldb | DebuggerKind::Gdb => {
-            let bin = binary_path(workspace, opts, file).ok_or_else(|| {
-                format!("не найден исполняемый файл в {} — сначала соберите проект (F9)", target_exe_dir(workspace, opts).display())
-            })?;
-            if dbg.kind == DebuggerKind::Lldb { run_lldb(&dbg.program, &bin, prog_args) } else { run_gdb(&dbg.program, &bin, prog_args) }
-                .map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?
-        }
-    };
+    let bin = binary_path(workspace, opts, file)
+        .ok_or_else(|| format!("не найден исполняемый файл в {} — сначала соберите проект (F9)", target_exe_dir(workspace, opts).display()))?;
+    let args = debugger_args(gdb_like(&dbg.program), &bin, prog_args, breakpoints);
+    let st =
+        Command::new(&dbg.program).args(&args).current_dir(workspace).status().map_err(|e| format!("не удалось запустить {}: {}", dbg.program, e))?;
     Ok(pause_return(st.code()))
 }
 

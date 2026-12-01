@@ -54,6 +54,7 @@ fn build_options_args() {
         package: "app".into(),
         extra: "--locked -j 4".into(),
         run_args: "--file \"мой файл.txt\" -v".into(),
+        clippy: false,
     };
     assert_eq!(
         o.cargo_args(),
@@ -231,4 +232,18 @@ fn names() {
     assert!(!is_ident("1x"));
     assert!(!is_ident("fn"));
     assert_eq!(camel("about_dialog"), "AboutDialog");
+}
+
+#[test]
+fn breakpoints_are_saved_with_the_project() {
+    let base = std::env::temp_dir().join(format!("tvs_bp_model_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(&base).unwrap();
+    let mut p = Project::create_rust(&base, "bp").unwrap();
+    assert!(!std::fs::read_to_string(p.file()).unwrap().contains("breakpoints"), "пустой список не пишется");
+    p.breakpoints = vec![("src/main.rs".into(), 2), ("src/a b.rs".into(), 10)];
+    p.save().unwrap();
+    let back = Project::load(&p.file()).unwrap();
+    assert_eq!(back.breakpoints, p.breakpoints);
+    let _ = std::fs::remove_dir_all(&base);
 }

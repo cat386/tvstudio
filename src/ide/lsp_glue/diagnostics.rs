@@ -76,6 +76,10 @@ impl Ide {
                 }
             }
         }
+        // Подсказка сигнатуры важнее: она нужна, пока набираются аргументы.
+        if let Some(sig) = self.signature_hint(app) {
+            text = sig;
+        }
         let mut h = self.lsp_state.hint.borrow_mut();
         if *h != text {
             *h = text;

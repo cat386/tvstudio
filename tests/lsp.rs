@@ -798,3 +798,79 @@ fn diagnostic_hover_markers_without_hover_reply() {
     assert!(t.wait(|t| t.ed().hover.is_none()));
     assert!(t.ide.lsp_state.pointer.borrow().active.is_none());
 }
+
+/// Ctrl+F12 — символы файла, Ctrl+N — символы проекта: список с фильтром
+/// по набору, Enter — к месту, Alt+← — назад.
+#[test]
+fn symbols_of_file_and_project() {
+    let mut t = T::new("symbols");
+    t.goto(8, 26);
+    // Запрос напрямую: список откроется, когда придёт ответ, — буквы фильтра
+    // и Enter уже ждут в очереди.
+    t.ide.lsp_file_symbols(&mut t.app);
+    for c in "mai".chars() {
+        t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+    }
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    let t0 = Instant::now();
+    while t.ed().fe.editor.cursor().line != 4 && t0.elapsed() < Duration::from_secs(5) {
+        std::thread::sleep(Duration::from_millis(10));
+        t.ide.lsp_idle(&mut t.app);
+    }
+    assert_eq!(t.ed().fe.editor.cursor(), Pos::new(4, 3), "переход к fn main");
+    // В среде между выбором и следующей клавишей проходит простой.
+    t.pump();
+    t.key(KeyEvent::new(Key::Left, Mods::ALT));
+    assert_eq!(t.ed().fe.editor.cursor(), Pos::new(7, 25), "Alt+← — назад");
+
+    // Ctrl+N: имя по умолчанию — слово под курсором (helper); Enter в
+    // диалоге имени, затем Enter в списке.
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.ide.lsp_project_symbols(&mut t.app);
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    let t0 = Instant::now();
+    while t.ed().fe.editor.cursor().line != 0 && t0.elapsed() < Duration::from_secs(5) {
+        std::thread::sleep(Duration::from_millis(10));
+        t.ide.lsp_idle(&mut t.app);
+    }
+    assert_eq!(t.ed().fe.editor.cursor(), Pos::new(0, 3), "переход к fn helper");
+}
+
+/// Ctrl+F6 — переименование: все вхождения во всех открытых файлах.
+#[test]
+fn rename_symbol_everywhere() {
+    let mut t = T::new("rename");
+    t.goto(8, 26);
+    for c in "assist".chars() {
+        t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+    }
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.ide.lsp_rename(&mut t.app);
+    assert!(t.wait(|t| t.msgs().entries.iter().any(|e| e.text.starts_with("Переименовано «helper»"))), "{:?}", t.msgs().entries);
+    let msg = t.msgs().entries.iter().find(|e| e.text.starts_with("Переименовано")).unwrap().text.clone();
+    let new = msg.split("→ «").nth(1).and_then(|s| s.split('»').next()).unwrap().to_string();
+    assert_ne!(new, "helper");
+    assert!(msg.contains("мест 3, файлов 1"), "{msg}");
+    let text = t.ed().fe.editor.text();
+    assert_eq!(text.matches(&format!("{new}()")).count(), 3, "{text}");
+    assert!(t.ed().fe.editor.modified, "правки не сохранены сами");
+}
+
+/// Подсказка сигнатуры: после «(» и «,» — подпись с текущим параметром в
+/// строке состояния; закрыли скобку — подсказка ушла.
+#[test]
+fn signature_help_while_typing_arguments() {
+    let mut t = T::new("signature");
+    // Функция с параметрами — в конец файла.
+    t.goto(12, 1);
+    t.app.find_mut::<CodeWindow>(t.win).unwrap().editor_mut().fe.editor.insert_text("fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n", false);
+    t.goto(10, 15);
+    t.key(kb::ENTER);
+    let hint = |t: &T| t.ide.lsp_state.hint.borrow().clone();
+    t.typed("add(");
+    assert!(t.wait(|t| hint(t).contains("fn add(‹a: i32›, b: i32)")), "{:?}", hint(&t));
+    t.typed("1,");
+    assert!(t.wait(|t| hint(t).contains("fn add(a: i32, ‹b: i32›)")), "{:?}", hint(&t));
+    t.typed(" 2)");
+    assert!(t.wait(|t| !hint(t).contains("fn add")), "{:?}", hint(&t));
+}

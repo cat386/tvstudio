@@ -9,6 +9,26 @@ impl Ide {
                 self.find_in_files(app);
                 true
             }
+            CM_GOTO_FILE => {
+                self.goto_file(app);
+                true
+            }
+            CM_SYMBOL_FILE => {
+                self.lsp_file_symbols(app);
+                true
+            }
+            CM_SYMBOL_PROJECT => {
+                self.lsp_project_symbols(app);
+                true
+            }
+            CM_RENAME => {
+                self.lsp_rename(app);
+                true
+            }
+            CM_SIGNATURE => {
+                self.lsp_signature(app);
+                true
+            }
             CM_COMPLETE => {
                 let quiet = matches!(&info, Info::Str(s) if s == crate::codeedit::AUTO_COMPLETE);
                 let trigger = match info {

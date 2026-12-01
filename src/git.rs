@@ -218,6 +218,12 @@ impl Git<'_> {
         self.run([OsStr::new("add"), OsStr::new("--"), path.as_os_str()]).map(drop)
     }
 
+    /// Отменить правки рабочего дерева: файл возвращается к состоянию
+    /// индекса (подготовленные изменения остаются).
+    pub fn discard(&self, path: &Path) -> Result<()> {
+        self.run([OsStr::new("restore"), OsStr::new("--worktree"), OsStr::new("--"), path.as_os_str()]).map(drop)
+    }
+
     pub fn unstage(&self, path: &Path, initial: bool) -> Result<()> {
         // До первого коммита у restore нет исходного дерева HEAD.
         // В этом случае удаляем запись только из индекса.

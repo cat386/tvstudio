@@ -48,7 +48,7 @@ impl Ide {
             apply_text_edits(&mut w.editor_mut().fe.editor, list, enc);
         }
         // Полосы прокрутки и индикатор обновятся по «пустому» оповещению.
-        app.put_event(Event::Broadcast(Message::new(0xFFFE)));
+        app.put_event(Event::Broadcast(Message::new(crate::cmds::CM_REFRESH)));
         self.sync_docs(app, true);
     }
 }

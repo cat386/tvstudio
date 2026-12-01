@@ -18,10 +18,12 @@ impl Ide {
                 if w.editor().fe.editor.modified {
                     w.editor_mut().format_now();
                 }
-                let fe = &mut w.editor_mut().fe;
+                let ed = w.editor_mut();
+                let fe = &mut ed.fe;
                 if fe.editor.modified && !fe.file_name.as_os_str().is_empty() && !fe.save_file() {
                     errs.push(fe.last_error.take().unwrap_or_default());
                 }
+                ed.mark_saved();
             }
         }
         for id in Self::windows::<DesignWindow>(app) {

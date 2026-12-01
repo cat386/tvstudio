@@ -129,11 +129,40 @@ impl Ide {
                 git.stage(&change.path)?;
                 Ok(status(git.snapshot()?, "Файл подготовлен в индекс."))
             });
+        } else if command == CM_GIT_DISCARD {
+            self.git_discard(app, dir, change);
         } else if !matches!(change.index, '.' | '?') {
             self.start_git(app, dir, "Снятие подготовки", move |git| {
                 git.unstage(&change.path, git.snapshot()?.initial)?;
                 Ok(status(git.snapshot()?, "Файл снят с подготовки."))
             });
         }
+    }
+
+    /// «Вернуть»: отменить правки файла в рабочем дереве (к состоянию
+    /// индекса). Необратимо, поэтому — только после подтверждения.
+    fn git_discard(&mut self, app: &mut Program, dir: PathBuf, change: Change) {
+        let shown = change.path.display().to_string();
+        let refusal = if change.unmerged {
+            Some("в файле конфликт — разрешите его или отмените merge/rebase.")
+        } else if change.index == '?' {
+            Some("новый файл ещё не отслеживается Git — удалите его сами, если он не нужен.")
+        } else if change.worktree == '.' {
+            Some("в рабочем дереве нет правок: все изменения файла уже в индексе.")
+        } else {
+            None
+        };
+        if let Some(reason) = refusal {
+            self.say(app, &format!("Git: {shown} — {reason}"));
+            return;
+        }
+        let question = format!("Вернуть {shown} к состоянию индекса?\n\nПравки рабочего дерева будут потеряны безвозвратно.");
+        if dialogs::message_box_rect(app, Rect::new(0, 0, 60, 11), &question, mf::CONFIRMATION | mf::YES_BUTTON | mf::NO_BUTTON, true) != cm::YES {
+            return;
+        }
+        self.start_git(app, dir, "Возврат файла", move |git| {
+            git.discard(&change.path)?;
+            Ok(status(git.snapshot()?, "Правки файла отменены."))
+        });
     }
 }

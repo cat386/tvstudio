@@ -82,6 +82,7 @@ impl Panel {
         let diff = button(&mut window, "~И~зменения", CM_GIT_DIFF);
         let staged = button(&mut window, "Изменения и~н~декса", CM_GIT_DIFF_STAGED);
         let open = button(&mut window, "Отк~р~ыть", CM_GIT_OPEN);
+        let discard = button(&mut window, "Верн~у~ть", CM_GIT_DISCARD);
         let add = button(&mut window, "~+~ В индекс", CM_GIT_STAGE);
         let remove = button(&mut window, "~-~ Из индекса", CM_GIT_UNSTAGE);
         let hunks = button(&mut window, "~Б~локи +", CM_GIT_HUNKS);
@@ -97,7 +98,7 @@ impl Panel {
                 .add(HBox::new().add(item(list_view).expand().stretch(1)).add(scroll1))
                 .space(1)
                 .add(line)
-                .add(HBox::new().spacing(1).add(refresh).add(filter_btn).add(diff).add(staged).add(open))
+                .add(HBox::new().spacing(1).add(refresh).add(filter_btn).add(diff).add(staged).add(open).add(discard))
                 .add(HBox::new().spacing(1).add(add).add(remove).add(hunks).add(hunks_staged).add(commit).add(branch))
                 .add(HBox::new().spacing(1).add(merge).add(rebase).add(cont).add(abort)),
         );

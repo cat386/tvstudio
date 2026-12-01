@@ -79,6 +79,21 @@ impl Ide {
                     self.show_code_actions(app, srv, items);
                 }
             }
+            LspEvent::Symbols { id, items } => {
+                if let Some(Wait::Symbols { project }) = self.lsp_state.wait.remove(&(srv, id)) {
+                    self.show_symbols(app, srv, items, project);
+                }
+            }
+            LspEvent::Rename { id, edits } => {
+                if let Some(Wait::Rename { from, to }) = self.lsp_state.wait.remove(&(srv, id)) {
+                    self.apply_rename(app, srv, &from, &to, edits);
+                }
+            }
+            LspEvent::Signature { id, text } => {
+                if let Some(Wait::Signature { win, line, open }) = self.lsp_state.wait.remove(&(srv, id)) {
+                    self.show_signature(win, line, open, text);
+                }
+            }
             // Сервер узнал новое (версии с crates.io) — подсказки заново для всех его файлов.
             LspEvent::RefreshHints => {
                 let docs: Vec<PathBuf> = self.client(srv).map(|c| c.open_docs()).unwrap_or_default();

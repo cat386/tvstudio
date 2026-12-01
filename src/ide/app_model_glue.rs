@@ -40,9 +40,10 @@ impl Ide {
                 self.say(app, &text);
                 for id in Self::windows::<CodeWindow>(app) {
                     if let Some(w) = app.find_mut::<CodeWindow>(id) {
-                        let fe = &mut w.editor_mut().fe;
-                        if !fe.editor.modified {
-                            fe.load_file();
+                        let ed = w.editor_mut();
+                        if !ed.fe.editor.modified {
+                            ed.fe.load_file();
+                            ed.mark_saved();
                         }
                     }
                 }

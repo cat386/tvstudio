@@ -47,6 +47,8 @@ impl Ide {
             Err(TryRecvError::Disconnected) => Err("Фоновая задача Git прервана".into()),
         };
         self.git.pending = None;
+        // Git мог поменять файлы на диске: открытые окна сверяются сразу.
+        self.disk_checked = None;
         if self.git.running_generation != self.git.generation {
             self.say(app, "Git: фоновая операция закончилась для ранее открытого проекта.");
             return;

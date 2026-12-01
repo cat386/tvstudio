@@ -15,7 +15,9 @@ pub use pages::PagedDialog;
 mod pick;
 pub use pick::{browse_directory, choose_indexed};
 mod project;
+mod quick;
 pub use project::ProjectDialog;
+pub use quick::{quick_pick, score, PickItem, QuickList};
 
 // ======================================================================
 // Окна без тени
@@ -35,9 +37,13 @@ pub fn flat<T: View>(mut v: T) -> T {
     v
 }
 
-/// Модальный диалог без тени (вместо `app.exec_dialog`).
+/// Модальный диалог без тени (вместо `app.exec_dialog`). После него —
+/// «пустое» оповещение: диалог, открытый в простое, а не из события, иначе
+/// оставил бы устаревшую доступность команд (F2, Alt+← не сработали бы).
 pub fn exec<T: View>(app: &mut Program, v: T) -> (u16, T) {
-    app.exec_dialog(flat(v))
+    let result = app.exec_dialog(flat(v));
+    app.put_event(Event::Broadcast(Message::new(CM_REFRESH)));
+    result
 }
 
 /// Окно на рабочий стол без тени (вместо `app.insert_window`).
@@ -362,6 +368,9 @@ pub fn build_options_dialog(o: &BuildOptions, packages: &[String]) -> Dialog {
     field(&mut d, x, 10, "~Ц~ель (--target)", &o.target, 44, Some(TARGETS));
     let pk: Vec<&str> = packages.iter().map(|s| s.as_str()).collect();
     field(&mut d, x, 11, "П~а~кет (-p)", &o.package, 44, (!pk.is_empty()).then_some(&pk[..]));
+    let mut lint = CheckBoxes::check_boxes(Rect::new(x, 12, 68, 13), &["Проверка Alt+F9 — c~l~ippy (вместо check)"]);
+    lint.value = u32::from(o.clippy);
+    d.add(lint);
     field(&mut d, x, 13, "~Д~оп. аргументы cargo", &o.extra, 44, None);
     field(&mut d, x, 14, "Ар~г~ументы программы", &o.run_args, 44, None);
     d.add(StaticText::new(
@@ -398,8 +407,9 @@ pub fn read_build_options(v: &Value) -> Result<BuildOptions, String> {
         no_default_features: flags & 2 != 0,
         target: s_at(&v, 4).trim().to_string(),
         package: s_at(&v, 5).trim().to_string(),
-        extra: s_at(&v, 6).trim().to_string(),
-        run_args: s_at(&v, 7).trim().to_string(),
+        clippy: u(6) & 1 != 0,
+        extra: s_at(&v, 7).trim().to_string(),
+        run_args: s_at(&v, 8).trim().to_string(),
     })
 }
 

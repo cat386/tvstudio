@@ -5,7 +5,7 @@ use super::{git_url, status, Outcome, PullMode, State};
 
 impl Ide {
     pub(in crate::ide) fn git_command(&mut self, app: &mut Program, command: u16) -> bool {
-        if !(CM_GIT_SHOW..=CM_GIT_PULL_MERGE).contains(&command) {
+        if !(CM_GIT_SHOW..=CM_GIT_LAST).contains(&command) {
             return false;
         }
         if self.git.pending.is_some() {
@@ -143,7 +143,7 @@ impl Ide {
             CM_GIT_OPEN => self.git_open_selected(app, dir),
             CM_GIT_HUNKS => self.git_hunks_load(app, dir, false),
             CM_GIT_HUNKS_STAGED => self.git_hunks_load(app, dir, true),
-            CM_GIT_DIFF | CM_GIT_DIFF_STAGED | CM_GIT_STAGE | CM_GIT_UNSTAGE => self.git_selected_command(app, dir, command),
+            CM_GIT_DIFF | CM_GIT_DIFF_STAGED | CM_GIT_STAGE | CM_GIT_UNSTAGE | CM_GIT_DISCARD => self.git_selected_command(app, dir, command),
             CM_GIT_COMMIT => {
                 let index_ready = self
                     .git

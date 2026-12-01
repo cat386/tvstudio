@@ -199,6 +199,35 @@ pub struct CodeAction {
     pub edits: Vec<(PathBuf, Vec<TextEdit>)>,
 }
 
+/// Символ файла или проекта (`documentSymbol`, `workspace/symbol`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Symbol {
+    pub name: String,
+    /// Вид по-растовски: `fn`, `struct`, `mod`… (пусто — неизвестный).
+    pub kind: &'static str,
+    /// Где объявлен: `Parser`, `parser::tests` (пусто — верхний уровень).
+    pub container: String,
+    pub location: Location,
+}
+
+/// Вид символа LSP (`SymbolKind`) — словом Rust.
+pub fn symbol_kind(k: i64) -> &'static str {
+    match k {
+        2..=4 => "mod",
+        5 | 23 => "struct",
+        6 | 12 => "fn",
+        7 | 8 => "field",
+        10 => "enum",
+        11 => "trait",
+        13 => "let",
+        14 => "const",
+        19 => "impl",
+        22 => "variant",
+        26 => "type",
+        _ => "",
+    }
+}
+
 /// Событие от сервера для среды.
 #[derive(Clone, Debug, PartialEq)]
 pub enum LspEvent {
@@ -238,6 +267,21 @@ pub enum LspEvent {
     CodeActions {
         id: i64,
         items: Vec<CodeAction>,
+    },
+    /// Символы файла или проекта.
+    Symbols {
+        id: i64,
+        items: Vec<Symbol>,
+    },
+    /// Правки переименования по файлам (пусто — переименовывать нечего).
+    Rename {
+        id: i64,
+        edits: Vec<(PathBuf, Vec<TextEdit>)>,
+    },
+    /// Подсказка сигнатуры: подпись с выделенным «‹параметром›» (пусто — нет).
+    Signature {
+        id: i64,
+        text: String,
     },
     /// Сервер просит заново запросить подсказки в тексте
     /// (`workspace/inlayHint/refresh`).
@@ -429,6 +473,68 @@ pub fn parse_workspace_edit(e: &Json) -> Vec<(PathBuf, Vec<TextEdit>)> {
     out
 }
 
+/// Символы: иерархия `DocumentSymbol` (вложенные — с путём родителей в
+/// `container`) или плоский `SymbolInformation` (с `location`). Для иерархии
+/// путь файла берётся из запроса — в ответе его нет.
+fn parse_symbols(result: &Json, file: Option<&Path>) -> Vec<Symbol> {
+    fn walk(list: &[Json], file: &Path, container: &str, out: &mut Vec<Symbol>) {
+        for s in list {
+            let name = s.str("name");
+            let kind = symbol_kind(s.int("kind", 0));
+            let range = s.get("selectionRange").or_else(|| s.get("range")).map(parse_range).unwrap_or_default();
+            out.push(Symbol { name: name.clone(), kind, container: container.to_string(), location: Location { path: file.to_path_buf(), range } });
+            let inner = if container.is_empty() { name } else { format!("{container}::{name}") };
+            walk(s.arr("children"), file, &inner, out);
+        }
+    }
+    let Json::Arr(a) = result else { return Vec::new() };
+    let mut out = Vec::new();
+    for s in a {
+        if let Some(loc) = s.get("location") {
+            let path = uri_to_path(&loc.str("uri"));
+            let range = loc.get("range").map(parse_range).unwrap_or_default();
+            out.push(Symbol {
+                name: s.str("name"),
+                kind: symbol_kind(s.int("kind", 0)),
+                container: s.str("containerName"),
+                location: Location { path, range },
+            });
+        } else if let Some(f) = file {
+            walk(std::slice::from_ref(s), f, "", &mut out);
+        }
+    }
+    out
+}
+
+/// Подпись активной сигнатуры; активный параметр — в «‹›». Параметр задан
+/// строкой (ищется в подписи) или парой смещений `[начало, конец]` (UTF-16).
+fn parse_signature(result: &Json) -> String {
+    let sigs = result.arr("signatures");
+    let Some(sig) = sigs.get(result.int("activeSignature", 0).max(0) as usize).or(sigs.first()) else { return String::new() };
+    let label = sig.str("label");
+    let active = sig.get("activeParameter").and_then(|p| p.as_i64()).or_else(|| result.get("activeParameter").and_then(|p| p.as_i64()));
+    let Some(param) = active.and_then(|i| sig.arr("parameters").get(i.max(0) as usize)) else { return label };
+    let to_byte = |u: i64| {
+        let mut units = 0i64;
+        for (b, c) in label.char_indices() {
+            if units >= u {
+                return b;
+            }
+            units += c.len_utf16() as i64;
+        }
+        label.len()
+    };
+    let span = match param.get("label") {
+        Some(Json::Str(s)) => label.find(s.as_str()).map(|a| (a, a + s.len())),
+        Some(Json::Arr(ab)) if ab.len() == 2 => Some((to_byte(ab[0].as_i64().unwrap_or(0)), to_byte(ab[1].as_i64().unwrap_or(0)))),
+        _ => None,
+    };
+    match span {
+        Some((a, b)) if a < b && b <= label.len() => format!("{}‹{}›{}", &label[..a], &label[a..b], &label[b..]),
+        _ => label,
+    }
+}
+
 /// Быстрые исправления: `CodeAction` с `edit`; голые `Command` и действия
 /// только с командой отбрасываются (выполнять команды сервера среда не умеет).
 fn parse_code_actions(result: &Json) -> Vec<CodeAction> {
@@ -485,6 +591,10 @@ pub enum ReqKind {
     References,
     InlayHint,
     CodeAction,
+    DocumentSymbol,
+    WorkspaceSymbol,
+    Rename,
+    SignatureHelp,
     Shutdown,
     Other,
 }
@@ -499,6 +609,8 @@ pub struct LspClient {
     rx: Receiver<Option<Json>>,
     next_id: i64,
     pending: HashMap<i64, ReqKind>,
+    /// Файл запроса символов документа: в ответе-иерархии пути нет.
+    symbol_files: HashMap<i64, PathBuf>,
     /// Открытые документы: версия.
     docs: HashMap<PathBuf, i64>,
     pub encoding: Encoding,
@@ -648,6 +760,7 @@ impl LspClient {
             rx,
             next_id: 1,
             pending: HashMap::new(),
+            symbol_files: HashMap::new(),
             docs: HashMap::new(),
             encoding: Encoding::Utf16,
             ready: false,
@@ -675,11 +788,14 @@ impl LspClient {
                 "references": {},
                 "hover": {"contentFormat": ["markdown", "plaintext"]},
                 "inlayHint": {"dynamicRegistration": false},
+                "documentSymbol": {"hierarchicalDocumentSymbolSupport": true},
+                "rename": {"prepareSupport": false},
+                "signatureHelp": {"signatureInformation": {"parameterInformation": {"labelOffsetSupport": true}}},
                 "codeAction": {"codeActionLiteralSupport": {"codeActionKind": {"valueSet":
                     ["", "quickfix", "refactor", "refactor.extract", "refactor.inline", "refactor.rewrite", "source"]}},
                     "isPreferredSupport": true}
             },
-            "workspace": {"configuration": true, "workspaceFolders": true, "inlayHint": {"refreshSupport": true},
+            "workspace": {"configuration": true, "workspaceFolders": true, "inlayHint": {"refreshSupport": true}, "symbol": {},
                 "workspaceEdit": {"documentChanges": true}}
         }"#,
         )
@@ -849,6 +965,30 @@ impl LspClient {
         self.request("textDocument/codeAction", params, ReqKind::CodeAction)
     }
 
+    /// Символы документа (иерархия или плоский список).
+    pub fn document_symbols(&mut self, p: &Path) -> i64 {
+        let id = self.request("textDocument/documentSymbol", Json::obj(vec![("textDocument", Self::doc_id(p))]), ReqKind::DocumentSymbol);
+        self.symbol_files.insert(id, p.to_path_buf());
+        id
+    }
+
+    /// Символы проекта по запросу (`query` — часть имени).
+    pub fn workspace_symbols(&mut self, query: &str) -> i64 {
+        self.request("workspace/symbol", Json::obj(vec![("query", Json::s(query))]), ReqKind::WorkspaceSymbol)
+    }
+
+    /// Переименовать символ в позиции `pos` в `new_name`.
+    pub fn rename(&mut self, p: &Path, pos: LPos, new_name: &str) -> i64 {
+        let mut v = Self::pos_params(p, pos);
+        v.push(("newName", Json::s(new_name)));
+        self.request("textDocument/rename", Json::obj(v), ReqKind::Rename)
+    }
+
+    /// Подсказка сигнатуры для позиции внутри скобок вызова.
+    pub fn signature_help(&mut self, p: &Path, pos: LPos) -> i64 {
+        self.request("textDocument/signatureHelp", Json::obj(Self::pos_params(p, pos)), ReqKind::SignatureHelp)
+    }
+
     /// Ответить на запрос сервера.
     fn reply(&mut self, id: &Json, result: Json) {
         let m = Json::obj(vec![("jsonrpc", Json::s("2.0")), ("id", id.clone()), ("result", result)]);
@@ -985,6 +1125,13 @@ impl LspClient {
             ReqKind::Definition | ReqKind::References => out.push(LspEvent::Locations { id, items: parse_locations(&result) }),
             ReqKind::InlayHint => out.push(LspEvent::InlayHints { id, items: parse_inlay_hints(&result) }),
             ReqKind::CodeAction => out.push(LspEvent::CodeActions { id, items: parse_code_actions(&result) }),
+            ReqKind::DocumentSymbol => {
+                let file = self.symbol_files.remove(&id);
+                out.push(LspEvent::Symbols { id, items: parse_symbols(&result, file.as_deref()) })
+            }
+            ReqKind::WorkspaceSymbol => out.push(LspEvent::Symbols { id, items: parse_symbols(&result, None) }),
+            ReqKind::Rename => out.push(LspEvent::Rename { id, edits: parse_workspace_edit(&result) }),
+            ReqKind::SignatureHelp => out.push(LspEvent::Signature { id, text: parse_signature(&result) }),
             ReqKind::Shutdown | ReqKind::Other => {}
         }
     }

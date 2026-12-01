@@ -154,6 +154,18 @@ pub struct CodeEditor {
     pub fmt_cmd: Option<String>,
     /// Ошибка последнего форматирования (среда забирает её в окно сообщений).
     pub fmt_error: Option<String>,
+    /// Отпечаток файла на диске, с которым совпадает текст редактора
+    /// (`None` — файла нет). Среда сверяет его с диском в простое.
+    pub disk: Option<DiskStamp>,
+}
+
+/// Отпечаток файла на диске: время изменения и размер.
+pub type DiskStamp = (std::time::SystemTime, u64);
+
+/// Отпечаток файла `path` (`None` — файла нет или он недоступен).
+pub fn disk_stamp(path: &Path) -> Option<DiskStamp> {
+    let m = std::fs::metadata(path).ok().filter(|m| m.is_file())?;
+    Some((m.modified().ok()?, m.len()))
 }
 
 /// Курсор внутри строки (нечётное число неэкранированных `"` до него) или
@@ -204,7 +216,42 @@ impl CodeEditor {
             auto_closed: Vec::new(),
             fmt_cmd: None,
             fmt_error: None,
+            disk: disk_stamp(path),
         }
+    }
+
+    /// Текст только что записан на диск или прочитан с него: запомнить
+    /// отпечаток файла. Без несохранённых правок — иначе это не «своё»
+    /// состояние файла (например, запись не удалась).
+    pub fn mark_saved(&mut self) {
+        if !self.fe.editor.modified && !self.fe.file_name.as_os_str().is_empty() {
+            self.disk = disk_stamp(&self.fe.file_name);
+        }
+    }
+
+    /// Совпадает ли текст редактора с текстом файла `disk` (без учёта
+    /// «\r\n» и перевода строки в конце: редактор хранит строки без них).
+    pub fn same_text(&self, disk: &str) -> bool {
+        let disk = disk.replace("\r\n", "\n");
+        disk.trim_end_matches('\n') == self.fe.editor.text().trim_end_matches('\n')
+    }
+
+    /// Заменить весь текст: курсор остаётся на той же строке, прокрутка —
+    /// на месте, замена — один шаг отмены (Ctrl+Z возвращает прежний текст).
+    pub fn replace_text(&mut self, new: &str) {
+        let e = &mut self.fe.editor;
+        let cur = e.cursor();
+        let delta = e.delta;
+        let last = e.line_count().saturating_sub(1);
+        let end = Pos::new(last, e.line(last).chars().count());
+        e.set_select(Pos::new(0, 0), end);
+        e.insert_text(new, false);
+        let line = cur.line.min(e.line_count().saturating_sub(1));
+        let p = Pos::new(line, cur.col.min(e.line(line).chars().count()));
+        e.set_select(p, p);
+        e.scroll_to(delta.x, delta.y);
+        e.track_cursor(false);
+        self.completion = None;
     }
 
     /// Отформатировать текст rustfmt (если включено и это файл .rs).
@@ -217,8 +264,7 @@ impl CodeEditor {
         if self.lang != Lang::Rust || path.extension().map(|x| x != "rs").unwrap_or(true) {
             return false;
         }
-        let e = &mut self.fe.editor;
-        let text = e.text();
+        let text = self.fe.editor.text();
         let new = match crate::rustfmt::format(&text, &path, &cmd) {
             Ok(t) => t,
             Err(err) => {
@@ -231,19 +277,14 @@ impl CodeEditor {
         if new.trim_end_matches('\n') == text.trim_end_matches('\n') {
             return false;
         }
-        let cur = e.cursor();
-        let delta = e.delta;
-        let last = e.line_count().saturating_sub(1);
-        let end = Pos::new(last, e.line(last).chars().count());
-        e.set_select(Pos::new(0, 0), end);
-        e.insert_text(&new, false);
-        let line = cur.line.min(e.line_count().saturating_sub(1));
-        let p = Pos::new(line, cur.col.min(e.line(line).chars().count()));
-        e.set_select(p, p);
-        e.scroll_to(delta.x, delta.y);
-        e.track_cursor(false);
-        self.completion = None;
+        self.replace_text(&new);
         true
+    }
+
+    /// Текст строки до только что набранного символа (слева от курсора).
+    fn line_before_cursor(&self) -> String {
+        let c = self.fe.editor.cursor();
+        self.fe.editor.line(c.line).chars().take(c.col.saturating_sub(1)).collect()
     }
 
     /// Начало слова под курсором (слева от курсора).
@@ -528,6 +569,10 @@ impl CodeEditor {
     /// версии пакета от crates-lsp) сами открывают дополнение.
     fn after_typing(&mut self, key: Key, ctx: &mut Ctx) {
         let Key::Char(ch) = key else { return };
+        // Скобка вызова или запятая между аргументами — подсказка сигнатуры.
+        if self.lang == Lang::Rust && (ch == '(' || ch == ',') && !in_string_or_comment(&self.line_before_cursor(), self.lang) {
+            ctx.post_command(CM_SIGNATURE, Info::None);
+        }
         // Буква имени — список сам (или заново, если прежний был неполным).
         if self.auto_complete && self.lang == Lang::Rust && is_ident_char(ch) {
             if let Some(c) = &self.completion {
@@ -910,7 +955,8 @@ impl View for CodeEditor {
             }
         }
         // Сохранение: сначала rustfmt.
-        if focused && matches!(ev.command(), Some(cm::SAVE) | Some(cm::SAVE_AS)) && self.format_now() {
+        let saving = focused && matches!(ev.command(), Some(cm::SAVE) | Some(cm::SAVE_AS));
+        if saving && self.format_now() {
             self.resync(ctx);
         }
         let key = match ev {
@@ -918,6 +964,9 @@ impl View for CodeEditor {
             _ => None,
         };
         self.fe.handle_event(ev, ctx);
+        if saving {
+            self.mark_saved();
+        }
         if let Some(k) = key {
             self.after_typing(k, ctx);
         }
@@ -925,6 +974,8 @@ impl View for CodeEditor {
 
     fn exec_result(&mut self, tag: u16, command: u16, view: Box<dyn View>, ctx: &mut Ctx) {
         self.fe.exec_result(tag, command, view, ctx);
+        // Ответ «Сохранить как»: файл записан под новым именем.
+        self.mark_saved();
     }
 
     fn update_commands(&self, ctx: &mut Ctx) {
@@ -960,13 +1011,15 @@ pub struct Gutter {
     pub cur: usize,
     /// Пометки: (номер строки с 0, вид).
     pub marks: Vec<(usize, MsgKind)>,
+    /// Точки останова (номера строк с 0) — «♦», важнее пометки ошибки.
+    pub breaks: Vec<usize>,
 }
 
 impl Gutter {
     pub fn new(bounds: Rect) -> Self {
         let mut vs = ViewState::new(bounds);
         vs.grow_mode = gf::GROW_HI_Y;
-        Gutter { vs, top: 0, count: 1, cur: 0, marks: Vec::new() }
+        Gutter { vs, top: 0, count: 1, cur: 0, marks: Vec::new(), breaks: Vec::new() }
     }
 }
 
@@ -988,7 +1041,9 @@ impl View for Gutter {
             if li < self.count {
                 let s = format!("{:>width$}", li + 1, width = w.saturating_sub(2));
                 b.move_str(1, &s, if li == self.cur { cur } else { dim });
-                if let Some((_, k)) = self.marks.iter().find(|(l, _)| *l == li) {
+                if self.breaks.contains(&li) {
+                    b.move_str(0, "♦", err);
+                } else if let Some((_, k)) = self.marks.iter().find(|(l, _)| *l == li) {
                     match k {
                         MsgKind::Error => b.move_str(0, "●", err),
                         _ => b.move_str(0, "▲", warn),
@@ -1058,6 +1113,16 @@ impl CodeWindow {
         let id = self.gutter_id;
         if let Some(g) = self.win.group.find_mut::<Gutter>(id) {
             g.marks = marks;
+        }
+    }
+
+    /// Точки останова (номера строк с 0).
+    pub fn set_breakpoints(&mut self, lines: Vec<usize>) {
+        let id = self.gutter_id;
+        if let Some(g) = self.win.group.find_mut::<Gutter>(id) {
+            if g.breaks != lines {
+                g.breaks = lines;
+            }
         }
     }
 

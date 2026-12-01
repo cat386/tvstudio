@@ -16,6 +16,28 @@ pub const CM_GENERATE: u16 = 146;
 pub const CM_BUILD_OPTS: u16 = 147;
 /// Собрать и отладить (lldb/gdb).
 pub const CM_DEBUG: u16 = 148;
+/// Тест под курсором (или тесты модуля под курсором).
+pub const CM_TEST_HERE: u16 = 149;
+/// Повторить последний запуск тестов.
+pub const CM_TEST_AGAIN: u16 = 211;
+
+// --- Навигация и рефакторинг ---
+/// Перейти к файлу проекта по имени (фильтр по набору).
+pub const CM_GOTO_FILE: u16 = 212;
+/// Символ текущего файла (LSP `documentSymbol`).
+pub const CM_SYMBOL_FILE: u16 = 213;
+/// Символ проекта по имени (LSP `workspace/symbol`).
+pub const CM_SYMBOL_PROJECT: u16 = 214;
+/// Переименовать символ под курсором (LSP `rename`).
+pub const CM_RENAME: u16 = 215;
+/// Подсказка сигнатуры (редактор шлёт её после «(» и «,»).
+pub const CM_SIGNATURE: u16 = 216;
+
+// --- Отладка ---
+/// Поставить или снять точку останова на строке курсора.
+pub const CM_BREAKPOINT: u16 = 217;
+/// Убрать все точки останова проекта.
+pub const CM_BREAKPOINTS_CLEAR: u16 = 218;
 
 // --- Формы ---
 pub const CM_NEW_FORM: u16 = 150;
@@ -145,6 +167,14 @@ pub const CM_GIT_REBASE_UPSTREAM: u16 = 1277;
 pub const CM_GIT_CONTINUE: u16 = 1278;
 pub const CM_GIT_ABORT: u16 = 1279;
 pub const CM_GIT_PULL_MERGE: u16 = 1280;
+pub const CM_GIT_DISCARD: u16 = 1281;
+/// Последняя команда Git: обработчик Git принимает `CM_GIT_SHOW..=CM_GIT_LAST`.
+pub const CM_GIT_LAST: u16 = CM_GIT_DISCARD;
+
+/// «Пустое» оповещение: его никто не обрабатывает, но после любого события
+/// tvision обновляет полосы прокрутки, индикатор и доступность команд —
+/// нужно после правок текста и диалогов, начатых не из события (в простое).
+pub const CM_REFRESH: u16 = 0xFFFE;
 
 pub const HC_DIALOG: u16 = 1010;
 pub const HC_PAGED_DIALOG: u16 = 1011;

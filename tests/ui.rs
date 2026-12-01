@@ -923,3 +923,220 @@ fn editor_pairs_keep_cursor_inside_and_paste_is_literal() {
         assert_eq!(e.cursor(), Pos::new(1, 5));
     }
 }
+
+/// Файл изменили на диске вне редактора: без несохранённых правок он
+/// перечитывается сам (Ctrl+Z возвращает прежний текст), с правками —
+/// среда спрашивает; собственное сохранение тревоги не поднимает.
+#[test]
+fn external_file_changes_are_noticed() {
+    let mut t = T::new("disk");
+    let f = t.dir.join("src").join("ext.rs");
+    std::fs::write(&f, "fn a() {}\n").unwrap();
+    let id = t.ide.open_file(&mut t.app, &f, None).unwrap();
+    t.pump();
+    let text = |t: &T| t.app.find::<CodeWindow>(id).unwrap().editor().fe.editor.text();
+    let modified = |t: &T| t.app.find::<CodeWindow>(id).unwrap().editor().fe.editor.modified;
+    let said = |t: &T, what: &str| {
+        let m = t.app.find::<tvstudio::toolwins::MessagesWindow>(t.ide.messages.unwrap()).unwrap();
+        m.entries.iter().filter(|e| e.text.contains(what)).count()
+    };
+
+    // Правок нет — файл перечитывается без вопросов.
+    std::fs::write(&f, "fn a() {}\nfn b() {}\n").unwrap();
+    t.ide.check_disk(&mut t.app, true);
+    assert_eq!(text(&t).trim_end(), "fn a() {}\nfn b() {}");
+    assert!(!modified(&t));
+    assert_eq!(said(&t, "перечитан с диска"), 1);
+    t.key(kb::ctrl('Z'));
+    assert_eq!(text(&t).trim_end(), "fn a() {}");
+
+    // Своё сохранение (F2) — не внешнее изменение, даже если сразу после него
+    // набрать текст (раньше проверки, которая обновила бы отпечаток файла).
+    t.key(kb::F2);
+    assert!(!modified(&t));
+    let typed = t.typed("// после F2\n");
+    t.app.find_mut::<CodeWindow>(id).unwrap().goto(1, 1);
+    t.keys(&typed);
+    // «Да» в очереди перечитало бы файл, если бы среда ошибочно спросила.
+    t.app.put_event(Event::command_event(cm::YES));
+    t.ide.check_disk(&mut t.app, true);
+    t.pump();
+    assert!(text(&t).starts_with("// после F2"), "{}", text(&t));
+    assert_eq!(said(&t, "перечитан с диска"), 1);
+    t.key(kb::F2);
+
+    // Есть правки и ответ «Нет» — правки остаются, повторно не спрашивает.
+    let typed = t.typed("// моё\n");
+    t.app.find_mut::<CodeWindow>(id).unwrap().goto(1, 1);
+    t.keys(&typed);
+    std::fs::write(&f, "fn changed_outside() {}\n").unwrap();
+    t.app.put_event(Event::command_event(cm::NO));
+    t.ide.check_disk(&mut t.app, true);
+    assert!(text(&t).starts_with("// моё"), "{}", text(&t));
+    assert!(modified(&t));
+    t.ide.check_disk(&mut t.app, true);
+    assert!(text(&t).starts_with("// моё"));
+
+    // Ещё одно внешнее изменение и ответ «Да» — текст с диска.
+    std::fs::write(&f, "fn changed_again_outside() {}\n").unwrap();
+    t.app.put_event(Event::command_event(cm::YES));
+    t.ide.check_disk(&mut t.app, true);
+    assert_eq!(text(&t).trim_end(), "fn changed_again_outside() {}");
+    assert!(!modified(&t));
+
+    // Файл удалили — текст остаётся и помечен изменённым, F2 вернёт файл.
+    std::fs::remove_file(&f).unwrap();
+    t.ide.check_disk(&mut t.app, true);
+    assert!(modified(&t));
+    assert_eq!(said(&t, "удалён с диска"), 1);
+    t.ide.check_disk(&mut t.app, true);
+    assert_eq!(said(&t, "удалён с диска"), 1);
+    t.key(kb::F2);
+    assert_eq!(std::fs::read_to_string(&f).unwrap().trim_end(), "fn changed_again_outside() {}");
+}
+
+/// F7 — тест под курсором, Shift+F7 — повтор: настоящий `cargo test` на
+/// маленьком проекте. Упавший тест — ошибка с местом паники (F8 ведёт к
+/// ней), итог — числа тестов, а не ошибок компилятора.
+#[test]
+fn test_under_cursor_runs_and_reports_failures() {
+    let base = std::env::temp_dir().join(format!("tvs_ui_tests_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(&base).unwrap();
+    let p = Project::create_rust(&base, "demo").unwrap();
+    let main = p.dir.join("src").join("main.rs");
+    let src = "fn main() {}\n\nfn double(x: i32) -> i32 {\n    x * 2\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn doubles() {\n        assert_eq!(double(2), 4);\n    }\n\n    #[test]\n    fn fails() {\n        assert_eq!(double(2), 5);\n    }\n}\n";
+    std::fs::write(&main, src).unwrap();
+    let mut b = HeadlessBackend::new(120, 40);
+    b.esc_budget = 0;
+    let mut app = Program::new(Box::new(b), Some(menu_bar()), Some(status_line()));
+    let mut ide = Ide::new(Config { lsp_enabled: false, ..Config::default() }, true);
+    ide.startup(&mut app, vec![p.file().display().to_string()]);
+    app.pump(&mut ide);
+    let mut t = T { app, ide, dir: p.dir.clone() };
+    let id = t.ide.open_file(&mut t.app, &main, None).unwrap();
+    t.pump();
+    let msgs = |t: &T| t.app.find::<tvstudio::toolwins::MessagesWindow>(t.ide.messages.unwrap()).unwrap().entries.clone();
+    let run = |t: &mut T, key: KeyEvent| {
+        t.app.focus(id);
+        t.key(key);
+        let t0 = std::time::Instant::now();
+        while t.ide.job.is_some() {
+            assert!(t0.elapsed().as_secs() < 240, "cargo test не завершился");
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            t.pump();
+        }
+        t.pump();
+    };
+    let summary = |t: &T| msgs(t).iter().rev().find(|e| e.text.starts_with("— Тесты:")).map(|e| e.text.clone()).unwrap_or_default();
+
+    // Курсор в упавшем тесте — запускается он один.
+    t.app.find_mut::<CodeWindow>(id).unwrap().goto(18, 9);
+    run(&mut t, kb::f(7));
+    let m = msgs(&t);
+    assert!(m.iter().any(|e| e.text == "— Запуск: тест tests::fails"), "{:?}", m);
+    assert!(summary(&t).contains("с ошибками") && summary(&t).contains("прошло 0, упало 1, пропущено 0"), "{}", summary(&t));
+    let panic = m.iter().find(|e| e.text.contains("panicked at")).expect("строка паники");
+    assert_eq!(panic.kind, tvstudio::toolwins::MsgKind::Error);
+    let (file, line, _) = panic.loc.clone().expect("место паники");
+    assert_eq!((file.replace('\\', "/").as_str(), line), ("src/main.rs", 18));
+    assert!(m.iter().any(|e| e.text == "test tests::fails ... FAILED" && e.kind == tvstudio::toolwins::MsgKind::Error));
+    // F8 — к месту паники.
+    t.cmd(CM_NEXT_ERR);
+    let cur = Ide::current_window(&t.app).and_then(|w| t.app.find::<CodeWindow>(w)).map(|w| (w.path(), w.editor().fe.editor.cursor().line));
+    assert_eq!(cur, Some((main.clone(), 17)));
+
+    // Курсор в модуле вне функций — все тесты модуля.
+    t.app.find_mut::<CodeWindow>(id).unwrap().goto(10, 1);
+    run(&mut t, kb::f(7));
+    assert!(msgs(&t).iter().any(|e| e.text == "— Запуск: тесты модуля tests"), "{:?}", msgs(&t));
+    assert!(summary(&t).contains("прошло 1, упало 1"), "{}", summary(&t));
+
+    // Shift+F7 — тот же запуск ещё раз (курсор уже в другом месте).
+    t.app.find_mut::<CodeWindow>(id).unwrap().goto(1, 1);
+    run(&mut t, kb::shift_f(7));
+    assert!(msgs(&t).iter().any(|e| e.text == "— Запуск: тесты модуля tests"), "{:?}", msgs(&t));
+
+    // Исправили тест — все тесты проходят.
+    std::fs::write(&main, src.replace("double(2), 5", "double(2), 4")).unwrap();
+    t.ide.check_disk(&mut t.app, true);
+    t.cmd(CM_TEST);
+    let t0 = std::time::Instant::now();
+    while t.ide.job.is_some() {
+        assert!(t0.elapsed().as_secs() < 240);
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        t.pump();
+    }
+    t.pump();
+    assert!(summary(&t).contains("успешно") && summary(&t).contains("прошло 2, упало 0"), "{}", summary(&t));
+    let _ = t.dir;
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// Ctrl+P — перейти к файлу: набор фильтрует список (имя файла важнее
+/// пути), Enter открывает файл; формы в списке нет — они в дизайнере.
+#[test]
+fn goto_file_filters_by_typing() {
+    let mut t = T::new("gotofile");
+    t.app.put_event(Event::KeyDown(kb::ctrl('P')));
+    let cargo = t.dir.join("Cargo.toml");
+    let open = |t: &T| Ide::windows::<CodeWindow>(&t.app).iter().any(|&id| t.app.find::<CodeWindow>(id).unwrap().path() == cargo);
+    assert!(!open(&t), "Cargo.toml ещё не открыт");
+    for c in "carg".chars() {
+        t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+    }
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.pump();
+    let cur = Ide::current_window(&t.app).and_then(|id| t.app.find::<CodeWindow>(id)).map(|w| w.path());
+    assert_eq!(cur, Some(cargo.clone()));
+}
+
+/// Ctrl+B — точка останова: «◆» на полосе номеров, запись в файле проекта,
+/// сдвиг при вставке строк выше; повторное Ctrl+B и «Убрать точки» — снимают.
+#[test]
+fn breakpoints_toggle_persist_and_follow_edits() {
+    let mut t = T::new("breakpoints");
+    let main = t.dir.join("src").join("main.rs");
+    let id = t.ide.open_file(&mut t.app, &main, None).unwrap();
+    t.pump();
+    let bps = |t: &T| t.ide.project.as_ref().unwrap().breakpoints.clone();
+    let gutter = |t: &T| {
+        let w = t.app.find::<CodeWindow>(id).unwrap();
+        w.win.group.find::<tvstudio::codeedit::Gutter>(w.gutter_id).unwrap().breaks.clone()
+    };
+    let at = |t: &mut T, line: usize| {
+        t.app.focus(id);
+        t.app.find_mut::<CodeWindow>(id).unwrap().goto(line, 1);
+        t.pump();
+    };
+    at(&mut t, 2);
+    t.key(kb::ctrl('B'));
+    assert_eq!(bps(&t), vec![("src/main.rs".to_string(), 2)]);
+    assert!(std::fs::read_to_string(t.ide.project.as_ref().unwrap().file()).unwrap().contains("src/main.rs:2"));
+    assert_eq!(gutter(&t), vec![1]);
+    assert!(t.screen().contains('♦'), "{}", t.screen());
+
+    // Две новые строки в начале файла — точка уезжает вниз вместе с кодом.
+    at(&mut t, 1);
+    t.keys(&[kb::ENTER, kb::ENTER]);
+    t.pump();
+    assert_eq!(bps(&t), vec![("src/main.rs".to_string(), 4)]);
+    assert_eq!(gutter(&t), vec![3]);
+
+    // Повторное Ctrl+B на той же строке — снимает.
+    at(&mut t, 4);
+    t.key(kb::ctrl('B'));
+    assert!(bps(&t).is_empty());
+    assert!(gutter(&t).is_empty());
+    assert!(!t.screen().contains('♦'));
+
+    // «Убрать точки останова» — все разом.
+    for line in [1, 3] {
+        at(&mut t, line);
+        t.key(kb::ctrl('B'));
+    }
+    assert_eq!(bps(&t).len(), 2);
+    t.cmd(CM_BREAKPOINTS_CLEAR);
+    assert!(bps(&t).is_empty());
+    assert!(!std::fs::read_to_string(t.ide.project.as_ref().unwrap().file()).unwrap().contains("breakpoints"));
+}

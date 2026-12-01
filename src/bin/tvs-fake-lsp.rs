@@ -22,6 +22,12 @@
 //!   ок» (`changes`, предпочтительное), «Удалить строку» (`documentChanges`)
 //!   и действие с одной лишь командой (клиент должен его отбросить).
 //!
+//! * символы документа: каждая `fn имя` — функция (иерархия: вложенные в
+//!   `mod имя {` — дети модуля); символы проекта — `fn`, где имя содержит запрос;
+//! * переименование: все вхождения слова целиком во всех открытых документах;
+//! * подсказка сигнатуры: слово перед открытой скобкой и строка `fn слово(…)`
+//!   в любом документе; активный параметр — по числу запятых до курсора.
+//!
 //! Перед ответом на initialize сервер сам спрашивает клиента
 //! (`workspace/configuration`, `window/workDoneProgress/create`) и
 //! сообщает ход «индексации» — клиент обязан это пережить.
@@ -190,7 +196,7 @@ fn main() {
                 let offered = p.get("capabilities").and_then(|c| c.get("general")).map(|g| g.strings("positionEncodings")).unwrap_or_default();
                 let enc = if offered.iter().any(|e| e == "utf-32") { "utf-32" } else { "utf-16" };
                 let caps = json::parse(&format!(
-                    r#"{{"positionEncoding":"{}","textDocumentSync":1,"completionProvider":{{"triggerCharacters":[".",":"]}},"hoverProvider":true,"definitionProvider":true,"referencesProvider":true,"inlayHintProvider":true,"codeActionProvider":{{"codeActionKinds":["quickfix"]}}}}"#,
+                    r#"{{"positionEncoding":"{}","textDocumentSync":1,"completionProvider":{{"triggerCharacters":[".",":"]}},"hoverProvider":true,"definitionProvider":true,"referencesProvider":true,"inlayHintProvider":true,"documentSymbolProvider":true,"workspaceSymbolProvider":true,"renameProvider":true,"signatureHelpProvider":{{"triggerCharacters":["(",","]}},"codeActionProvider":{{"codeActionKinds":["quickfix"]}}}}"#,
                     enc
                 ))
                 .unwrap();
@@ -386,6 +392,120 @@ fn main() {
                     ]));
                 }
                 reply(id.as_ref().unwrap(), Json::Arr(v));
+            }
+            "textDocument/documentSymbol" => {
+                let text = docs.get(&doc_uri).cloned().unwrap_or_default();
+                // Иерархия: функции верхнего уровня и модули с функциями внутри.
+                let mut top: Vec<Json> = Vec::new();
+                let mut module: Option<(String, usize, Vec<Json>)> = None;
+                for (li, line) in text.lines().enumerate() {
+                    let t = line.trim_start();
+                    let col = line.chars().count() - t.chars().count();
+                    let item = |name: &str, kind: i64, start: usize, children: Vec<Json>| {
+                        let r = range(li, start, start + name.chars().count());
+                        Json::obj(vec![
+                            ("name", Json::s(name)),
+                            ("kind", Json::i(kind)),
+                            ("range", r.clone()),
+                            ("selectionRange", r),
+                            ("children", Json::Arr(children)),
+                        ])
+                    };
+                    if let Some(rest) = t.strip_prefix("mod ") {
+                        let name: String = rest.chars().take_while(|c| is_ident(*c)).collect();
+                        module = Some((name, li, Vec::new()));
+                    } else if let Some(rest) = t.strip_prefix("fn ") {
+                        let name: String = rest.chars().take_while(|c| is_ident(*c)).collect();
+                        let f = item(&name, 12, col + 3, vec![]);
+                        match &mut module {
+                            Some((_, _, kids)) if col > 0 => kids.push(f),
+                            _ => top.push(f),
+                        }
+                    } else if t.starts_with('}') && col == 0 {
+                        if let Some((name, at, kids)) = module.take() {
+                            let r = range(at, 4, 4 + name.chars().count());
+                            top.push(Json::obj(vec![
+                                ("name", Json::s(&name)),
+                                ("kind", Json::i(2)),
+                                ("range", r.clone()),
+                                ("selectionRange", r),
+                                ("children", Json::Arr(kids)),
+                            ]));
+                        }
+                    }
+                }
+                reply(id.as_ref().unwrap(), Json::Arr(top));
+            }
+            "workspace/symbol" => {
+                let q = p.str("query").to_lowercase();
+                let mut v = Vec::new();
+                let mut uris: Vec<&String> = docs.keys().collect();
+                uris.sort();
+                for uri in uris {
+                    for (li, line) in docs[uri].lines().enumerate() {
+                        let t = line.trim_start();
+                        if let Some(rest) = t.strip_prefix("fn ") {
+                            let name: String = rest.chars().take_while(|c| is_ident(*c)).collect();
+                            if name.to_lowercase().contains(&q) {
+                                let col = line.chars().count() - t.chars().count() + 3;
+                                let loc = Json::obj(vec![("uri", Json::s(uri)), ("range", range(li, col, col + name.chars().count()))]);
+                                v.push(Json::obj(vec![
+                                    ("name", Json::s(&name)),
+                                    ("kind", Json::i(12)),
+                                    ("location", loc),
+                                    ("containerName", Json::s("demo")),
+                                ]));
+                            }
+                        }
+                    }
+                }
+                reply(id.as_ref().unwrap(), Json::Arr(v));
+            }
+            "textDocument/rename" => {
+                let text = docs.get(&doc_uri).cloned().unwrap_or_default();
+                let w = word_at(&text, at.0, at.1);
+                let new = p.str("newName");
+                let mut changes = Vec::new();
+                for (uri, t) in &docs {
+                    let edits: Vec<Json> = occurrences(t, &w)
+                        .into_iter()
+                        .map(|(l, c)| Json::obj(vec![("range", range(l, c, c + w.chars().count())), ("newText", Json::s(&new))]))
+                        .collect();
+                    if !edits.is_empty() {
+                        changes.push((uri.as_str(), Json::Arr(edits)));
+                    }
+                }
+                let result = if changes.is_empty() { Json::Null } else { Json::obj(vec![("changes", Json::obj(changes))]) };
+                reply(id.as_ref().unwrap(), result);
+            }
+            "textDocument/signatureHelp" => {
+                let text = docs.get(&doc_uri).cloned().unwrap_or_default();
+                let l: Vec<char> = text.lines().nth(at.0).unwrap_or("").chars().collect();
+                let upto = at.1.min(l.len());
+                let open = (0..upto).rev().find(|&i| l[i] == '(');
+                let mut result = Json::Null;
+                if let Some(o) = open {
+                    let name = word_at(&text, at.0, o);
+                    let commas = l[o..upto].iter().filter(|c| **c == ',').count();
+                    for t in docs.values() {
+                        for line in t.lines() {
+                            let s = line.trim();
+                            if let Some(rest) = s.strip_prefix(&format!("fn {name}(")) {
+                                let params: Vec<&str> =
+                                    rest.split(')').next().unwrap_or("").split(',').map(str::trim).filter(|x| !x.is_empty()).collect();
+                                let label = format!("fn {}({})", name, params.join(", "));
+                                let ps: Vec<Json> = params.iter().map(|x| Json::obj(vec![("label", Json::s(x))])).collect();
+                                let sig = Json::obj(vec![("label", Json::s(&label)), ("parameters", Json::Arr(ps))]);
+                                result = Json::obj(vec![
+                                    ("signatures", Json::Arr(vec![sig])),
+                                    ("activeSignature", Json::i(0)),
+                                    ("activeParameter", Json::i(commas as i64)),
+                                ]);
+                            }
+                        }
+                    }
+                }
+                reply(id.as_ref().unwrap(), result);
             }
             "shutdown" => reply(id.as_ref().unwrap(), Json::Null),
             "exit" => return,

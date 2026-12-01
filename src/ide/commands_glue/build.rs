@@ -6,7 +6,9 @@ impl Ide {
     pub(in crate::ide::commands_glue) fn command_build(&mut self, app: &mut Program, c: u16) -> bool {
         match c {
             CM_CHECK => {
-                self.cargo(app, &["check", "--message-format=short"], "Проверка", After::Nothing);
+                let clippy = self.project.as_ref().is_some_and(|p| p.build.clippy);
+                let tool = if clippy { "clippy" } else { "check" };
+                self.cargo(app, &[tool, "--message-format=short"], "Проверка", After::Nothing);
                 true
             }
             CM_BUILD => {
@@ -21,8 +23,25 @@ impl Ide {
                 self.debug_build(app);
                 true
             }
+            CM_BREAKPOINT => {
+                self.toggle_breakpoint(app);
+                true
+            }
+            CM_BREAKPOINTS_CLEAR => {
+                self.clear_breakpoints(app);
+                true
+            }
             CM_TEST => {
-                self.cargo(app, &["test", "--message-format=short"], "Тесты", After::Nothing);
+                self.run_tests(app, Vec::new(), "все тесты".into());
+                true
+            }
+            CM_TEST_HERE => {
+                self.test_here(app);
+                true
+            }
+            CM_TEST_AGAIN => {
+                let (args, label) = self.last_test.clone().unwrap_or_else(|| (Vec::new(), "все тесты".into()));
+                self.run_tests(app, args, label);
                 true
             }
             CM_CLEAN => {

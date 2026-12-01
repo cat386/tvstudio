@@ -91,7 +91,7 @@ impl Ide {
                 .unwrap_or_else(|| loc.path.display().to_string());
             self.msgs(app).push(MsgEntry {
                 text: format!("{}:{}:{}: {}", shown, loc.range.start.line + 1, col, text.trim()),
-                kind: MsgKind::Note,
+                kind: MsgKind::Found,
                 loc: Some((loc.path.display().to_string(), loc.range.start.line + 1, col)),
             });
         }

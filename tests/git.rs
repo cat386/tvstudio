@@ -174,3 +174,43 @@ fn wait_screen(app: &mut Program, ide: &mut Ide, text: &str) {
         std::thread::sleep(Duration::from_millis(10));
     }
 }
+
+/// «Вернуть» в панели Git: после подтверждения правки рабочего дерева
+/// отменяются, а открытый в редакторе файл перечитывается с диска.
+#[test]
+fn git_panel_discard_restores_file_and_reloads_editor() {
+    let temp = Temp::new("discard");
+    let project = Project::create_rust(&temp.0, "demo").unwrap();
+    let git = Git { executable: "git", cwd: &project.dir };
+    git.init("main").unwrap();
+    git.identity(true, "TVStudio Test", "tvstudio@example.invalid").unwrap();
+    for (key, value) in [("commit.gpgsign", "false"), ("core.autocrlf", "false")] {
+        assert!(Command::new("git").current_dir(&project.dir).args(["config", "--local", key, value]).status().unwrap().success());
+    }
+    git.stage(std::path::Path::new(".")).unwrap();
+    git.commit("Начало").unwrap();
+    let main = project.dir.join("src").join("main.rs");
+    let original = fs::read_to_string(&main).unwrap();
+    fs::write(&main, "fn main() {\n    println!(\"правка\");\n}\n").unwrap();
+
+    let backend = HeadlessBackend::new(115, 35);
+    let mut app = Program::new(Box::new(backend), Some(menu_bar()), Some(status_line()));
+    let mut ide = Ide::new(Config { lsp_enabled: false, ..Config::default() }, true);
+    ide.startup(&mut app, vec![project.file().display().to_string()]);
+    let id = ide.open_file(&mut app, &main, None).unwrap();
+    app.put_event(Event::command_event(CM_GIT_SHOW));
+    wait_screen(&mut app, &mut ide, "Изменён  src/main.rs");
+
+    // Команда спрашивает подтверждение: ответ «Да» уже в очереди.
+    app.put_event(Event::command_event(CM_GIT_DISCARD));
+    app.put_event(Event::command_event(cm::YES));
+    wait_screen(&mut app, &mut ide, "Правки файла отменены");
+    assert_eq!(fs::read_to_string(&main).unwrap(), original);
+    let start = std::time::Instant::now();
+    let editor_text = |app: &Program| app.find::<tvstudio::codeedit::CodeWindow>(id).unwrap().editor().fe.editor.text();
+    while editor_text(&app).trim_end() != original.trim_end() {
+        assert!(start.elapsed() < Duration::from_secs(8), "редактор не перечитал файл:\n{}", editor_text(&app));
+        app.pump(&mut ide);
+        std::thread::sleep(Duration::from_millis(10));
+    }
+}

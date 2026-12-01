@@ -107,6 +107,7 @@ fn build_options_dialog_roundtrip() {
         package: "app".into(),
         extra: "--locked".into(),
         run_args: "--x \"y z\"".into(),
+        clippy: true,
     };
     let d = build_options_dialog(&o, &["app".into(), "lib".into()]);
     let r = read_build_options(&d.get_data()).unwrap();
@@ -138,4 +139,21 @@ fn new_project_dialog_kinds() {
     let np = read_new_project(&d.get_data(), false).unwrap();
     assert_eq!(np.kind, ProjectKind::Tvision);
     assert!(np.dep.is_some());
+}
+
+#[test]
+fn quick_pick_ranks_name_matches_first() {
+    let it = |text: &str, key: &str| PickItem::new(text, key);
+    let main = it("src/main.rs", "main.rs");
+    let domain = it("src/domain/model.rs", "model.rs");
+    let ui = it("src/ui.rs", "ui.rs");
+    // Начало имени — лучше вхождения в путь; буквы вразбивку — хуже всего.
+    assert_eq!(score("ma", &main), Some(0));
+    assert_eq!(score("ain", &main), Some(1));
+    assert_eq!(score("domain", &domain), Some(2));
+    assert_eq!(score("mdl", &domain), Some(3));
+    assert_eq!(score("sdm", &domain), Some(4));
+    assert_eq!(score("xyz", &ui), None);
+    assert_eq!(score("", &ui), Some(0));
+    assert_eq!(score("UI", &ui), Some(0), "регистр не важен");
 }

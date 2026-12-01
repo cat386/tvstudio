@@ -340,6 +340,9 @@ pub enum MsgKind {
     Error,
     Warning,
     Note,
+    /// Найденное место (поиск по файлам, ссылки): F8 ходит по нему, но
+    /// это не замечание компилятора и в счёт ошибок не входит.
+    Found,
 }
 
 /// Строка в окне сообщений.
@@ -351,11 +354,68 @@ pub struct MsgEntry {
     pub loc: Option<(String, usize, usize)>,
 }
 
+/// Итоги тестов за запуск: `cargo test` печатает строку «test result:» для
+/// каждого тестового бинарника (и doc-тестов) — их складываем.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TestCounts {
+    pub passed: u32,
+    pub failed: u32,
+    pub ignored: u32,
+    /// Была хотя бы одна строка итогов (иначе тесты не дошли до запуска).
+    pub seen: bool,
+}
+
+impl TestCounts {
+    pub fn add(&mut self, o: TestCounts) {
+        self.passed += o.passed;
+        self.failed += o.failed;
+        self.ignored += o.ignored;
+        self.seen |= o.seen;
+    }
+}
+
+/// «test result: FAILED. 3 passed; 1 failed; 2 ignored; 0 measured; …».
+pub fn test_result_counts(line: &str) -> Option<TestCounts> {
+    let rest = line.trim().strip_prefix("test result:")?;
+    let mut c = TestCounts { seen: true, ..TestCounts::default() };
+    for part in rest.split(['.', ';']) {
+        let mut w = part.split_whitespace();
+        let (Some(n), Some(what)) = (w.next(), w.next()) else { continue };
+        let Ok(n) = n.parse::<u32>() else { continue };
+        match what {
+            "passed" => c.passed = n,
+            "failed" => c.failed = n,
+            "ignored" => c.ignored = n,
+            _ => {}
+        }
+    }
+    Some(c)
+}
+
 /// Разбор строки cargo в формате `--message-format=short`:
 /// `src/main.rs:12:5: error[E0425]: cannot find value`.
 pub fn parse_cargo_line(line: &str) -> MsgEntry {
     let t = line.trim_end();
     let lower = t.trim_start().to_lowercase();
+    // Падение теста: «thread 'a::b' panicked at src/lib.rs:10:5:» (Rust 1.73+)
+    // или «… panicked at 'сообщение', src/lib.rs:10:5» — место с пробелами
+    // до пути общий разбор ниже не берёт.
+    if let Some(p) = t.find("panicked at ") {
+        let tail = t[p + "panicked at ".len()..].trim_end_matches(':');
+        let tail = tail.rsplit(", ").next().unwrap_or(tail);
+        let mut it = tail.rsplitn(3, ':');
+        if let (Some(col), Some(line_no), Some(file)) = (it.next(), it.next(), it.next()) {
+            if let (Ok(line_no), Ok(col)) = (line_no.parse::<usize>(), col.parse::<usize>()) {
+                if !file.is_empty() && !file.contains(' ') {
+                    return MsgEntry { text: t.to_string(), kind: MsgKind::Error, loc: Some((file.to_string(), line_no, col)) };
+                }
+            }
+        }
+    }
+    // «test a::b ... FAILED» — упавший тест (место — в строке «panicked at»).
+    if t.starts_with("test ") && t.ends_with(" ... FAILED") {
+        return MsgEntry { text: t.to_string(), kind: MsgKind::Error, loc: None };
+    }
     let kind_of = |s: &str| {
         let s = s.trim_start();
         if s.starts_with("error") {
@@ -459,6 +519,7 @@ impl MessagesWindow {
             MsgKind::Error => format!("{EMOJI_CROSS}  {}", e.text),
             MsgKind::Warning => format!("{EMOJI_WARNING}  {}", e.text),
             MsgKind::Note => format!("  {}", e.text),
+            MsgKind::Found => format!("›  {}", e.text),
             MsgKind::Info => format!("{EMOJI_INFO}  {}", e.text),
         };
         self.entries.push(e);
@@ -500,7 +561,7 @@ impl MessagesWindow {
             return None;
         }
         let cur = self.focused();
-        let is_target = |e: &MsgEntry| e.loc.is_some() && matches!(e.kind, MsgKind::Error | MsgKind::Warning);
+        let is_target = |e: &MsgEntry| e.loc.is_some() && matches!(e.kind, MsgKind::Error | MsgKind::Warning | MsgKind::Found);
         if forward {
             ((cur + 1)..n).chain(0..=cur).find(|&i| is_target(&self.entries[i]))
         } else {

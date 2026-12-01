@@ -1139,6 +1139,8 @@ pub struct Project {
     pub open_files: Vec<String>,
     /// Параметры сборки (профиль, features, платформа…).
     pub build: BuildOptions,
+    /// Точки останова: (путь от каталога проекта через «/», строка с 1).
+    pub breakpoints: Vec<(String, usize)>,
 }
 
 // ======================================================================
@@ -1163,6 +1165,8 @@ pub struct BuildOptions {
     pub extra: String,
     /// Аргументы программы при запуске (`cargo run … -- аргументы`).
     pub run_args: String,
+    /// Проверка кода (Alt+F9) — `cargo clippy` вместо `cargo check`.
+    pub clippy: bool,
 }
 
 impl BuildOptions {
@@ -1237,6 +1241,9 @@ impl BuildOptions {
         if self.no_default_features {
             v.push(("no_default_features", Json::Bool(true)));
         }
+        if self.clippy {
+            v.push(("clippy", Json::Bool(true)));
+        }
         Json::obj(v)
     }
 
@@ -1250,6 +1257,7 @@ impl BuildOptions {
             package: j.str("package"),
             extra: j.str("extra"),
             run_args: j.str("run_args"),
+            clippy: j.bool("clippy", false),
         }
     }
 }
@@ -1327,9 +1335,13 @@ impl Project {
             ("open_files", Json::from_strings(&self.open_files)),
             ("app", self.app.to_json()),
         ]);
-        if !self.build.is_default() {
-            if let Json::Obj(v) = &mut j {
+        if let Json::Obj(v) = &mut j {
+            if !self.build.is_default() {
                 v.push(("build".into(), self.build.to_json()));
+            }
+            if !self.breakpoints.is_empty() {
+                let list: Vec<String> = self.breakpoints.iter().map(|(f, l)| format!("{f}:{l}")).collect();
+                v.push(("breakpoints".into(), Json::from_strings(&list)));
             }
         }
         j
@@ -1353,6 +1365,11 @@ impl Project {
             forms: j.strings("forms"),
             open_files: j.strings("open_files"),
             build: BuildOptions::from_json(j.get("build").unwrap_or(&Json::Null)),
+            breakpoints: j
+                .strings("breakpoints")
+                .iter()
+                .filter_map(|b| b.rsplit_once(':').and_then(|(f, l)| Some((f.to_string(), l.parse().ok().filter(|l| *l > 0)?))))
+                .collect(),
         })
     }
 
@@ -1393,6 +1410,7 @@ impl Project {
             forms: vec![],
             open_files: vec!["src/main.rs".into()],
             build: BuildOptions::default(),
+            breakpoints: Vec::new(),
         };
         p.save()?;
         Ok(p)
@@ -1428,6 +1446,7 @@ impl Project {
             forms: vec![],
             open_files,
             build: BuildOptions::default(),
+            breakpoints: Vec::new(),
         };
         if p.file().exists() {
             return Err(format!("файл проекта {} уже есть", p.file().display()));
@@ -1469,6 +1488,7 @@ impl Project {
             forms: vec!["about".into()],
             open_files: vec![],
             build: BuildOptions::default(),
+            breakpoints: Vec::new(),
         };
         write(dir.join("src").join("main.rs"), crate::codegen::main_rs(&p))?;
         about_form(&title).save(&p.form_path("about"))?;

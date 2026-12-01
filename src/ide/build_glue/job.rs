@@ -20,11 +20,14 @@ impl Ide {
         }
         let opts = self.project.as_ref().map(|p| p.build.clone()).unwrap_or_default();
         let mut all: Vec<String> = args.iter().map(|s| s.to_string()).collect();
-        match args.first() {
-            Some(&"clean") => all.extend(opts.profile_args()),
-            Some(_) => all.extend(opts.cargo_args()),
-            None => {}
-        }
+        let extra = match args.first() {
+            Some(&"clean") => opts.profile_args(),
+            Some(_) => opts.cargo_args(),
+            None => Vec::new(),
+        };
+        // Параметры cargo — до «--»: после него аргументы программы тестов.
+        let at = all.iter().position(|a| a == "--").unwrap_or(all.len());
+        all.splice(at..at, extra);
         let args: Vec<&str> = all.iter().map(|s| s.as_str()).collect();
         self.msgs(app).clear();
         self.build_diags.clear();
@@ -55,6 +58,9 @@ impl Ide {
             match m {
                 JobMsg::Line(l) => {
                     if !l.trim().is_empty() {
+                        if let (Some(total), Some(add)) = (self.test_counts.as_mut(), crate::toolwins::test_result_counts(&l)) {
+                            total.add(add);
+                        }
                         let e = parse_cargo_line(&l);
                         if e.loc.is_some() && matches!(e.kind, MsgKind::Error | MsgKind::Warning) {
                             self.build_diags.push(e.clone());
@@ -80,7 +86,11 @@ impl Ide {
         } else {
             "с ошибками"
         };
-        self.say(app, &format!("— {what}: {result} за {secs:.1} с (ошибок {errs}, предупреждений {warns})"));
+        let details = match self.test_counts.take().filter(|t| t.seen) {
+            Some(t) => format!("тестов: прошло {}, упало {}, пропущено {}", t.passed, t.failed, t.ignored),
+            None => format!("ошибок {errs}, предупреждений {warns}"),
+        };
+        self.say(app, &format!("— {what}: {result} за {secs:.1} с ({details})"));
         self.update_marks(app);
         if !ok && errs > 0 {
             if let Some(id) = self.messages {
@@ -136,10 +146,14 @@ impl Ide {
                     }
                     let prog = opts.program_args();
                     let file = Self::windows::<CodeWindow>(app).last().and_then(|&id| app.find::<CodeWindow>(id)).map(|w| w.path());
-                    let cargo = self.cfg.cargo.clone();
                     let dbg_name = dbg.program.clone();
-                    self.say(app, &format!("— Отладка через {}", dbg_name));
-                    let r = app.suspended(|| debug::debug_foreground(&dir, &dbg, &cargo, &opts, &prog, file.as_deref()));
+                    let breakpoints = self.breakpoint_list();
+                    let points = match breakpoints.len() {
+                        0 => "без точек останова (Ctrl+B — поставить)".to_string(),
+                        n => format!("точек останова: {n}"),
+                    };
+                    self.say(app, &format!("— Отладка через {dbg_name}, {points}"));
+                    let r = app.suspended(|| debug::debug_foreground(&dir, &dbg, &opts, &prog, file.as_deref(), &breakpoints));
                     match r {
                         Ok(code) => self.say(app, &format!("— Отладчик завершился, код {}", code.map(|c| c.to_string()).unwrap_or("?".into()))),
                         Err(e) => {

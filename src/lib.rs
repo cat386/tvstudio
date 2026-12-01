@@ -48,6 +48,7 @@ pub mod props;
 pub mod runner;
 pub mod rustfmt;
 mod start_page;
+pub mod testpick;
 pub mod toml;
 pub mod toolwins;
 pub mod ui_commands;

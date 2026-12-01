@@ -114,6 +114,30 @@ pub enum Wait {
     Actions {
         win: ViewId,
     },
+    /// Символы файла или (`project`) проекта.
+    Symbols {
+        project: bool,
+    },
+    /// Переименование `from` → `to`.
+    Rename {
+        from: String,
+        to: String,
+    },
+    /// Подсказка сигнатуры вызова со скобкой в столбце `open` строки `line`.
+    Signature {
+        win: ViewId,
+        line: usize,
+        open: usize,
+    },
+}
+
+/// Показанная подсказка сигнатуры: пока курсор в тех же скобках.
+#[derive(Clone, Debug)]
+pub struct SignatureShown {
+    win: ViewId,
+    line: usize,
+    open: usize,
+    text: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -159,6 +183,8 @@ pub struct LspState {
     pub toml_failed: bool,
     /// Участник workspace активного редактора (для перезапуска LSP).
     member_dir: Option<PathBuf>,
+    /// Подсказка сигнатуры для строки состояния.
+    signature: Option<SignatureShown>,
 }
 
 mod actions;
@@ -170,6 +196,7 @@ mod hover;
 mod idle;
 mod imports;
 mod navigation;
+mod refactor;
 mod server;
 mod sync;
 mod target;

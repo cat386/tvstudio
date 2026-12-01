@@ -49,6 +49,16 @@ pub struct Ide {
     /// Сервер LSP для `.toml` (crates-lsp: версии и features зависимостей в Cargo.toml).
     pub lsp_toml: Option<LspClient>,
     pub lsp_state: LspState,
+    /// Когда открытые файлы последний раз сверялись с диском.
+    pub(super) disk_checked: Option<std::time::Instant>,
+    /// Последний запуск тестов (аргументы после `cargo test`, подпись) — для
+    /// «Повторить тесты».
+    pub(super) last_test: Option<(Vec<String>, String)>,
+    /// Итоги идущего запуска тестов (`None` — идёт не `cargo test`).
+    pub(super) test_counts: Option<crate::toolwins::TestCounts>,
+    /// Окно кода → (число строк, строка курсора) на прошлой проверке: по
+    /// изменению числа строк сдвигаются точки останова.
+    pub(super) bp_track: HashMap<ViewId, (usize, usize)>,
 }
 
 impl Ide {
@@ -77,6 +87,10 @@ impl Ide {
             lsp_toml: None,
             words_cache: None,
             lsp_state: LspState::default(),
+            disk_checked: None,
+            last_test: None,
+            test_counts: None,
+            bp_track: HashMap::new(),
         }
     }
 }

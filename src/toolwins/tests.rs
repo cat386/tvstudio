@@ -42,3 +42,27 @@ fn cargo_lines() {
     let e = parse_cargo_line("   Compiling app v0.1.0 (/x)");
     assert_eq!(e.kind, MsgKind::Info);
 }
+
+#[test]
+fn test_failures_and_results_are_parsed() {
+    // Новый формат паники (Rust 1.73+): место в конце строки.
+    let e = parse_cargo_line("thread 'parser::tests::adds' panicked at src/parser.rs:14:9:");
+    assert_eq!((e.kind, e.loc), (MsgKind::Error, Some(("src/parser.rs".into(), 14, 9))));
+    // Старый формат: сообщение в кавычках, затем место.
+    let e = parse_cargo_line("thread 'main' panicked at 'boom, really', src/main.rs:3:5");
+    assert_eq!(e.loc, Some(("src/main.rs".into(), 3, 5)));
+    // Путь Windows с диском.
+    let e = parse_cargo_line(r"thread 't' panicked at C:\w\src\a.rs:2:1:");
+    assert_eq!(e.loc, Some((r"C:\w\src\a.rs".into(), 2, 1)));
+    // Упавший тест — ошибка без места; успешный — обычная строка.
+    assert_eq!(parse_cargo_line("test parser::tests::adds ... FAILED").kind, MsgKind::Error);
+    assert_eq!(parse_cargo_line("test parser::tests::subs ... ok").kind, MsgKind::Info);
+
+    let c = test_result_counts("test result: FAILED. 3 passed; 1 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s").unwrap();
+    assert_eq!(c, TestCounts { passed: 3, failed: 1, ignored: 2, seen: true });
+    let mut total = TestCounts::default();
+    total.add(c);
+    total.add(test_result_counts("test result: ok. 2 passed; 0 failed; 0 ignored").unwrap());
+    assert_eq!((total.passed, total.failed, total.ignored), (5, 1, 2));
+    assert!(test_result_counts("running 3 tests").is_none());
+}

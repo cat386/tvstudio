@@ -43,9 +43,10 @@ impl Ide {
                     if let Some(w) = app.find_mut::<CodeWindow>(id) {
                         let path = w.path();
                         if changed.iter().any(|c| same_file(c, &path)) {
-                            let fe = &mut w.editor_mut().fe;
-                            fe.load_file();
-                            fe.editor.modified = false;
+                            let ed = w.editor_mut();
+                            ed.fe.load_file();
+                            ed.fe.editor.modified = false;
+                            ed.mark_saved();
                         }
                     }
                 }
