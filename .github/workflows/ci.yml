@@ -1,6 +1,8 @@
-# Автопроверка: сборка и тесты на Ubuntu и Windows при каждом push и PR.
-# tvstudio ждёт tvision-rs рядом с собой (../tvision-rs), поэтому оба
-# репозитория выкладываются в соседние каталоги.
+# Автопроверка: сборка и тесты на Ubuntu, Windows и macOS при каждом push и PR.
+# Сама среда берёт tvision-rs из git по ревизии из Cargo.toml (Cargo.lock
+# хранится в репозитории). Примеры (`examples/*`) и тест сгенерированного
+# проекта собираются с соседней копией ../tvision-rs, поэтому она
+# выкладывается рядом — на той же ревизии, что и в Cargo.toml.
 name: CI
 
 on:
@@ -38,13 +40,13 @@ jobs:
         with:
           workspaces: tvstudio
       - name: Сборка
-        run: cargo build --all-targets
+        run: cargo build --locked --all-targets
       - name: Тесты
-        run: cargo test
+        run: cargo test --locked
       - name: Долгие тесты (сгенерированный проект и все примеры собираются)
-        run: cargo test -- --ignored
+        run: cargo test --locked -- --ignored
       - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings
       - name: Форматирование
         if: runner.os == 'Linux'
         run: cargo fmt --check

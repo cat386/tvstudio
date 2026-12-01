@@ -8,7 +8,9 @@ license = "MIT"
 [dependencies]
 pulldown-cmark = { version = "0.13.6", default-features = false }
 emojis-rs = "0.1.3"
-tvision-rs = { git = "https://github.com/cat386/tvision-rs" }
+# Ревизия совпадает с checkout tvision-rs в .github/workflows/ci.yml:
+# при обновлении меняйте обе (и `cargo update -p tvision-rs`).
+tvision-rs = { git = "https://github.com/cat386/tvision-rs", rev = "74a4365a2236e8d74abb69c717aa3ef00ff32263" }
 
 [lib]
 name = "tvstudio"
