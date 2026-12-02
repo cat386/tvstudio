@@ -108,6 +108,7 @@ fn build_options_dialog_roundtrip() {
         extra: "--locked".into(),
         run_args: "--x \"y z\"".into(),
         clippy: true,
+        run_in_messages: true,
     };
     let d = build_options_dialog(&o, &["app".into(), "lib".into()]);
     let r = read_build_options(&d.get_data()).unwrap();

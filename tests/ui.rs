@@ -5,6 +5,7 @@
 use std::path::PathBuf;
 
 use tvision::platform::HeadlessBackend;
+use tvision::widgets::treeview::TreeView;
 use tvision::*;
 use tvstudio::cmds::*;
 use tvstudio::codeedit::CodeWindow;
@@ -1139,4 +1140,192 @@ fn breakpoints_toggle_persist_and_follow_edits() {
     t.cmd(CM_BREAKPOINTS_CLEAR);
     assert!(bps(&t).is_empty());
     assert!(!std::fs::read_to_string(t.ide.project.as_ref().unwrap().file()).unwrap().contains("breakpoints"));
+}
+
+/// Код → Найти в файлах и Заменить в файлах: открытый файл меняется в
+/// редакторе (с отменой), закрытый — на диске.
+#[test]
+fn find_and_replace_in_files() {
+    let mut t = T::new("replace");
+    let src = t.dir.join("src");
+    std::fs::write(src.join("a.rs"), "fn old_name() {}\nfn run() { old_name(); }\n").unwrap();
+    std::fs::write(src.join("b.rs"), "let old_name_x = 1;\nold_name\n").unwrap();
+    let a = t.ide.open_file(&mut t.app, &src.join("a.rs"), None).unwrap();
+    t.pump();
+    let said = |t: &T, what: &str| {
+        let m = t.app.find::<tvstudio::toolwins::MessagesWindow>(t.ide.messages.unwrap()).unwrap();
+        m.entries.iter().any(|e| e.text.contains(what))
+    };
+    let chars = |t: &mut T, s: &str| {
+        for c in s.chars() {
+            t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+        }
+    };
+    t.app.put_event(Event::command_event(CM_FIND_FILES));
+    chars(&mut t, "old_name");
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.pump();
+    assert!(said(&t, "— Найдено: 4 в файлах: 2"), "{}", t.screen());
+
+    // Текст — из прошлого поиска; Tab — «Заменить на», «Заменить» и «Да» —
+    // командами: Enter на кнопке ставит команду в конец очереди, после «Да». (Регистр и «Целые слова» проверены в тестах textsearch.)
+    t.app.put_event(Event::command_event(CM_REPLACE_FILES));
+    t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Tab, Mods::NONE)));
+    chars(&mut t, "new_name");
+    t.app.put_event(Event::command_event(cm::OK));
+    t.app.put_event(Event::command_event(cm::YES));
+    t.pump();
+    assert!(said(&t, "— Заменено: 4; файлов в редакторе: 1"), "{:?}", messages(&t));
+    let ed = t.app.find::<CodeWindow>(a).unwrap().editor();
+    assert_eq!(ed.fe.editor.text().trim_end(), "fn new_name() {}\nfn run() { new_name(); }");
+    assert!(ed.fe.editor.modified, "открытый файл — правка в редакторе, не на диске");
+    assert_eq!(std::fs::read_to_string(src.join("b.rs")).unwrap(), "let new_name_x = 1;\nnew_name\n");
+}
+
+/// Дерево проекта: Ins — новый модуль (объявлен в main.rs), Ctrl+R —
+/// переименование (объявление и окно следом), Del — удаление.
+#[test]
+fn tree_creates_renames_and_deletes_modules() {
+    let mut t = T::new("treeops");
+    let src = t.dir.join("src");
+    let main = src.join("main.rs");
+    let select = |t: &mut T, data: String| {
+        t.pump();
+        let pw = t.ide.project_win.unwrap();
+        t.app.focus(pw);
+        let w = t.app.find_mut::<ProjectWindow>(pw).unwrap();
+        let tid = w.tree_id;
+        let tree = w.win.group.find_mut::<TreeView>(tid).unwrap();
+        let mut all = Vec::new();
+        tree.for_each(|p, n| all.push((p.to_vec(), n.data.clone())));
+        let (path, _) = all.into_iter().find(|(_, d)| *d == data).unwrap_or_else(|| panic!("нет узла {data}"));
+        for k in 1..path.len() {
+            tree.expand(&path[..k]);
+        }
+        tree.select_path(&path);
+    };
+    let text = |t: &T, p: &std::path::Path| {
+        Ide::windows::<CodeWindow>(&t.app)
+            .into_iter()
+            .find_map(|id| t.app.find::<CodeWindow>(id).filter(|w| w.path() == p).map(|w| w.editor().fe.editor.text()))
+            .unwrap_or_else(|| std::fs::read_to_string(p).unwrap())
+    };
+    let type_name = |t: &mut T, s: &str| {
+        for c in s.chars() {
+            t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+        }
+        t.app.put_event(Event::KeyDown(kb::ENTER));
+    };
+
+    // Ins, Ctrl+R и Del дерево превращает в эти команды; команда ставится в
+    // конец очереди, поэтому тест подаёт её сам, а затем ответы диалогам.
+    select(&mut t, format!("dir:{}", src.display()));
+    t.app.put_event(Event::command_event(CM_TREE_NEW));
+    type_name(&mut t, "parser.rs");
+    t.pump();
+    assert!(src.join("parser.rs").is_file());
+    assert!(text(&t, &main).contains("mod parser;"), "{}", text(&t, &main));
+
+    select(&mut t, format!("file:{}", src.join("parser.rs").display()));
+    t.app.put_event(Event::command_event(CM_TREE_RENAME));
+    type_name(&mut t, "lexer.rs");
+    t.pump();
+    assert!(src.join("lexer.rs").is_file() && !src.join("parser.rs").exists());
+    let m = text(&t, &main);
+    assert!(m.contains("mod lexer;") && !m.contains("mod parser;"), "{m}");
+    let open =
+        |t: &T, p: &std::path::Path| Ide::windows::<CodeWindow>(&t.app).into_iter().any(|id| t.app.find::<CodeWindow>(id).unwrap().path() == p);
+    assert!(open(&t, &src.join("lexer.rs")), "окно следует за переименованием");
+
+    select(&mut t, format!("file:{}", src.join("lexer.rs").display()));
+    t.app.put_event(Event::command_event(CM_TREE_DELETE));
+    t.app.put_event(Event::command_event(cm::YES));
+    t.pump();
+    assert!(!src.join("lexer.rs").exists());
+    assert!(!text(&t, &main).contains("mod lexer;"));
+    assert!(!open(&t, &src.join("lexer.rs")));
+}
+
+/// Небольшой проект «программа на Rust» с IDE без LSP (для cargo).
+fn plain_project(name: &str, main_rs: &str, build: impl FnOnce(&mut tvstudio::model::BuildOptions)) -> (T, PathBuf) {
+    let base = std::env::temp_dir().join(format!("tvs_ui_{name}_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(&base).unwrap();
+    let mut p = Project::create_rust(&base, "demo").unwrap();
+    std::fs::write(p.dir.join("src").join("main.rs"), main_rs).unwrap();
+    build(&mut p.build);
+    p.save().unwrap();
+    let mut b = HeadlessBackend::new(120, 40);
+    b.esc_budget = 0;
+    let mut app = Program::new(Box::new(b), Some(menu_bar()), Some(status_line()));
+    let mut ide = Ide::new(Config { lsp_enabled: false, ..Config::default() }, true);
+    ide.startup(&mut app, vec![p.file().display().to_string()]);
+    app.pump(&mut ide);
+    (T { app, ide, dir: p.dir.clone() }, base)
+}
+
+fn wait_job(t: &mut T) {
+    let t0 = std::time::Instant::now();
+    while t.ide.job.is_some() {
+        assert!(t0.elapsed().as_secs() < 240, "cargo не завершился");
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        t.pump();
+    }
+    t.pump();
+}
+
+fn messages(t: &T) -> Vec<String> {
+    t.app.find::<tvstudio::toolwins::MessagesWindow>(t.ide.messages.unwrap()).unwrap().entries.iter().map(|e| e.text.clone()).collect()
+}
+
+/// «Запуск в окне сообщений»: Ctrl+F9 — cargo run в фоне, вывод программы
+/// и паника с местом — в сообщениях.
+#[test]
+fn run_in_messages_shows_program_output() {
+    let src = "fn main() {\n    println!(\"привет из программы\");\n    let v: Vec<i32> = Vec::new();\n    println!(\"{}\", v[1]);\n}\n";
+    let (mut t, base) = plain_project("runmsg", src, |b| b.run_in_messages = true);
+    t.key(kb::ctrl_f(9));
+    wait_job(&mut t);
+    let m = messages(&t);
+    assert!(m.iter().any(|e| e.contains("привет из программы")), "{m:?}");
+    assert!(m.iter().any(|e| e.starts_with("— Запуск: с ошибками")), "{m:?}");
+    let msgs = t.app.find::<tvstudio::toolwins::MessagesWindow>(t.ide.messages.unwrap()).unwrap();
+    let panic = msgs.entries.iter().find(|e| e.text.contains("panicked at")).expect("паника");
+    assert_eq!(panic.loc.as_ref().map(|l| l.1), Some(4));
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// Проект → Зависимости: добавить (cargo add) и удалить (cargo remove).
+/// Зависимость — локальная, без сети.
+#[test]
+fn dependencies_add_and_remove() {
+    let (mut t, base) = plain_project("deps", "fn main() {}\n", |_| {});
+    let dep = base.join("localdep");
+    std::fs::create_dir_all(dep.join("src")).unwrap();
+    std::fs::write(dep.join("Cargo.toml"), "[package]\nname = \"localdep\"\nversion = \"0.1.0\"\nedition = \"2021\"\n").unwrap();
+    std::fs::write(dep.join("src").join("lib.rs"), "").unwrap();
+    let cargo_toml = t.dir.join("Cargo.toml");
+
+    // «Добавить» (командой: Enter ставит её в конец очереди), затем пакет и
+    // флаги cargo add.
+    t.app.put_event(Event::command_event(CM_DEPENDENCIES));
+    t.app.put_event(Event::command_event(cm::YES));
+    for c in "--offline --path ../localdep".chars() {
+        t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+    }
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.pump();
+    wait_job(&mut t);
+    let toml = std::fs::read_to_string(&cargo_toml).unwrap();
+    assert!(toml.contains("localdep"), "{toml}\n{:?}", messages(&t));
+
+    // «Удалить» (выбрана первая строка — localdep) и подтверждение.
+    t.app.put_event(Event::command_event(CM_DEPENDENCIES));
+    t.app.put_event(Event::command_event(cm::NO));
+    t.app.put_event(Event::command_event(cm::YES));
+    t.pump();
+    wait_job(&mut t);
+    let toml = std::fs::read_to_string(&cargo_toml).unwrap();
+    assert!(!toml.contains("localdep"), "{toml}\n{:?}", messages(&t));
+    let _ = std::fs::remove_dir_all(&base);
 }

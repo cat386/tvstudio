@@ -22,6 +22,9 @@ impl Ide {
         let mut all: Vec<String> = args.iter().map(|s| s.to_string()).collect();
         let extra = match args.first() {
             Some(&"clean") => opts.profile_args(),
+            // Правка Cargo.toml: из параметров сборки годится только пакет.
+            Some(&("add" | "remove" | "update")) if !opts.package.trim().is_empty() => vec!["-p".to_string(), opts.package.trim().to_string()],
+            Some(&("add" | "remove" | "update")) => Vec::new(),
             Some(_) => opts.cargo_args(),
             None => Vec::new(),
         };

@@ -38,6 +38,14 @@ pub const CM_SIGNATURE: u16 = 216;
 pub const CM_BREAKPOINT: u16 = 217;
 /// Убрать все точки останова проекта.
 pub const CM_BREAKPOINTS_CLEAR: u16 = 218;
+/// Заменить текст во всех файлах проекта (с предпросмотром).
+pub const CM_REPLACE_FILES: u16 = 219;
+/// Дерево проекта: новый файл (Ins), переименовать (Ctrl+R), удалить (Del).
+pub const CM_TREE_NEW: u16 = 220;
+pub const CM_TREE_RENAME: u16 = 221;
+pub const CM_TREE_DELETE: u16 = 222;
+/// Зависимости проекта: список, cargo add / remove / update.
+pub const CM_DEPENDENCIES: u16 = 223;
 
 // --- Формы ---
 pub const CM_NEW_FORM: u16 = 150;

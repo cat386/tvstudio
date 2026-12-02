@@ -16,7 +16,11 @@ impl Ide {
                 true
             }
             CM_RUN => {
-                self.cargo(app, &["build", "--message-format=short"], "Сборка", After::Run);
+                if self.project.as_ref().is_some_and(|p| p.build.run_in_messages) {
+                    self.run_in_messages(app);
+                } else {
+                    self.cargo(app, &["build", "--message-format=short"], "Сборка", After::Run);
+                }
                 true
             }
             CM_DEBUG => {

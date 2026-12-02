@@ -9,6 +9,10 @@ impl Ide {
                 self.find_in_files(app);
                 true
             }
+            CM_REPLACE_FILES => {
+                self.replace_in_files(app);
+                true
+            }
             CM_GOTO_FILE => {
                 self.goto_file(app);
                 true

@@ -23,7 +23,7 @@ impl Ide {
         for c in [CM_EXTRACT_FORMS, CM_NEW_FORM, CM_OPEN_FORM, CM_EDIT_MENU, CM_EDIT_STATUS, CM_EDIT_COMMANDS, CM_APP_OPTIONS] {
             set(app, c, has_forms);
         }
-        for c in [CM_CLOSE_PROJECT, CM_FIND_FILES, CM_GOTO_FILE] {
+        for c in [CM_CLOSE_PROJECT, CM_FIND_FILES, CM_REPLACE_FILES, CM_GOTO_FILE, CM_DEPENDENCIES] {
             set(app, c, has_p);
         }
         for c in [CM_SHOW_PALETTE, CM_SHOW_INSPECTOR] {

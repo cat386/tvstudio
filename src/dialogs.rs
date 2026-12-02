@@ -13,7 +13,7 @@ use crate::props::{self, Prop};
 mod pages;
 pub use pages::PagedDialog;
 mod pick;
-pub use pick::{browse_directory, choose_indexed};
+pub use pick::{browse_directory, choose_indexed, list_actions};
 mod project;
 mod quick;
 pub use project::ProjectDialog;
@@ -347,7 +347,7 @@ const TARGETS: &[&str] = &[
 /// Диалог «Параметры сборки»: OK — сохранить и собрать, `cm::YES` —
 /// только сохранить. `packages` — участники workspace (для списка «Пакет»).
 pub fn build_options_dialog(o: &BuildOptions, packages: &[String]) -> Dialog {
-    let mut d = Dialog::centered(70, 21, "Параметры сборки");
+    let mut d = Dialog::centered(70, 22, "Параметры сборки");
     let x = 24;
     let (sel, custom) = match o.profile.trim() {
         "" | "dev" | "debug" => (0, ""),
@@ -368,18 +368,19 @@ pub fn build_options_dialog(o: &BuildOptions, packages: &[String]) -> Dialog {
     field(&mut d, x, 10, "~Ц~ель (--target)", &o.target, 44, Some(TARGETS));
     let pk: Vec<&str> = packages.iter().map(|s| s.as_str()).collect();
     field(&mut d, x, 11, "П~а~кет (-p)", &o.package, 44, (!pk.is_empty()).then_some(&pk[..]));
-    let mut lint = CheckBoxes::check_boxes(Rect::new(x, 12, 68, 13), &["Проверка Alt+F9 — c~l~ippy (вместо check)"]);
-    lint.value = u32::from(o.clippy);
+    let mut lint =
+        CheckBoxes::check_boxes(Rect::new(x, 12, 68, 14), &["Проверка Alt+F9 — c~l~ippy (вместо check)", "Запуск Ctrl+F9 — в ~о~кне сообщений"]);
+    lint.value = u32::from(o.clippy) | u32::from(o.run_in_messages) << 1;
     d.add(lint);
-    field(&mut d, x, 13, "~Д~оп. аргументы cargo", &o.extra, 44, None);
-    field(&mut d, x, 14, "Ар~г~ументы программы", &o.run_args, 44, None);
+    field(&mut d, x, 14, "~Д~оп. аргументы cargo", &o.extra, 44, None);
+    field(&mut d, x, 15, "Ар~г~ументы программы", &o.run_args, 44, None);
     d.add(StaticText::new(
-        Rect::new(3, 15, 68, 17),
+        Rect::new(3, 16, 68, 18),
         "Для Alt+F9, F9, Ctrl+F9 и тестов (очистка: профиль и цель).\nАргументы программы получает запуск: cargo run … -- аргументы.",
     ));
-    d.add(Button::new(Rect::new(5, 18, 30, 20), "Сохранить и ~с~обрать", cm::OK, bf::DEFAULT));
-    d.add(Button::new(Rect::new(31, 18, 47, 20), "Со~х~ранить", cm::YES, bf::NORMAL));
-    d.add(Button::new(Rect::new(48, 18, 63, 20), "Отмена", cm::CANCEL, bf::NORMAL));
+    d.add(Button::new(Rect::new(5, 19, 30, 21), "Сохранить и ~с~обрать", cm::OK, bf::DEFAULT));
+    d.add(Button::new(Rect::new(31, 19, 47, 21), "Со~х~ранить", cm::YES, bf::NORMAL));
+    d.add(Button::new(Rect::new(48, 19, 63, 21), "Отмена", cm::CANCEL, bf::NORMAL));
     d.select(prof);
     d
 }
@@ -408,9 +409,52 @@ pub fn read_build_options(v: &Value) -> Result<BuildOptions, String> {
         target: s_at(&v, 4).trim().to_string(),
         package: s_at(&v, 5).trim().to_string(),
         clippy: u(6) & 1 != 0,
+        run_in_messages: u(6) & 2 != 0,
         extra: s_at(&v, 7).trim().to_string(),
         run_args: s_at(&v, 8).trim().to_string(),
     })
+}
+
+// ======================================================================
+// Найти / заменить в файлах
+// ======================================================================
+
+const MASKS: &[&str] = &["*.rs", "*.rs *.toml", "*.toml", "*.md", "*.yaml *.json"];
+
+/// Диалог «Найти в файлах» (`replace` — «Заменить в файлах»: ещё поле
+/// замены). Поля заполнены прошлым запросом.
+pub fn search_files_dialog(o: &crate::textsearch::SearchOptions, replace: bool) -> Dialog {
+    let h = if replace { 15 } else { 13 };
+    let mut d = Dialog::centered(64, h, if replace { "Заменить в файлах" } else { "Найти в файлах" });
+    let x = 20;
+    let first = field(&mut d, x, 2, "~Т~екст", &o.text, 40, None);
+    let mut y = 4;
+    if replace {
+        field(&mut d, x, y, "За~м~енить на", &o.replace, 40, None);
+        y += 2;
+    }
+    field(&mut d, x, y, "Мас~к~а файлов", &o.mask, 40, Some(MASKS));
+    let mut cb = CheckBoxes::check_boxes(Rect::new(x, y + 2, 60, y + 4), &["~У~читывать регистр", "~Ц~елые слова"]);
+    cb.value = o.case as u32 | (o.whole as u32) << 1;
+    d.add(cb);
+    d.add(StaticText::new(Rect::new(3, y + 4, 62, y + 5), "Маска: *.rs *.toml; пусто — все текстовые файлы проекта."));
+    action_cancel(&mut d, h - 3, if replace { "~З~аменить..." } else { "~Н~айти" });
+    d.select(first);
+    d
+}
+
+/// Прочитать диалог «Найти / Заменить в файлах».
+pub fn read_search_options(v: &Value, replace: bool) -> crate::textsearch::SearchOptions {
+    let v = strs(v);
+    let r = usize::from(replace);
+    let flags = v.get(2 + r).and_then(|x| x.as_u32()).unwrap_or(0);
+    crate::textsearch::SearchOptions {
+        text: s_at(&v, 0),
+        replace: if replace { s_at(&v, 1) } else { String::new() },
+        mask: s_at(&v, 1 + r).trim().to_string(),
+        case: flags & 1 != 0,
+        whole: flags & 2 != 0,
+    }
 }
 
 // ======================================================================

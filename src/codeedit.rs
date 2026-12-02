@@ -1116,6 +1116,14 @@ impl CodeWindow {
         }
     }
 
+    /// Файл переименован на диске: окно показывает новый путь.
+    pub fn set_path(&mut self, p: &Path) {
+        let e = self.editor_mut();
+        e.fe.file_name = p.to_path_buf();
+        e.disk = disk_stamp(p);
+        self.sync();
+    }
+
     /// Точки останова (номера строк с 0).
     pub fn set_breakpoints(&mut self, lines: Vec<usize>) {
         let id = self.gutter_id;

@@ -325,6 +325,20 @@ impl View for ProjectWindow {
     tool_window_view!();
 
     fn handle_event(&mut self, ev: &mut Event, ctx: &mut Ctx) {
+        // Операции с файлами: Ins — создать, Ctrl+R — переименовать, Del
+        // (приходит и командой «Удалить выделенное») — удалить.
+        let op = match ev {
+            Event::KeyDown(k) if k.key == Key::Ins && k.mods == Mods::NONE => Some(CM_TREE_NEW),
+            Event::KeyDown(k) if *k == kb::ctrl('R') => Some(CM_TREE_RENAME),
+            Event::KeyDown(k) if k.key == Key::Del && k.mods == Mods::NONE => Some(CM_TREE_DELETE),
+            Event::Command(m) if m.command == cm::CLEAR => Some(CM_TREE_DELETE),
+            _ => None,
+        };
+        if let Some(c) = op {
+            ctx.post_command(c, Info::None);
+            ev.clear();
+            return;
+        }
         self.win.handle_window_event(ev, ctx);
     }
 }

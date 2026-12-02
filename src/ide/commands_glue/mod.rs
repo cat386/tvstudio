@@ -1,12 +1,14 @@
 //! Диспетчер команд меню и горячих клавиш.
 
 mod build;
+mod deps;
 mod designer;
 mod editor;
 mod files;
 mod imports;
 mod project;
 mod search;
+mod tree;
 mod ui;
 
 use imports::*;

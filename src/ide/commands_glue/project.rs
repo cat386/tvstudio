@@ -33,6 +33,22 @@ impl Ide {
                 }
                 true
             }
+            CM_DEPENDENCIES => {
+                self.dependencies(app);
+                true
+            }
+            CM_TREE_NEW => {
+                self.tree_new_file(app);
+                true
+            }
+            CM_TREE_RENAME => {
+                self.tree_rename_file(app);
+                true
+            }
+            CM_TREE_DELETE => {
+                self.tree_delete_file(app);
+                true
+            }
             CM_PROJ_OPEN => {
                 let data = self.project_win.and_then(|id| app.find::<ProjectWindow>(id)).and_then(|w| w.current_data()).unwrap_or_default();
                 self.open_tree_item(app, &data);

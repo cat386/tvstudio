@@ -35,6 +35,37 @@ pub fn choose_indexed(app: &mut Program, title: &str, rows: Vec<String>, selecte
     (index < count).then_some(index)
 }
 
+/// Список с кнопками действий (`actions` — надпись и команда: `cm::YES`,
+/// `cm::NO`, `cm::OK`; первая — кнопка по умолчанию) и «Закрыть».
+/// `Some((команда, номер выбранной строки))`; закрыли — `None`.
+pub fn list_actions(app: &mut Program, title: &str, rows: Vec<String>, actions: &[(&str, u16)]) -> Option<(u16, usize)> {
+    let area = app.desktop().group.vs.extent();
+    let h = (rows.len().clamp(3, 16) as i32 + 6).min((area.height() - 2).max(9));
+    let mut dialog = Dialog::centered((area.width() - 4).clamp(40, 80), h, title);
+    let scroll = dialog.win.standard_scroll_bar(true);
+    let mut list = ListBox::new(Rect::default(), 1, Some(scroll));
+    list.set_items(rows);
+    let list = dialog.add(list);
+    // Enter и двойной щелчок по строке — действие по умолчанию (первая кнопка).
+    if let Some((_, first)) = actions.first() {
+        dialog.add(Relay::new(list, *first));
+    }
+    let mut buttons = HBox::new().spacing(1);
+    for (i, (label, cmd)) in actions.iter().enumerate() {
+        let id = dialog.add(Button::new(Rect::default(), label, *cmd, if i == 0 { bf::DEFAULT } else { bf::NORMAL }));
+        buttons = buttons.add(id);
+    }
+    let close = dialog.add(Button::new(Rect::default(), "Закрыть", cm::CANCEL, bf::NORMAL));
+    dialog.set_layout(VBox::new().add(item(list).expand().stretch(1)).add(buttons.add(close)));
+    dialog.select(list);
+    let (command, dialog) = exec(app, dialog);
+    if command == cm::CANCEL {
+        return None;
+    }
+    let index = dialog.win.group.find::<ListBox>(list)?.focused;
+    Some((command, index))
+}
+
 /// Просмотр каталога; стандартный ChDirDialog меняет cwd всего процесса.
 pub fn browse_directory(app: &mut Program, start: PathBuf) -> Option<PathBuf> {
     let mut directory = start.ancestors().find(|p| p.is_dir())?.to_path_buf();

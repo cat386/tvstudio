@@ -21,6 +21,25 @@ impl Ide {
         self.last_test = Some((args, label));
     }
 
+    /// Ctrl+F9 в режиме «Запуск в окне сообщений»: `cargo run` в фоне, вывод
+    /// программы — в сообщениях (паники с местом — ошибки, F8 к ним),
+    /// «Сборка → Остановить» прерывает. Ввода с клавиатуры у программы нет.
+    pub(in crate::ide) fn run_in_messages(&mut self, app: &mut Program) {
+        let Some(dir) = self.base_dir() else { return };
+        let opts = self.project.as_ref().map(|p| p.build.clone()).unwrap_or_default();
+        let mut args = vec!["run".to_string(), "--message-format=short".to_string()];
+        if opts.package.trim().is_empty() {
+            let file = Self::windows::<CodeWindow>(app).last().and_then(|&id| app.find::<CodeWindow>(id)).map(|w| w.path());
+            if let Some(p) = model::cargo_layout(&dir).run_package(file.as_deref()) {
+                args.extend(["-p".to_string(), p]);
+            }
+        }
+        args.push("--".into());
+        args.extend(opts.program_args());
+        let refs: Vec<&str> = args.iter().map(String::as_str).collect();
+        self.cargo(app, &refs, "Запуск", After::Nothing);
+    }
+
     /// Тест под курсором: функция `#[test]` — она одна, иначе тесты модуля
     /// под курсором (или все тесты цели).
     pub(in crate::ide) fn test_here(&mut self, app: &mut Program) {

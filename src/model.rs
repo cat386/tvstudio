@@ -1167,6 +1167,9 @@ pub struct BuildOptions {
     pub run_args: String,
     /// Проверка кода (Alt+F9) — `cargo clippy` вместо `cargo check`.
     pub clippy: bool,
+    /// Запуск (Ctrl+F9) в фоне с выводом в окно сообщений, а не в терминале
+    /// (для консольных программ без ввода с клавиатуры).
+    pub run_in_messages: bool,
 }
 
 impl BuildOptions {
@@ -1244,6 +1247,9 @@ impl BuildOptions {
         if self.clippy {
             v.push(("clippy", Json::Bool(true)));
         }
+        if self.run_in_messages {
+            v.push(("run_in_messages", Json::Bool(true)));
+        }
         Json::obj(v)
     }
 
@@ -1258,6 +1264,7 @@ impl BuildOptions {
             extra: j.str("extra"),
             run_args: j.str("run_args"),
             clippy: j.bool("clippy", false),
+            run_in_messages: j.bool("run_in_messages", false),
         }
     }
 }
@@ -1630,6 +1637,55 @@ fn wildcard(pat: &str, name: &str) -> bool {
 
 /// Имя пакета из текста `Cargo.toml`: `name = "…"` в разделе `[package]`.
 /// `None` — раздела нет (например, только `[workspace]`) или имя не строкой.
+/// Зависимость из `Cargo.toml`: имя, что указано (версия, путь, git,
+/// features) и раздел (`dev` — `[dev-dependencies]`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CargoDep {
+    pub name: String,
+    pub detail: String,
+    pub dev: bool,
+}
+
+/// Зависимости из `[dependencies]` и `[dev-dependencies]` (по алфавиту в
+/// каждом разделе). Не разобрали TOML — `Err` с текстом ошибки.
+pub fn cargo_dependencies(toml: &str) -> Result<Vec<CargoDep>, String> {
+    let j = crate::toml::parse(toml)?;
+    let mut out = Vec::new();
+    for (section, dev) in [("dependencies", false), ("dev-dependencies", true)] {
+        let Some(Json::Obj(deps)) = j.get(section) else { continue };
+        let mut v: Vec<CargoDep> = deps
+            .iter()
+            .map(|(name, spec)| {
+                let detail = match spec {
+                    Json::Str(ver) => ver.clone(),
+                    Json::Obj(_) => {
+                        let mut parts = Vec::new();
+                        for key in ["version", "path", "git", "branch", "tag"] {
+                            let val = spec.str(key);
+                            if !val.is_empty() {
+                                parts.push(if key == "version" { val } else { format!("{key}: {val}") });
+                            }
+                        }
+                        let feats = spec.strings("features");
+                        if !feats.is_empty() {
+                            parts.push(format!("features: {}", feats.join(", ")));
+                        }
+                        if spec.bool("optional", false) {
+                            parts.push("optional".into());
+                        }
+                        parts.join("; ")
+                    }
+                    _ => String::new(),
+                };
+                CargoDep { name: name.clone(), detail, dev }
+            })
+            .collect();
+        v.sort_by(|a, b| a.name.cmp(&b.name));
+        out.extend(v);
+    }
+    Ok(out)
+}
+
 pub fn cargo_package_name(toml: &str) -> Option<String> {
     let mut in_package = false;
     for line in toml.lines() {

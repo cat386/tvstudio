@@ -55,6 +55,7 @@ fn build_options_args() {
         extra: "--locked -j 4".into(),
         run_args: "--file \"мой файл.txt\" -v".into(),
         clippy: false,
+        run_in_messages: false,
     };
     assert_eq!(
         o.cargo_args(),
@@ -232,6 +233,18 @@ fn names() {
     assert!(!is_ident("1x"));
     assert!(!is_ident("fn"));
     assert_eq!(camel("about_dialog"), "AboutDialog");
+}
+
+#[test]
+fn dependencies_are_listed_from_cargo_toml() {
+    let toml = "[package]\nname = \"a\"\n\n[dependencies]\nserde = { version = \"1\", features = [\"derive\"] }\nanyhow = \"1.0\"\nlocal = { path = \"../local\" }\n\n[dev-dependencies]\ntempfile = \"3\"\n";
+    let deps = cargo_dependencies(toml).unwrap();
+    let shown: Vec<(&str, &str, bool)> = deps.iter().map(|d| (d.name.as_str(), d.detail.as_str(), d.dev)).collect();
+    assert_eq!(
+        shown,
+        vec![("anyhow", "1.0", false), ("local", "path: ../local", false), ("serde", "1; features: derive", false), ("tempfile", "3", true)]
+    );
+    assert!(cargo_dependencies("[dependencies\n").is_err());
 }
 
 #[test]

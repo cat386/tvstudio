@@ -65,6 +65,7 @@ pub fn menu_bar() -> Menu {
                 .separator()
                 .command(CM_GOTO)
                 .item("Найти в ~ф~айлах...", CM_FIND_FILES)
+                .item("Заменить в фа~й~лах...", CM_REPLACE_FILES)
                 .command(CM_GOTO_FILE)
                 .command(CM_SYMBOL_FILE)
                 .command(CM_SYMBOL_PROJECT)
@@ -113,6 +114,7 @@ pub fn menu_bar() -> Menu {
                 .item("~Ф~ормы из кода", CM_EXTRACT_FORMS)
                 .item("~Г~енерировать код", CM_GENERATE)
                 .item("~Д~ерево проекта", CM_SHOW_PROJECT)
+                .item("~З~ависимости...", CM_DEPENDENCIES)
                 .separator()
                 .submenu("~G~it", git_glue::menu()),
         )
@@ -195,7 +197,18 @@ pub fn status_line() -> Vec<StatusDef> {
     };
     vec![
         tool(HC_PALETTE, "Добавить на форму"),
-        tool(HC_PROJECT, "Открыть"),
+        StatusDef::range(
+            HC_PROJECT,
+            HC_PROJECT,
+            with(vec![
+                hint_item("~Enter~ Открыть"),
+                hint_item("~Ins~ Создать"),
+                hint_item("~Ctrl+R~ Имя"),
+                hint_item("~Del~ Удалить"),
+                StatusItem::new("~F1~ Справка", kb::F1, cm::HELP),
+                StatusItem::new("~F10~ Меню", kb::F10, cm::MENU),
+            ]),
+        ),
         tool(HC_MESSAGES, "К месту ошибки"),
         StatusDef::range(
             HC_DESIGNER,

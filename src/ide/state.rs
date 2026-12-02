@@ -59,6 +59,8 @@ pub struct Ide {
     /// Окно кода → (число строк, строка курсора) на прошлой проверке: по
     /// изменению числа строк сдвигаются точки останова.
     pub(super) bp_track: HashMap<ViewId, (usize, usize)>,
+    /// Последний запрос «Найти / Заменить в файлах».
+    pub(super) last_search: crate::textsearch::SearchOptions,
 }
 
 impl Ide {
@@ -91,6 +93,7 @@ impl Ide {
             last_test: None,
             test_counts: None,
             bp_track: HashMap::new(),
+            last_search: Default::default(),
         }
     }
 }
