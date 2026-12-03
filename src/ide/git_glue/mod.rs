@@ -46,11 +46,19 @@ pub(in crate::ide::git_glue) enum PullMode {
 pub(in crate::ide::git_glue) enum Outcome {
     Status(Box<Snapshot>, String),
     Cloned(Box<Snapshot>),
-    CloneBranches { dir: PathBuf, destination: PathBuf, url: String, default: Option<String>, branches: Vec<String> },
+    CloneBranches {
+        dir: PathBuf,
+        destination: PathBuf,
+        url: String,
+        default: Option<String>,
+        branches: Vec<String>,
+    },
     Branches(PathBuf, Vec<Branch>),
     History(PathBuf, Vec<Commit>),
     Fetched(PathBuf, String, PullMode),
     Diff(String, String),
+    /// Две версии файла для сравнения рядом: заголовок, было, стало.
+    Compare(String, String, String),
     HunkList(Change, Vec<crate::git::Hunk>, bool),
     Executable(String, String),
     Message(String),

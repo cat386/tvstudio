@@ -28,8 +28,16 @@ impl Ide {
                 self.start_git(app, dir, "Чтение статуса", |git| Ok(status(git.snapshot()?, "")));
             }
             CM_GIT_CONFIG => {
-                if let Some(path) = input_box(app, "Git — путь к программе", "~К~оманда или путь к git", &self.cfg.git, 1024, "Со~х~ранить")
-                    .filter(|s| !s.trim().is_empty())
+                if let Some(path) = dialogs::input_box_with(
+                    app,
+                    "Git — путь к программе",
+                    "~К~оманда или путь к git",
+                    &self.cfg.git,
+                    1024,
+                    "Со~х~ранить",
+                    Some(Box::new(dialogs::path_completions)),
+                )
+                .filter(|s| !s.trim().is_empty())
                 {
                     self.start_git(app, dir, "Проверка Git", move |git| {
                         let version = Git { executable: &path, ..git }.version()?;

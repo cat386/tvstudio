@@ -158,3 +158,34 @@ fn quick_pick_ranks_name_matches_first() {
     assert_eq!(score("", &ui), Some(0));
     assert_eq!(score("UI", &ui), Some(0), "регистр не важен");
 }
+
+#[test]
+fn quick_pick_tries_the_other_keyboard_layout() {
+    let items = vec![PickItem::new("src/main.rs", "main.rs"), PickItem::new("src/ui.rs", "ui.rs")];
+    // «ьфшт» — «main», набранное в русской раскладке.
+    let l = QuickList::new(items.clone(), "ьфшт");
+    assert_eq!(l.shown(), &[0]);
+    assert_eq!(l.selected(), Some(0));
+    // Совпадение как есть важнее: раскладка пробуется, только если пусто.
+    let l = QuickList::new(items, "ui");
+    assert_eq!(l.shown(), &[1]);
+    assert_eq!(quick::other_layout("ьфшт"), "main");
+}
+
+#[test]
+fn path_completions_list_matching_entries() {
+    let base = std::env::temp_dir().join(format!("tvs_paths_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(base.join("Projects")).unwrap();
+    std::fs::create_dir_all(base.join("photos")).unwrap();
+    std::fs::write(base.join("plan.txt"), "").unwrap();
+    std::fs::write(base.join("other.txt"), "").unwrap();
+    let root = format!("{}/", base.display());
+    // Каталоги — первыми, с разделителем; регистр не важен.
+    assert_eq!(path_completions(&format!("{root}p")), vec![format!("{root}photos/"), format!("{root}Projects/"), format!("{root}plan.txt")]);
+    assert_eq!(path_completions(&format!("{root}PL")), vec![format!("{root}plan.txt")]);
+    // Без разделителя — это может быть команда из PATH: подсказок нет.
+    assert!(path_completions("rust-analyzer").is_empty());
+    assert!(path_completions(&format!("{root}nothing/x")).is_empty());
+    let _ = std::fs::remove_dir_all(&base);
+}

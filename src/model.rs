@@ -37,11 +37,15 @@ pub enum Kind {
     TreeView,
     /// Линия (tvision-rs `Line`): соединяется с другими линиями и рамкой.
     Line,
+    /// Ползунок (tvision-rs `Slider`): число из диапазона, данные — `i64`.
+    Slider,
+    /// Поле даты с выпадающим календарём (`DatePicker`), данные — `ГГГГ-ММ-ДД`.
+    DatePicker,
 }
 
 impl Kind {
     /// Все виды — в порядке палитры компонентов.
-    pub const ALL: [Kind; 14] = [
+    pub const ALL: [Kind; 16] = [
         Kind::StaticText,
         Kind::Label,
         Kind::Button,
@@ -56,6 +60,8 @@ impl Kind {
         Kind::Table,
         Kind::TreeView,
         Kind::Line,
+        Kind::Slider,
+        Kind::DatePicker,
     ];
 
     /// Имя для файлов формы.
@@ -75,6 +81,8 @@ impl Kind {
             Kind::Table => "table",
             Kind::TreeView => "tree_view",
             Kind::Line => "line",
+            Kind::Slider => "slider",
+            Kind::DatePicker => "date_picker",
         }
     }
 
@@ -99,6 +107,8 @@ impl Kind {
             Kind::Table => "Таблица",
             Kind::TreeView => "Дерево",
             Kind::Line => "Линия",
+            Kind::Slider => "Ползунок",
+            Kind::DatePicker => "Поле даты",
         }
     }
 
@@ -119,6 +129,8 @@ impl Kind {
             Kind::Table => "Table",
             Kind::TreeView => "TreeView",
             Kind::Line => "Line",
+            Kind::Slider => "Slider",
+            Kind::DatePicker => "DatePicker",
         }
     }
 
@@ -139,6 +151,8 @@ impl Kind {
             Kind::Table => "table",
             Kind::TreeView => "tree",
             Kind::Line => "line",
+            Kind::Slider => "slider",
+            Kind::DatePicker => "date",
         }
     }
 
@@ -158,6 +172,8 @@ impl Kind {
             Kind::Table => (40, 6),
             Kind::TreeView => (30, 8),
             Kind::Line => (20, 1),
+            Kind::Slider => (26, 1),
+            Kind::DatePicker => (16, 1),
         }
     }
 
@@ -165,7 +181,16 @@ impl Kind {
     pub fn has_data(self) -> bool {
         matches!(
             self,
-            Kind::InputLine | Kind::CheckBoxes | Kind::RadioButtons | Kind::ListBox | Kind::Memo | Kind::ComboBox | Kind::ProgressBar | Kind::Table
+            Kind::InputLine
+                | Kind::CheckBoxes
+                | Kind::RadioButtons
+                | Kind::ListBox
+                | Kind::Memo
+                | Kind::ComboBox
+                | Kind::ProgressBar
+                | Kind::Table
+                | Kind::Slider
+                | Kind::DatePicker
         )
     }
 
@@ -182,15 +207,17 @@ impl Kind {
                 | Kind::ComboBox
                 | Kind::Table
                 | Kind::TreeView
+                | Kind::Slider
+                | Kind::DatePicker
         )
     }
 
     /// Тип поля в структуре данных формы.
     pub fn data_type(self) -> &'static str {
         match self {
-            Kind::InputLine | Kind::Memo | Kind::ComboBox => "String",
+            Kind::InputLine | Kind::Memo | Kind::ComboBox | Kind::DatePicker => "String",
             Kind::CheckBoxes | Kind::RadioButtons => "u32",
-            Kind::ListBox | Kind::ProgressBar | Kind::Table => "i64",
+            Kind::ListBox | Kind::ProgressBar | Kind::Table | Kind::Slider => "i64",
             _ => "()",
         }
     }
@@ -227,8 +254,13 @@ pub struct Control {
     /// Начальное значение: флажки (маска), переключатели (номер),
     /// список (номер), полоса выполнения (значение).
     pub value: i64,
-    /// Полоса выполнения: наибольшее значение.
+    /// Полоса выполнения и ползунок: наибольшее значение.
     pub max: i64,
+    /// Ползунок: наименьшее значение и шаг стрелок.
+    pub min: i64,
+    pub step: i64,
+    /// Строка ввода: пароль (символы скрыты `•`, копирование отключено).
+    pub password: bool,
     /// Список и многострочное поле: своя вертикальная полоса прокрутки.
     pub scrollbar: bool,
     /// Список: число столбцов.
@@ -273,6 +305,9 @@ impl Control {
             history: 0,
             value: 0,
             max: 100,
+            min: 0,
+            step: 1,
+            password: false,
             scrollbar: false,
             columns: 1,
             header: true,
@@ -305,7 +340,7 @@ impl Control {
                 c.items = vec!["Один".into(), "Два".into(), "Три".into()];
                 c.max_len = 32;
             }
-            Kind::ProgressBar => c.value = 40,
+            Kind::ProgressBar | Kind::Slider => c.value = 40,
             Kind::Table => {
                 // Столбцы — «заголовок:ширина», строки — ячейки через |.
                 c.items = vec!["Имя:16".into(), "Телефон:14".into()];
@@ -367,6 +402,15 @@ impl Control {
         if self.max != d.max {
             p.push(("max", Json::i(self.max)));
         }
+        if self.min != d.min {
+            p.push(("min", Json::i(self.min)));
+        }
+        if self.step != d.step {
+            p.push(("step", Json::i(self.step)));
+        }
+        if self.password {
+            p.push(("password", Json::Bool(true)));
+        }
         p.push(("scrollbar", Json::Bool(self.scrollbar)));
         if self.columns != 1 {
             p.push(("columns", Json::i(self.columns)));
@@ -411,6 +455,9 @@ impl Control {
         c.history = j.int("history", 0);
         c.value = j.int("value", 0);
         c.max = j.int("max", c.max);
+        c.min = j.int("min", c.min);
+        c.step = j.int("step", c.step).max(1);
+        c.password = j.bool("password", false);
         c.scrollbar = j.bool("scrollbar", c.scrollbar);
         c.columns = j.int("columns", 1).max(1);
         c.header = j.bool("header", c.header);

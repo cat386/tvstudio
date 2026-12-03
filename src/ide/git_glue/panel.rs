@@ -117,9 +117,15 @@ impl Ide {
         let Some(change) = panel.selected(app).cloned() else { return };
         if command == CM_GIT_DIFF || command == CM_GIT_DIFF_STAGED {
             let staged = command == CM_GIT_DIFF_STAGED;
-            self.start_git(app, dir, "Чтение diff", move |git| {
-                let title = if staged { "Diff индекса" } else { "Diff рабочего дерева" };
-                Ok(Outcome::Diff(title.into(), git.diff(&change, staged)?))
+            self.start_git(app, dir, "Чтение изменений", move |git| {
+                let path = change.path.display();
+                let title =
+                    if staged { format!("{path}: HEAD ↔ индекс") } else { format!("{path}: индекс ↔ рабочая копия") };
+                Ok(match git.versions(&change, staged)? {
+                    Some((old, new)) => Outcome::Compare(title, old, new),
+                    // Двоичный или очень большой файл — обычный git diff.
+                    None => Outcome::Diff(title, git.diff(&change, staged)?),
+                })
             });
         } else if command == CM_GIT_STAGE {
             if Self::dirty_windows(app) {

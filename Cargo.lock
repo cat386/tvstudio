@@ -215,8 +215,8 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "tvision-rs"
-version = "0.1.0"
-source = "git+https://github.com/cat386/tvision-rs?rev=74a4365a2236e8d74abb69c717aa3ef00ff32263#74a4365a2236e8d74abb69c717aa3ef00ff32263"
+version = "0.5.0"
+source = "git+https://github.com/cat386/tvision-rs?rev=b59537195a94dde91046f2c99d5eb0968eff8a7e#b59537195a94dde91046f2c99d5eb0968eff8a7e"
 
 [[package]]
 name = "tvstudio"

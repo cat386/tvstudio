@@ -140,6 +140,8 @@ pub fn menu_bar() -> Menu {
         .submenu(
             "~О~кно",
             Menu::new()
+                .command(cm::COMMAND_PALETTE)
+                .separator()
                 .item("Компо~н~енты", CM_SHOW_PALETTE)
                 .command(CM_SHOW_INSPECTOR)
                 .item("П~р~оект", CM_SHOW_PROJECT)

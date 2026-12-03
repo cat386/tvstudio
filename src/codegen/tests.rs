@@ -94,3 +94,41 @@ fn add_codegen_digest_replaces_stamp() {
     let again = add_codegen_digest(&stamped, d);
     assert_eq!(stamped, again);
 }
+
+/// Пароль у строки ввода, ползунок и поле даты: код формы и обратно
+/// («Формы из кода» восстанавливают те же свойства).
+#[test]
+fn password_slider_and_date_code_roundtrip() {
+    let dir = std::env::temp_dir().join(format!("tvs_cg_new_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let tv = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().join("tvision-rs");
+    let p = Project::create(&dir, "new_app", &Dependency::Path(tv.display().to_string())).unwrap();
+    let mut f = about_form("x");
+    let mut pw = f.new_control(Kind::InputLine, 2, 2);
+    pw.password = true;
+    f.controls.push(pw);
+    let mut s = f.new_control(Kind::Slider, 2, 4);
+    (s.min, s.max, s.value, s.step, s.text) = (10, 200, 50, 5, "%".into());
+    f.controls.push(s);
+    let mut dt = f.new_control(Kind::DatePicker, 2, 6);
+    dt.text = "2026-12-03".into();
+    f.controls.push(dt);
+    let today = f.new_control(Kind::DatePicker, 20, 6);
+    f.controls.push(today);
+    let code = form_rs(&p, &f);
+    assert!(code.contains(".password()"), "{code}");
+    assert!(code.contains("Slider::new(") && code.contains(".with_value(50).with_step(5, 19).with_suffix(\"%\")"), "{code}");
+    assert!(code.contains("Date::new(2026, 12, 3).unwrap_or_else(Date::today)") && code.contains("Date::today())"), "{code}");
+    // Поля данных: ползунок — i64, дата — String.
+    assert!(code.contains(": i64,") && code.matches(": String,").count() >= 3, "{code}");
+    let x = crate::formextract::extract(&code, &std::collections::HashMap::new());
+    let g = &x[0].form;
+    let find = |k: Kind| g.controls.iter().filter(|c| c.kind == k).cloned().collect::<Vec<_>>();
+    assert!(find(Kind::InputLine)[0].password);
+    let sl = &find(Kind::Slider)[0];
+    assert_eq!((sl.min, sl.max, sl.value, sl.step, sl.text.as_str()), (10, 200, 50, 5, "%"));
+    let dates = find(Kind::DatePicker);
+    assert_eq!(dates.iter().map(|d| d.text.as_str()).collect::<Vec<_>>(), vec!["2026-12-03", ""]);
+    let _ = std::fs::remove_dir_all(&dir);
+}

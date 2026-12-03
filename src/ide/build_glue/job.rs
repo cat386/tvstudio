@@ -94,6 +94,18 @@ impl Ide {
             None => format!("ошибок {errs}, предупреждений {warns}"),
         };
         self.say(app, &format!("— {what}: {result} за {secs:.1} с ({details})"));
+        // Уведомление видно, даже если окно сообщений закрыто редактором. Перед
+        // запуском и отладкой (экран отдаётся программе) успех не объявляем.
+        if !ok || after == After::Nothing {
+            let level = if ok {
+                ToastLevel::Success
+            } else if stopped {
+                ToastLevel::Info
+            } else {
+                ToastLevel::Error
+            };
+            app.notify(level, &what, &format!("{result} за {secs:.1} с\n{details}"));
+        }
         self.update_marks(app);
         if !ok && errs > 0 {
             if let Some(id) = self.messages {

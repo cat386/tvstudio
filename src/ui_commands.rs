@@ -54,6 +54,7 @@ pub fn commands() -> Vec<CommandSpec> {
     add(CM_PREV_ERR, "Предыдущая ош~и~бка", kb::shift_f(8), "Shift+F8", "");
     add(CM_SHOW_PROBLEMS, "О~ш~ибки и предупреждения", kb::ctrl_f(8), "Ctrl+F8", "");
     add(CM_SHOW_INSPECTOR, "~И~нспектор", kb::f(11), "F11", "");
+    add(cm::COMMAND_PALETTE, "~П~алитра команд...", kb::ctrl_f(10), "Ctrl+F10", "");
     result
 }
 

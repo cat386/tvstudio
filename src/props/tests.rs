@@ -59,3 +59,34 @@ fn escapes() {
     let s = "\x03По центру\nи \\ слеш";
     assert_eq!(unescape(&escape(s)), s);
 }
+
+#[test]
+fn slider_date_and_password_properties() {
+    let mut f = crate::model::about_form("x");
+    f.controls.push(f.new_control(Kind::DatePicker, 2, 2));
+    f.controls.push(f.new_control(Kind::Slider, 2, 4));
+    f.controls.push(f.new_control(Kind::InputLine, 2, 6));
+    let (d, s, i) = (f.controls.len() - 3, f.controls.len() - 2, f.controls.len() - 1);
+    // Дата: разные записи приводятся к ГГГГ-ММ-ДД; мусор — ошибка; пусто — сегодня.
+    set(&mut f, Some(d), Prop::Text, "03.12.2026").unwrap();
+    assert_eq!(f.controls[d].text, "2026-12-03");
+    assert!(set(&mut f, Some(d), Prop::Text, "31.02.2026").is_err());
+    set(&mut f, Some(d), Prop::Text, "").unwrap();
+    assert_eq!(f.controls[d].text, "");
+    // Ползунок: минимум и шаг; у ползунка максимум может быть меньше 1.
+    set(&mut f, Some(s), Prop::Min, "-10").unwrap();
+    set(&mut f, Some(s), Prop::Max, "0").unwrap();
+    set(&mut f, Some(s), Prop::Step, "0").unwrap();
+    assert_eq!((f.controls[s].min, f.controls[s].max, f.controls[s].step), (-10, 0, 1));
+    assert_eq!(get(&f, Some(s), Prop::Text).as_str(), "");
+    assert!(control_props(Kind::Slider).contains(&Prop::Step));
+    // Пароль — логическое свойство строки ввода.
+    assert!(Prop::Password.is_bool());
+    set(&mut f, Some(i), Prop::Password, "да").unwrap();
+    assert!(f.controls[i].password);
+    // Сохранение формы: новые поля пишутся и читаются.
+    let back = crate::model::Control::from_json(&f.controls[s].to_json()).unwrap();
+    assert_eq!(back, f.controls[s]);
+    let back = crate::model::Control::from_json(&f.controls[i].to_json()).unwrap();
+    assert!(back.password);
+}

@@ -79,3 +79,16 @@ fn git_filter_hides_untracked_from_staged_list() {
     assert_eq!(changes.iter().filter(|c| filter_matches(StatusFilter::Staged, c)).count(), 1);
     assert_eq!(changes.iter().filter(|c| filter_matches(StatusFilter::Untracked, c)).count(), 1);
 }
+
+#[test]
+fn compare_dialog_shows_both_versions_and_counts() {
+    let mut app = Program::new(Box::new(tvision::platform::HeadlessBackend::new(100, 30)), None, None);
+    let d = compare_dialog(Rect::new(0, 0, 100, 30), "a.txt: индекс ↔ рабочая копия", "a\nb\n", "a\nB\nc\n");
+    crate::dialogs::insert(&mut app, d);
+    app.redraw();
+    let s = app.screen_text();
+    assert!(s.contains("a.txt: индекс ↔ рабочая копия — +1 −0 ~1"), "{s}");
+    assert!(s.lines().any(|l| l.contains('b') && l.contains('B')), "было и стало — в одной строке:\n{s}");
+    let same = compare_dialog(Rect::new(0, 0, 100, 30), "x", "a\n", "a\n");
+    assert!(same.win.title.ends_with("без изменений"));
+}

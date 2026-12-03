@@ -318,9 +318,10 @@ pub fn forms_mod_rs(forms: &[Form]) -> String {
 /// Значение по умолчанию поля данных.
 fn data_default(c: &Control) -> String {
     match c.kind {
-        Kind::InputLine | Kind::ComboBox | Kind::Memo => format!("{}.to_string()", rust_str(&c.text)),
+        Kind::InputLine | Kind::ComboBox | Kind::Memo | Kind::DatePicker => format!("{}.to_string()", rust_str(&c.text)),
         Kind::CheckBoxes | Kind::RadioButtons => c.value.max(0).to_string(),
         Kind::ListBox | Kind::ProgressBar | Kind::Table => c.value.to_string(),
+        Kind::Slider => c.value.clamp(c.min, c.max.max(c.min)).to_string(),
         _ => "()".into(),
     }
 }
@@ -328,7 +329,7 @@ fn data_default(c: &Control) -> String {
 /// Вариант `Value` для поля.
 fn value_ctor(c: &Control) -> (&'static str, bool) {
     match c.kind {
-        Kind::InputLine | Kind::ComboBox | Kind::Memo => ("Str", true),
+        Kind::InputLine | Kind::ComboBox | Kind::Memo | Kind::DatePicker => ("Str", true),
         Kind::CheckBoxes | Kind::RadioButtons => ("U32", false),
         _ => ("Int", false),
     }
@@ -375,8 +376,26 @@ fn control_code(app: &AppModel, c: &Control) -> Vec<String> {
                     setup.push(format!("v.validator = Some(Box::new({}));", v));
                 }
             }
-            format!("InputLine::new({}, {})", rect(c.x, c.y, c.x + iw, c.y + 1), c.max_len.max(1))
+            let password = if c.kind == Kind::InputLine && c.password { ".password()" } else { "" };
+            format!("InputLine::new({}, {}){}", rect(c.x, c.y, c.x + iw, c.y + 1), c.max_len.max(1), password)
         }
+        Kind::Slider => {
+            let mut s = format!("Slider::new({}, {}, {})", r, c.min, c.max.max(c.min));
+            if c.value != c.min {
+                s.push_str(&format!(".with_value({})", c.value));
+            }
+            if c.step > 1 {
+                s.push_str(&format!(".with_step({}, {})", c.step, ((c.max - c.min) / 10).max(c.step)));
+            }
+            if !c.text.is_empty() {
+                s.push_str(&format!(".with_suffix({})", rust_str(&c.text)));
+            }
+            s
+        }
+        Kind::DatePicker => match tvision::Date::parse(&c.text) {
+            Some(d) => format!("DatePicker::new({}, Date::new({}, {}, {}).unwrap_or_else(Date::today))", r, d.year, d.month, d.day),
+            None => format!("DatePicker::new({}, Date::today())", r),
+        },
         Kind::CheckBoxes | Kind::RadioButtons => {
             let items: Vec<String> = c.items.iter().map(|s| rust_str(s)).collect();
             if c.value != 0 {

@@ -439,6 +439,14 @@ fn path_name(e: &E) -> Option<String> {
 }
 
 /// `Some(x)` → имя `x`.
+/// Выражение без хвостовых `.unwrap()`, `.unwrap_or_else(…)`, `.expect(…)`.
+fn strip_unwraps(e: &E) -> &E {
+    match e {
+        E::Method(r, m, _) if m.starts_with("unwrap") || m == "expect" => strip_unwraps(r),
+        _ => e,
+    }
+}
+
 fn some_var(e: &E) -> Option<String> {
     match e {
         E::Call(f, a) if matches!(&**f, E::Path(p) if p.len() == 1 && p[0] == "Some") => a.first().and_then(path_name),
@@ -752,6 +760,30 @@ impl<'a> Run<'a> {
                 };
                 pend(c)
             }
+            ("Slider", "new") => {
+                let Some(r) = self.rect(a.first()) else { return V::U };
+                let mut c = self.ctl(Kind::Slider, r);
+                c.min = a.get(1).and_then(|x| self.eval(x).int()).unwrap_or(0);
+                c.max = a.get(2).and_then(|x| self.eval(x).int()).unwrap_or(100).max(c.min);
+                c.value = c.min;
+                pend(c)
+            }
+            ("DatePicker", "new") => {
+                let Some(r) = self.rect(a.first()) else { return V::U };
+                let mut c = self.ctl(Kind::DatePicker, r);
+                // Date::new(год, месяц, день) — дата формы; Date::today() и прочее — «сегодня».
+                if let Some(E::Call(f, args)) = a.get(1).map(strip_unwraps) {
+                    if matches!(&**f, E::Path(p) if p.last().is_some_and(|s| s == "new")) {
+                        let n: Vec<Option<i64>> = args.iter().map(|x| self.eval(x).int()).collect();
+                        if let [Some(y), Some(m), Some(d)] = n[..] {
+                            if let Some(date) = tvision::Date::new(y as i32, m as u32, d as u32) {
+                                c.text = date.to_string();
+                            }
+                        }
+                    }
+                }
+                pend(c)
+            }
             ("ProgressBar", "new") => {
                 let Some(r) = self.rect(a.first()) else { return V::U };
                 let mut c = self.ctl(Kind::ProgressBar, r);
@@ -836,6 +868,10 @@ impl<'a> Run<'a> {
             "lines" => c.lines = a.first().map(|x| has_path_end(x, "true")).unwrap_or(true),
             "header" => c.header = a.first().map(|x| has_path_end(x, "true")).unwrap_or(true),
             "double" if c.kind == Kind::Line => c.double = true,
+            "password" if c.kind == Kind::InputLine => c.password = true,
+            "with_value" if c.kind == Kind::Slider => c.value = a.first().and_then(|x| self.eval(x).int()).unwrap_or(c.value),
+            "with_step" if c.kind == Kind::Slider => c.step = a.first().and_then(|x| self.eval(x).int()).unwrap_or(1).max(1),
+            "with_suffix" if c.kind == Kind::Slider => c.text = self.text(a.first()),
             "to_frame" if c.kind == Kind::Line => c.to_frame = true,
             "grid" => c.grid = a.first().map(|x| has_path_end(x, "true")).unwrap_or(true),
             "editable" => c.editable = a.first().map(|x| has_path_end(x, "true")).unwrap_or(true),

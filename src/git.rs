@@ -214,6 +214,30 @@ impl Git<'_> {
         self.run(args).map(|bytes| display(&bytes))
     }
 
+    /// Две версии файла для сравнения рядом: индекс ↔ рабочая копия или
+    /// (`staged`) HEAD ↔ индекс. Нет версии (новый или удалённый файл) —
+    /// пустой текст. `None` — сравнивать построчно нечего: файл двоичный
+    /// или больше 2 МиБ (тогда показывается обычный `git diff`).
+    pub fn versions(&self, change: &Change, staged: bool) -> Result<Option<(String, String)>> {
+        const LIMIT: usize = 2 * 1024 * 1024;
+        let spec = change.path.to_string_lossy().replace('\\', "/");
+        let blob = |s: String| self.run(["cat-file", "blob", s.as_str()]).ok();
+        let (old, new) = if staged {
+            (blob(format!("HEAD:{spec}")), blob(format!(":{spec}")))
+        } else {
+            let path = self.cwd.join(&change.path);
+            let disk = fs::symlink_metadata(&path).ok().filter(|m| m.is_file()).and_then(|_| fs::read(&path).ok());
+            (blob(format!(":{spec}")), disk)
+        };
+        let (old, new) = (old.unwrap_or_default(), new.unwrap_or_default());
+        if old.len() > LIMIT || new.len() > LIMIT || old.contains(&0) || new.contains(&0) {
+            return Ok(None);
+        }
+        // CRLF в рабочей копии при LF в индексе (core.autocrlf) — не правка строк.
+        let text = |b: &[u8]| display(b).replace("\r\n", "\n");
+        Ok(Some((text(&old), text(&new))))
+    }
+
     pub fn stage(&self, path: &Path) -> Result<()> {
         self.run([OsStr::new("add"), OsStr::new("--"), path.as_os_str()]).map(drop)
     }

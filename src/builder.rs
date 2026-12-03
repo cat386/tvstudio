@@ -107,6 +107,9 @@ pub fn build_dialog(form: &Form, resolve: &dyn Fn(&str) -> u16) -> (Dialog, Hash
                 v.set_text(&c.text);
                 if c.kind == Kind::InputLine {
                     v.validator = make_validator(&c.validator);
+                    if c.password {
+                        v = v.password();
+                    }
                 }
                 finish(&mut v.vs, c);
                 let id = d.add(v);
@@ -167,6 +170,18 @@ pub fn build_dialog(form: &Form, resolve: &dyn Fn(&str) -> u16) -> (Dialog, Hash
                 if c.to_frame {
                     v = v.to_frame();
                 }
+                finish(&mut v.vs, c);
+                d.add(v)
+            }
+            Kind::Slider => {
+                let mut v =
+                    Slider::new(r, c.min, c.max).with_value(c.value).with_step(c.step.max(1), ((c.max - c.min) / 10).max(1)).with_suffix(&c.text);
+                finish(&mut v.vs, c);
+                d.add(v)
+            }
+            Kind::DatePicker => {
+                let date = Date::parse(&c.text).unwrap_or_else(Date::today);
+                let mut v = DatePicker::new(r, date);
                 finish(&mut v.vs, c);
                 d.add(v)
             }

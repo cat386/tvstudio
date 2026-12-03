@@ -14,6 +14,7 @@ impl Ide {
     pub(in crate::ide::git_glue) fn git_error(&mut self, app: &mut Program, error: String) {
         self.last_error = Some(error.clone());
         self.say(app, &format!("Git: {error}"));
+        app.notify(ToastLevel::Error, "Git", error.lines().next().unwrap_or(""));
         if let Some(panel) = &self.git.panel {
             panel.error(app);
         }
@@ -117,6 +118,9 @@ impl Ide {
             Ok(Outcome::Diff(title, text)) => {
                 git_ui::show_diff(app, &title, &text);
             }
+            Ok(Outcome::Compare(title, old, new)) => {
+                git_ui::show_compare(app, &title, &old, &new);
+            }
             Ok(Outcome::HunkList(change, hunks, unstage)) => {
                 if let Ok(dir) = self.git_dir(app) {
                     self.git_hunks_interactive(app, dir, change, hunks, unstage);
@@ -129,13 +133,17 @@ impl Ide {
                 }
                 self.say(app, &format!("Git: {version}"));
             }
-            Ok(Outcome::Message(text)) => self.say(app, &text),
+            Ok(Outcome::Message(text)) => {
+                self.say(app, &text);
+                app.notify(ToastLevel::Success, "Git", text.lines().next().unwrap_or(""));
+            }
             Ok(Outcome::Worktree(update, message)) => {
                 self.git_reload_files(app, &update);
                 let window = self.git.panel(app);
                 window.set(app, update.snapshot);
                 if !message.is_empty() {
                     self.say(app, &message);
+                    app.notify(ToastLevel::Success, "Git", message.lines().next().unwrap_or(""));
                 }
                 self.tree_dirty = true;
             }

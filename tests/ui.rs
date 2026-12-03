@@ -948,6 +948,7 @@ fn external_file_changes_are_noticed() {
     assert_eq!(text(&t).trim_end(), "fn a() {}\nfn b() {}");
     assert!(!modified(&t));
     assert_eq!(said(&t, "перечитан с диска"), 1);
+    assert!(t.app.toasts().iter().any(|n| n.title == "Файл перечитан с диска" && n.text.contains("ext.rs")));
     t.key(kb::ctrl('Z'));
     assert_eq!(text(&t).trim_end(), "fn a() {}");
 
@@ -1036,6 +1037,10 @@ fn test_under_cursor_runs_and_reports_failures() {
     run(&mut t, kb::f(7));
     let m = msgs(&t);
     assert!(m.iter().any(|e| e.text == "— Запуск: тест tests::fails"), "{:?}", m);
+    // Итог — и всплывающим уведомлением (окно сообщений может быть закрыто).
+    let toast = t.app.toasts().last().cloned().expect("уведомление об итоге тестов");
+    assert_eq!((toast.level, toast.title.as_str()), (ToastLevel::Error, "Тесты"));
+    assert!(toast.text.contains("упало 1"), "{}", toast.text);
     assert!(summary(&t).contains("с ошибками") && summary(&t).contains("прошло 0, упало 1, пропущено 0"), "{}", summary(&t));
     let panic = m.iter().find(|e| e.text.contains("panicked at")).expect("строка паники");
     assert_eq!(panic.kind, tvstudio::toolwins::MsgKind::Error);
@@ -1328,4 +1333,21 @@ fn dependencies_add_and_remove() {
     let toml = std::fs::read_to_string(&cargo_toml).unwrap();
     assert!(!toml.contains("localdep"), "{toml}\n{:?}", messages(&t));
     let _ = std::fs::remove_dir_all(&base);
+}
+
+/// Ctrl+F10 — палитра команд: набор фильтрует команды меню, Enter выполняет.
+#[test]
+fn command_palette_runs_a_command() {
+    let mut t = T::new("palette");
+    t.app.put_event(Event::KeyDown(kb::ctrl_f(10)));
+    for c in "дерево".chars() {
+        t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+    }
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.pump();
+    assert_eq!(Ide::current_window(&t.app), t.ide.project_win, "выполнено «Проект → Дерево проекта»");
+    // В палитре — команды среды с клавишами (из меню).
+    let all = tvision::CommandPalette::collect(&t.app);
+    let goto = all.iter().find(|c| c.command == CM_GOTO_FILE).expect("Перейти к файлу");
+    assert_eq!(goto.key, "Ctrl+P");
 }

@@ -67,6 +67,7 @@ impl Ide {
             if reload {
                 touched = true;
                 self.say(app, &format!("Файл перечитан с диска: {shown} (Ctrl+Z вернёт прежний текст)."));
+                app.notify(tvision::ToastLevel::Info, "Файл перечитан с диска", &format!("{shown}\nCtrl+Z вернёт прежний текст"));
             }
         }
         if touched {

@@ -167,6 +167,8 @@ pub fn icon(k: Kind) -> &'static str {
         Kind::Table => "▦  ",
         Kind::TreeView => "├─ ",
         Kind::Line => "─┼─",
+        Kind::Slider => "━●─",
+        Kind::DatePicker => "31▼",
     }
 }
 

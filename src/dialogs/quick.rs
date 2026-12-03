@@ -54,6 +54,11 @@ pub fn score(query: &str, it: &PickItem) -> Option<u32> {
     }
 }
 
+/// Тот же текст в другой раскладке (ЙЦУКЕН ↔ QWERTY).
+pub fn other_layout(s: &str) -> String {
+    s.chars().map(tvision::text::swap_layout).collect()
+}
+
 /// Строка запроса и отфильтрованный список.
 pub struct QuickList {
     pub vs: ViewState,
@@ -75,7 +80,12 @@ impl QuickList {
     }
 
     fn refilter(&mut self) {
-        let mut v: Vec<(u32, usize)> = self.items.iter().enumerate().filter_map(|(i, it)| score(&self.query, it).map(|s| (s, i))).collect();
+        let matches = |q: &str| -> Vec<(u32, usize)> { self.items.iter().enumerate().filter_map(|(i, it)| score(q, it).map(|s| (s, i))).collect() };
+        let mut v = matches(&self.query);
+        // Ничего не нашлось — возможно, набрано в другой раскладке («ьфшт» → «main»).
+        if v.is_empty() && !self.query.is_empty() {
+            v = matches(&other_layout(&self.query));
+        }
         // При равенстве — короче и по алфавиту; порядок без запроса — как дали.
         if !self.query.is_empty() {
             v.sort_by(|a, b| (a.0, self.items[a.1].text.len(), &self.items[a.1].text).cmp(&(b.0, self.items[b.1].text.len(), &self.items[b.1].text)));
@@ -83,6 +93,11 @@ impl QuickList {
         self.shown = v.into_iter().map(|(_, i)| i).collect();
         self.focused = 0;
         self.top = 0;
+    }
+
+    /// Подходящие строки по порядку (номера в исходном списке).
+    pub fn shown(&self) -> &[usize] {
+        &self.shown
     }
 
     /// Выбранная строка (номер в исходном списке).

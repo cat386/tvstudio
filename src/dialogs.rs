@@ -92,10 +92,27 @@ pub fn choose(app: &mut Program, title: &str, items: &[String]) -> Option<usize>
 /// кнопки действия: глагол («~Н~айти», «Со~х~ранить»), а не «OK».
 /// `Some(текст)` — при подтверждении.
 pub fn input_box(app: &mut Program, title: &str, label: &str, initial: &str, limit: usize, action: &str) -> Option<String> {
+    input_box_with(app, title, label, initial, limit, action, None)
+}
+
+/// [`input_box`] с подсказками при наборе (например, [`path_completions`]).
+pub fn input_box_with(
+    app: &mut Program,
+    title: &str,
+    label: &str,
+    initial: &str,
+    limit: usize,
+    action: &str,
+    completer: Option<Completer>,
+) -> Option<String> {
     let label_w = tvision::text::cstr_width(label) as i32;
     let w = (label_w + 30).clamp(30, 70);
     let mut d = Dialog::centered(w, 8, title);
-    let il = d.add(InputLine::new(Rect::new(4 + label_w, 2, w - 3, 3), limit));
+    let mut line = InputLine::new(Rect::new(4 + label_w, 2, w - 3, 3), limit);
+    if let Some(f) = completer {
+        line = line.with_completer(f);
+    }
+    let il = d.add(line);
     d.add(Label::new(Rect::new(2, 2, 3 + label_w, 3), label, Some(il)));
     action_cancel(&mut d, 5, action);
     d.select(il);
@@ -109,10 +126,44 @@ pub fn input_box(app: &mut Program, title: &str, label: &str, initial: &str, lim
     d.win.group.find::<InputLine>(il).map(|v| v.text())
 }
 
+/// Подсказки путей при наборе: имена в каталоге набранного пути, которые
+/// начинаются с его последней части (без учёта регистра); каталоги — первыми
+/// и с разделителем на конце. Без разделителя в тексте — ничего (это может
+/// быть команда из PATH, например `git` или `rust-analyzer`).
+pub fn path_completions(text: &str) -> Vec<String> {
+    let Some(cut) = text.rfind(['/', '\\']) else { return Vec::new() };
+    let (dir, prefix) = text.split_at(cut + 1);
+    let sep = &text[cut..cut + 1];
+    let low = prefix.to_lowercase();
+    let Ok(rd) = std::fs::read_dir(if dir.is_empty() { "." } else { dir }) else { return Vec::new() };
+    let mut v: Vec<(bool, String)> = rd
+        .flatten()
+        .filter_map(|e| {
+            let name = e.file_name().to_string_lossy().into_owned();
+            name.to_lowercase().starts_with(&low).then(|| (e.path().is_dir(), name))
+        })
+        .collect();
+    v.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.to_lowercase().cmp(&b.1.to_lowercase())));
+    v.into_iter().take(64).map(|(is_dir, name)| format!("{dir}{name}{}", if is_dir { sep } else { "" })).collect()
+}
+
 /// Строка «метка + поле ввода» (+ кнопка списка). Возвращает id поля.
 pub fn field(d: &mut Dialog, x: i32, y: i32, label: &str, text: &str, w: i32, combo: Option<&[&str]>) -> ViewId {
+    field_with(d, x, y, label, text, w, combo, None)
+}
+
+/// Поле пути: [`field`] с подсказками по файловой системе.
+pub fn path_field(d: &mut Dialog, x: i32, y: i32, label: &str, text: &str, w: i32) -> ViewId {
+    field_with(d, x, y, label, text, w, None, Some(Box::new(path_completions)))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn field_with(d: &mut Dialog, x: i32, y: i32, label: &str, text: &str, w: i32, combo: Option<&[&str]>, completer: Option<Completer>) -> ViewId {
     let iw = if combo.is_some() { w - 3 } else { w };
     let mut il = InputLine::new(Rect::new(x, y, x + iw, y + 1), 512);
+    if let Some(f) = completer {
+        il = il.with_completer(f);
+    }
     il.set_text(text);
     let id = d.add(il);
     if let Some(items) = combo {
@@ -172,7 +223,7 @@ pub fn props_dialog(form: &Form, sel: Option<usize>) -> (PagedDialog, Vec<Prop>)
         | Prop::FormY
         | Prop::FormW
         | Prop::FormH => 0,
-        Prop::Text | Prop::Items | Prop::Value | Prop::Max => 1,
+        Prop::Text | Prop::Items | Prop::Value | Prop::Min | Prop::Max | Prop::Step => 1,
         _ => 2,
     };
     if multiple {
@@ -290,9 +341,9 @@ pub fn new_project_dialog(cfg: &Config, name: &str, title: &str, ask_kind: bool)
         k
     });
     let first = field(&mut d, 16, 2 + dy, "~И~мя", name, 30, None);
-    field(&mut d, 16, 4 + dy, "~К~аталог", &cfg.default_parent().display().to_string(), 54, None);
+    path_field(&mut d, 16, 4 + dy, "~К~аталог", &cfg.default_parent().display().to_string(), 54);
     let dependency_start = d.win.group.children.len();
-    field(&mut d, 16, 6 + dy, "~t~vision-rs", &cfg.dep_value, 54, None);
+    path_field(&mut d, 16, 6 + dy, "~t~vision-rs", &cfg.dep_value, 54);
     d.add(StaticText::new(Rect::new(3, 7 + dy, 70, 8 + dy), "ссылка git (https://…) или путь к каталогу tvision-rs на диске"));
     let dependency = pages::ids_since(&d, dependency_start);
     let about = if ask_kind {
@@ -749,9 +800,9 @@ pub fn options_dialog(cfg: &Config) -> PagedDialog {
     groups.push(pages::ids_since(&d, start));
 
     let start = d.win.group.children.len();
-    field(&mut d, 18, 4, "~c~argo", &cfg.cargo, 44, None);
-    field(&mut d, 18, 7, "~о~тладчик", &cfg.debugger, 44, None);
-    field(&mut d, 18, 10, "t~v~ision-rs", &cfg.dep_value, 44, None);
+    path_field(&mut d, 18, 4, "~c~argo", &cfg.cargo, 44);
+    path_field(&mut d, 18, 7, "~о~тладчик", &cfg.debugger, 44);
+    path_field(&mut d, 18, 10, "t~v~ision-rs", &cfg.dep_value, 44);
     d.add(StaticText::new(
         Rect::new(2, 12, 63, 15),
         "Отладчик: rust-lldb, gdb… Пусто — подбор из PATH.\ntvision-rs: Git или каталог для новых проектов.\nУстановка инструментов — в справке F1.",
@@ -762,8 +813,8 @@ pub fn options_dialog(cfg: &Config) -> PagedDialog {
     let mut enabled = CheckBoxes::check_boxes(Rect::new(2, 4, 63, 5), &["Включить серверы ~L~SP"]);
     enabled.value = u32::from(cfg.lsp_enabled);
     d.add(enabled);
-    field(&mut d, 18, 7, "Сервер ~R~ust", &cfg.lsp_command, 44, None);
-    field(&mut d, 18, 10, "Сервер ~T~OML", &cfg.toml_lsp_command, 44, None);
+    path_field(&mut d, 18, 7, "Сервер ~R~ust", &cfg.lsp_command, 44);
+    path_field(&mut d, 18, 10, "Сервер ~T~OML", &cfg.toml_lsp_command, 44);
     d.add(StaticText::new(
         Rect::new(2, 12, 63, 15),
         "Rust: rust-analyzer. TOML: crates-lsp.\nПустой сервер TOML — выключен.\nДиагностика — Код → Серверы LSP.",

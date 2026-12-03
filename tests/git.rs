@@ -214,3 +214,38 @@ fn git_panel_discard_restores_file_and_reloads_editor() {
         std::thread::sleep(Duration::from_millis(10));
     }
 }
+
+/// Две версии файла для сравнения рядом: индекс ↔ рабочая копия и HEAD ↔
+/// индекс; новый файл — пустое «было»; двоичный — `None` (обычный diff).
+#[test]
+fn git_versions_for_side_by_side_compare() {
+    let temp = Temp::new("versions");
+    let git = Git { executable: "git", cwd: &temp.0 };
+    git.init("main").unwrap();
+    git.identity(true, "TVStudio Test", "tvstudio@example.invalid").unwrap();
+    for (key, value) in [("commit.gpgsign", "false"), ("core.autocrlf", "false")] {
+        assert!(Command::new("git").current_dir(&temp.0).args(["config", "--local", key, value]).status().unwrap().success());
+    }
+    let name = PathBuf::from("a.txt");
+    fs::write(temp.0.join(&name), "a\nb\n").unwrap();
+    git.stage(&name).unwrap();
+    git.commit("Начало").unwrap();
+    // Правка в рабочей копии (с CRLF — построчно это не изменение).
+    fs::write(temp.0.join(&name), "a\r\nB\r\nc\r\n").unwrap();
+    let change = |s: &tvstudio::git::Snapshot| s.changes.iter().find(|c| c.path == name).unwrap().clone();
+    let c = change(&git.snapshot().unwrap());
+    assert_eq!(git.versions(&c, false).unwrap(), Some(("a\nb\n".to_string(), "a\nB\nc\n".to_string())));
+    git.stage(&name).unwrap();
+    let c = change(&git.snapshot().unwrap());
+    assert_eq!(git.versions(&c, true).unwrap(), Some(("a\nb\n".to_string(), "a\nB\nc\n".to_string())));
+    // Новый файл: «было» пустое.
+    fs::write(temp.0.join("new.txt"), "x\n").unwrap();
+    let s = git.snapshot().unwrap();
+    let n = s.changes.iter().find(|c| c.path.as_path() == std::path::Path::new("new.txt")).unwrap();
+    assert_eq!(git.versions(n, false).unwrap(), Some((String::new(), "x\n".to_string())));
+    // Двоичный — построчно не сравнивается.
+    fs::write(temp.0.join("bin.dat"), [0u8, 1, 2]).unwrap();
+    let s = git.snapshot().unwrap();
+    let b = s.changes.iter().find(|c| c.path.as_path() == std::path::Path::new("bin.dat")).unwrap();
+    assert_eq!(git.versions(b, false).unwrap(), None);
+}

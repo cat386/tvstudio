@@ -268,6 +268,33 @@ pub fn show_diff(app: &mut Program, title: &str, text: &str) {
     crate::dialogs::exec(app, dialog);
 }
 
+/// Диалог сравнения версий файла: было слева, стало справа (`DiffView`),
+/// в заголовке — сколько строк добавлено, удалено и изменено.
+pub fn compare_dialog(area: Rect, title: &str, old: &str, new: &str) -> Dialog {
+    let mut dialog = Dialog::centered((area.width() - 2).clamp(40, 160), (area.height() - 2).max(10), title);
+    let vertical = dialog.win.standard_scroll_bar(true);
+    let horizontal = dialog.win.standard_scroll_bar(false);
+    let view = DiffView::new(Rect::default(), old, new, Some(horizontal), Some(vertical));
+    let (added, removed, changed) = view.stats();
+    dialog.win.title = if added + removed + changed == 0 {
+        format!("{title} — без изменений")
+    } else {
+        format!("{title} — +{added} −{removed} ~{changed}")
+    };
+    let viewer = dialog.add(view);
+    let hint = dialog.add(StaticText::new(Rect::default(), "F8 / Shift+F8 — к следующему / предыдущему изменению"));
+    let ok = dialog.add(Button::new(Rect::default(), "Закрыть", cm::OK, bf::DEFAULT));
+    dialog.set_layout(VBox::new().add(item(viewer).expand().stretch(1)).add(HBox::new().spacing(2).add(item(hint).expand().stretch(1)).add(ok)));
+    dialog.select(viewer);
+    dialog
+}
+
+/// Показать сравнение версий файла (см. [`compare_dialog`]).
+pub fn show_compare(app: &mut Program, title: &str, old: &str, new: &str) {
+    let area = app.desktop().group.vs.extent();
+    crate::dialogs::exec(app, compare_dialog(area, title, old, new));
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HunkPick {
     Close,
@@ -340,7 +367,7 @@ pub fn clone_dialog(app: &mut Program, start: &std::path::Path) -> Option<CloneR
         address.set_text(&url);
         let address = dialog.add(address);
         dialog.add(Label::new(Rect::new(2, 1, width - 2, 2), "~А~дрес репозитория", Some(address)));
-        let mut destination = InputLine::new(Rect::new(2, 5, width - 9, 6), 2048);
+        let mut destination = InputLine::new(Rect::new(2, 5, width - 9, 6), 2048).with_completer(crate::dialogs::path_completions);
         destination.set_text(&parent);
         let destination = dialog.add(destination);
         dialog.add(Label::new(Rect::new(2, 4, width - 2, 5), "~К~аталог назначения", Some(destination)));

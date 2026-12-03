@@ -20,7 +20,10 @@ pub enum Prop {
     Validator,
     History,
     Value,
+    Min,
     Max,
+    Step,
+    Password,
     Scrollbar,
     Columns,
     Header,
@@ -62,6 +65,8 @@ impl Prop {
             Prop::Text => match kind {
                 Some(Kind::Button) | Some(Kind::Label) => "Надпись",
                 Some(Kind::InputLine) | Some(Kind::ComboBox) | Some(Kind::Memo) => "Нач. текст",
+                Some(Kind::Slider) => "Приписка",
+                Some(Kind::DatePicker) => "Дата",
                 Some(Kind::Table) => "Строки",
                 _ => "Текст",
             },
@@ -82,7 +87,10 @@ impl Prop {
                 Some(Kind::Table) => "Строка",
                 _ => "Значение",
             },
+            Prop::Min => "Минимум",
             Prop::Max => "Максимум",
+            Prop::Step => "Шаг",
+            Prop::Password => "Пароль",
             Prop::Scrollbar => "Прокрутка",
             Prop::Columns => "Столбцы",
             Prop::Header => "Заголовки",
@@ -113,6 +121,8 @@ impl Prop {
             Prop::Text => "~X~ — горячая буква, \\n — перевод строки, \\x03 в начале — по центру",
             Prop::Items => "через |; таблица: Имя:20; дерево: > — уровень вложенности",
             Prop::Command => "cm::OK, cm::CANCEL… или имя своей команды",
+            Prop::Password => "да — символы скрыты •, текст нельзя скопировать",
+            Prop::Step => "на сколько меняют значение стрелки",
             Prop::Default
             | Prop::Scrollbar
             | Prop::Disabled
@@ -164,6 +174,7 @@ impl Prop {
                 | Prop::Double
                 | Prop::ToFrame
                 | Prop::FormResizable
+                | Prop::Password
         )
     }
 }
@@ -176,7 +187,7 @@ pub fn control_props(kind: Kind) -> Vec<Prop> {
         Kind::StaticText => &[Text][..],
         Kind::Label => &[Text, Link],
         Kind::Button => &[Text, Command, Default],
-        Kind::InputLine => &[Text, MaxLen, Validator, History],
+        Kind::InputLine => &[Text, MaxLen, Validator, History, Password],
         Kind::CheckBoxes | Kind::RadioButtons => &[Items, Value],
         Kind::ListBox => &[Items, Value, Columns, Scrollbar],
         Kind::Memo => &[Text, Scrollbar],
@@ -186,6 +197,8 @@ pub fn control_props(kind: Kind) -> Vec<Prop> {
         Kind::Table => &[Items, Text, Value, Header, Grid, Editable, RowNumbers, Scrollbar],
         Kind::TreeView => &[Items, Expanded, Lines, Checks, Scrollbar],
         Kind::Line => &[Vertical, Double, ToFrame],
+        Kind::Slider => &[Value, Min, Max, Step, Text],
+        Kind::DatePicker => &[Text],
     });
     v.push(Disabled);
     v.push(HelpCtx);
@@ -326,6 +339,9 @@ fn get_control(c: &Control, p: Prop) -> String {
         Prop::History => c.history.to_string(),
         Prop::Value => c.value.to_string(),
         Prop::Max => c.max.to_string(),
+        Prop::Min => c.min.to_string(),
+        Prop::Step => c.step.to_string(),
+        Prop::Password => yes_no(c.password),
         Prop::Scrollbar => yes_no(c.scrollbar),
         Prop::Columns => c.columns.to_string(),
         Prop::Header => yes_no(c.header),
@@ -431,6 +447,13 @@ pub fn set(form: &mut Form, sel: Option<usize>, p: Prop, v: &str) -> Result<(), 
             Prop::Y => c.y = int(v)? as i32,
             Prop::W => c.w = (int(v)? as i32).max(1),
             Prop::H => c.h = (int(v)? as i32).max(1),
+            Prop::Text if c.kind == Kind::DatePicker => {
+                let s = v.trim();
+                if !s.is_empty() && tvision::Date::parse(s).is_none() {
+                    return Err(format!("«{s}» — не дата: ГГГГ-ММ-ДД или ДД.ММ.ГГГГ; пусто — сегодня"));
+                }
+                c.text = tvision::Date::parse(s).map(|d| d.to_string()).unwrap_or_default();
+            }
             Prop::Text => c.text = unescape(v),
             Prop::Items if c.kind == Kind::TreeView => {
                 c.items = v.split('|').map(line_to_tree).filter(|s| !s.trim().is_empty()).collect();
@@ -449,7 +472,11 @@ pub fn set(form: &mut Form, sel: Option<usize>, p: Prop, v: &str) -> Result<(), 
             }
             Prop::History => c.history = int(v)?.clamp(0, 65535),
             Prop::Value => c.value = int(v)?,
+            Prop::Max if c.kind == Kind::Slider => c.max = int(v)?,
             Prop::Max => c.max = int(v)?.max(1),
+            Prop::Min => c.min = int(v)?,
+            Prop::Step => c.step = int(v)?.max(1),
+            Prop::Password => c.password = parse_bool(v)?,
             Prop::Scrollbar => c.scrollbar = parse_bool(v)?,
             Prop::Columns => c.columns = int(v)?.clamp(1, 16),
             Prop::Header => c.header = parse_bool(v)?,
