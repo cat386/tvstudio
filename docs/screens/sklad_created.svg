@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Cascadia Mono, Consolas, 'DejaVu Sans Mono', monospace" font-size="15">
+<rect x="0" y="0" width="900" height="18" fill="#3a3a3a"/>
+<rect x="0" y="18" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="18" width="234" height="18" fill="#4e4e4e"/>
+<rect x="0" y="36" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="36" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="36" width="225" height="18" fill="#626262"/>
+<rect x="0" y="54" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="54" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="54" width="225" height="18" fill="#626262"/>
+<rect x="0" y="72" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="72" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="72" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="72" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="72" width="225" height="18" fill="#626262"/>
+<rect x="0" y="90" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="90" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="90" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="90" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="90" width="225" height="18" fill="#626262"/>
+<rect x="0" y="108" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="108" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="108" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="108" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="108" width="225" height="18" fill="#626262"/>
+<rect x="0" y="126" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="126" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="126" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="126" width="234" height="18" fill="#4e4e4e"/>
+<rect x="0" y="144" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="144" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="144" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="144" width="234" height="18" fill="#4e4e4e"/>
+<rect x="0" y="162" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="162" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="162" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="162" width="234" height="18" fill="#4e4e4e"/>
+<rect x="0" y="180" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="180" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="180" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="180" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="180" width="225" height="18" fill="#626262"/>
+<rect x="0" y="198" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="198" width="135" height="18" fill="#3a3a3a"/>
+<rect x="225" y="198" width="90" height="18" fill="#626262"/>
+<rect x="315" y="198" width="135" height="18" fill="#3a3a3a"/>
+<rect x="450" y="198" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="198" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="198" width="225" height="18" fill="#626262"/>
+<rect x="0" y="216" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="216" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="216" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="216" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="216" width="225" height="18" fill="#626262"/>
+<rect x="0" y="234" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="234" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="234" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="234" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="234" width="225" height="18" fill="#626262"/>
+<rect x="0" y="252" width="90" height="18" fill="#1c1c1c"/>
+<rect x="90" y="252" width="360" height="18" fill="#3a3a3a"/>
+<rect x="450" y="252" width="216" height="18" fill="#1c1c1c"/>
+<rect x="666" y="252" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="252" width="225" height="18" fill="#626262"/>
+<rect x="0" y="270" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="270" width="234" height="18" fill="#4e4e4e"/>
+<rect x="0" y="288" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="288" width="225" height="18" fill="#4e4e4e"/>
+<rect x="891" y="288" width="9" height="18" fill="#626262"/>
+<rect x="0" y="306" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="306" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="306" width="225" height="18" fill="#626262"/>
+<rect x="0" y="324" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="324" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="324" width="225" height="18" fill="#626262"/>
+<rect x="0" y="342" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="342" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="342" width="225" height="18" fill="#626262"/>
+<rect x="0" y="360" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="360" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="360" width="225" height="18" fill="#626262"/>
+<rect x="0" y="378" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="378" width="9" height="18" fill="#4e4e4e"/>
+<rect x="675" y="378" width="225" height="18" fill="#626262"/>
+<rect x="0" y="396" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="396" width="225" height="18" fill="#4e4e4e"/>
+<rect x="891" y="396" width="9" height="18" fill="#626262"/>
+<rect x="0" y="414" width="666" height="18" fill="#1c1c1c"/>
+<rect x="666" y="414" width="234" height="18" fill="#4e4e4e"/>
+<rect x="0" y="432" width="900" height="18" fill="#4e4e4e"/>
+<rect x="0" y="450" width="9" height="18" fill="#4e4e4e"/>
+<rect x="9" y="450" width="891" height="18" fill="#626262"/>
+<rect x="0" y="468" width="9" height="18" fill="#4e4e4e"/>
+<rect x="9" y="468" width="891" height="18" fill="#626262"/>
+<rect x="0" y="486" width="9" height="18" fill="#4e4e4e"/>
+<rect x="9" y="486" width="891" height="18" fill="#626262"/>
+<rect x="0" y="504" width="900" height="18" fill="#4e4e4e"/>
+<rect x="0" y="522" width="900" height="18" fill="#3a3a3a"/>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="22.5">Ф</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="31.5 40.5 49.5">айл</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="76.5">П</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="85.5 94.5 103.5 112.5 121.5">равка</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="148.5">К</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="157.5 166.5 193.5 202.5">одФо</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="211.5">р</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="220.5 229.5 256.5 265.5 274.5">маПро</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="283.5">е</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="292.5 301.5">кт</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="328.5">С</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="337.5 346.5 355.5 364.5 373.5">борка</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="400.5">О</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="409.5 418.5 427.5 454.5 463.5 472.5">кноСпр</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="481.5">а</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5 499.5 508.5 778.5 787.5 796.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5">вкаENG19:58:59</text>
+<text y="32" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="32" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 760.5 769.5 778.5 787.5 796.5 805.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">┌────────Проект────────┐</text>
+<text y="50" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="50" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="50" fill="#626262" text-anchor="middle" xml:space="preserve" x="679.5 688.5">└▾</text>
+<text y="50" fill="#ffaf00" text-anchor="middle" xml:space="preserve" x="706.5 724.5 733.5 742.5 751.5 760.5">◘sklad</text>
+<text y="50" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▲</text>
+<text y="68" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="68" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="68" fill="#626262" text-anchor="middle" xml:space="preserve" x="697.5 706.5">├▾</text>
+<text y="68" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="724.5 742.5 751.5 760.5 769.5 778.5">▣Формы</text>
+<text y="68" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">■</text>
+<text y="86" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="86" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5 103.5 112.5">╔═[</text>
+<text y="86" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="121.5">■</text>
+<text y="86" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 220.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5">]════════Опрограмме═════════════╗</text>
+<text y="86" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="86" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="86" fill="#626262" text-anchor="middle" xml:space="preserve" x="697.5 715.5 724.5">│└─</text>
+<text y="86" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="742.5 760.5 769.5 778.5 787.5 796.5">□about</text>
+<text y="86" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="104" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="104" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="104" fill="#626262" text-anchor="middle" xml:space="preserve" x="697.5 706.5">├▾</text>
+<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="724.5 742.5 751.5 760.5 769.5 778.5 787.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5">◆Модельприложения</text>
+<text y="104" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="122" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="122" fill="#555555" text-anchor="middle" xml:space="preserve" x="112.5">·</text>
+<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="247.5 256.5 265.5 274.5 283.5">sklad</text>
+<text y="122" fill="#555555" text-anchor="middle" xml:space="preserve" x="436.5">·</text>
+<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="122" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="122" fill="#626262" text-anchor="middle" xml:space="preserve" x="697.5 715.5 724.5">│├─</text>
+<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="742.5 751.5 760.5 769.5">Меню</text>
+<text y="122" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▼</text>
+<text y="140" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="140" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">└────────────────────────┘</text>
+<text y="158" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="158" fill="#555555" text-anchor="middle" xml:space="preserve" x="112.5">·</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="184.5 193.5 202.5 211.5 220.5 229.5 238.5 256.5 274.5 283.5 301.5 310.5 319.5 328.5 337.5 346.5">СоздановTVStudio</text>
+<text y="158" fill="#555555" text-anchor="middle" xml:space="preserve" x="436.5">·</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="158" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5 679.5 688.5 697.5 706.5 715.5 724.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">┌──────Инспектор───────┐</text>
+<text y="176" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="211.5 220.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5">наtvision-rs</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="176" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 778.5 787.5 796.5 805.5">Компоненты(16)</text>
+<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="895.5">│</text>
+<text y="194" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="112.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="130.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="148.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="166.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="184.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="202.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="220.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="238.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="256.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="274.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="292.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="310.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="328.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="346.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="364.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="382.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="400.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="418.5">·</text>
+<text y="194" fill="#555555" text-anchor="middle" xml:space="preserve" x="436.5">·</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="194" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="194" fill="#ffaf00" text-anchor="middle" xml:space="preserve" x="688.5 697.5 724.5 733.5 742.5 751.5 760.5">AaТекст</text>
+<text y="194" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▲</text>
+<text y="212" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="265.5">O</text>
+<text y="212" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="274.5">K</text>
+<text y="212" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="319.5">▄</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="212" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="688.5 697.5 724.5 733.5 742.5 751.5 760.5">~~Метка</text>
+<text y="212" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">■</text>
+<text y="230" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="112.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="130.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="148.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="166.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="184.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="202.5">·</text>
+<text y="230" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5">▀▀▀▀▀▀▀▀▀▀</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="328.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="346.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="364.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="382.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="400.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="418.5">·</text>
+<text y="230" fill="#555555" text-anchor="middle" xml:space="preserve" x="436.5">·</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="230" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="688.5 706.5 724.5 733.5 742.5 751.5 760.5 769.5">[]Кнопка</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="248" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="94.5">║</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5">║</text>
+<text y="248" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="688.5 697.5 724.5 733.5 742.5 751.5 760.5 769.5 787.5 796.5 805.5 814.5 823.5">▒▒Строкаввода</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="266" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5">░░░░░░░░░░</text>
+<text y="266" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="94.5 103.5">└─</text>
+<text y="266" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5">════════════════════════════════════</text>
+<text y="266" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="436.5 445.5">─┘</text>
+<text y="266" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="266" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="688.5 697.5 706.5 724.5 733.5 742.5 751.5 760.5 769.5">[X]Флажки</text>
+<text y="266" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▼</text>
+<text y="284" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="284" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5 706.5 715.5 733.5 742.5 751.5 760.5 769.5">Формаabout</text>
+<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="895.5">│</text>
+<text y="302" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="302" fill="#bcbcbc" text-anchor="middle" xml:space="preserve" x="697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 787.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5">Свойство│Значение</text>
+<text y="302" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▲</text>
+<text y="320" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5">────────────┼───────────</text>
+<text y="320" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">■</text>
+<text y="338" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="338" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5">Имя</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="787.5">│</text>
+<text y="338" fill="#ffaf00" text-anchor="middle" xml:space="preserve" x="796.5 805.5 814.5 823.5 832.5">about</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="356" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="356" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5">Заголовок</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="787.5">│</text>
+<text y="356" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="796.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5">Опрограмме</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="374" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="374" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5 706.5 715.5">Класс</text>
+<text y="374" fill="#626262" text-anchor="middle" xml:space="preserve" x="787.5">│</text>
+<text y="374" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="796.5 805.5 814.5 823.5 832.5 841.5">Dialog</text>
+<text y="374" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="392" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="392" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5">X</text>
+<text y="392" fill="#626262" text-anchor="middle" xml:space="preserve" x="787.5">│</text>
+<text y="392" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="796.5 805.5">10</text>
+<text y="392" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
+<text y="410" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5">│</text>
+<text y="410" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 805.5 814.5 823.5 832.5 841.5">идентификаторRust:</text>
+<text y="410" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▼</text>
+<text y="428" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">└────────────────────────┘</text>
+<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">┌───────────────────────────────────────────Сообщения────────────────────────────────────────────┐</text>
+<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="4.5">│</text>
+<text y="464" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="22.5 49.5 58.5 67.5 76.5 85.5 94.5 112.5 121.5 130.5 139.5 148.5 157.5 175.5 184.5 193.5 202.5 211.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5">ℹОткрытпроектsklad(D:\develop\rust\tvstudio\target\tmp\screens\sklad_steps\sklad\sklad.tvsp)</text>
+<text y="464" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▲</text>
+<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="4.5">│</text>
+<text y="482" fill="#ffaf00" text-anchor="middle" xml:space="preserve" x="22.5 49.5 58.5 67.5 76.5 85.5 103.5 112.5 121.5 130.5 139.5 148.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 238.5 247.5 265.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 436.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5">ℹНовыйпроектсоздан.F9—собрать,Ctrl+F9—запустить.</text>
+<text y="482" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">■</text>
+<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="4.5">│</text>
+<text y="500" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▼</text>
+<text y="518" fill="#767676" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">└──────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="13.5 22.5 31.5 40.5 49.5">Enter</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5">Свойства</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="157.5 166.5">F2</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5">Сохранить</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5">Shift+F9</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 481.5 490.5 499.5 508.5 517.5">Предпросмотрформы</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="544.5 553.5 562.5">F12</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="580.5 589.5 598.5 616.5 625.5 634.5 643.5 652.5">Кодформы</text>
+</svg>

@@ -1,0 +1,379 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Cascadia Mono, Consolas, 'DejaVu Sans Mono', monospace" font-size="15">
+<rect x="0" y="0" width="900" height="18" fill="#3a3a3a"/>
+<rect x="0" y="18" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="36" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="54" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="72" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="90" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="90" width="684" height="18" fill="#262626"/>
+<rect x="792" y="90" width="108" height="18" fill="#1c1c1c"/>
+<rect x="0" y="108" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="108" width="657" height="18" fill="#262626"/>
+<rect x="765" y="108" width="9" height="18" fill="#3a3a3a"/>
+<rect x="774" y="108" width="18" height="18" fill="#262626"/>
+<rect x="792" y="108" width="18" height="18" fill="#080808"/>
+<rect x="810" y="108" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="126" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="126" width="18" height="18" fill="#262626"/>
+<rect x="126" y="126" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="126" width="18" height="18" fill="#262626"/>
+<rect x="792" y="126" width="18" height="18" fill="#080808"/>
+<rect x="810" y="126" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="144" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="144" width="18" height="18" fill="#262626"/>
+<rect x="126" y="144" width="252" height="18" fill="#87afaf"/>
+<rect x="378" y="144" width="396" height="18" fill="#3a3a3a"/>
+<rect x="774" y="144" width="18" height="18" fill="#262626"/>
+<rect x="792" y="144" width="18" height="18" fill="#080808"/>
+<rect x="810" y="144" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="162" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="162" width="18" height="18" fill="#262626"/>
+<rect x="126" y="162" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="162" width="18" height="18" fill="#262626"/>
+<rect x="792" y="162" width="18" height="18" fill="#080808"/>
+<rect x="810" y="162" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="180" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="180" width="18" height="18" fill="#262626"/>
+<rect x="126" y="180" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="180" width="18" height="18" fill="#262626"/>
+<rect x="792" y="180" width="18" height="18" fill="#080808"/>
+<rect x="810" y="180" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="198" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="198" width="18" height="18" fill="#262626"/>
+<rect x="126" y="198" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="198" width="18" height="18" fill="#262626"/>
+<rect x="792" y="198" width="18" height="18" fill="#080808"/>
+<rect x="810" y="198" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="216" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="216" width="18" height="18" fill="#262626"/>
+<rect x="126" y="216" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="216" width="18" height="18" fill="#262626"/>
+<rect x="792" y="216" width="18" height="18" fill="#080808"/>
+<rect x="810" y="216" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="234" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="234" width="18" height="18" fill="#262626"/>
+<rect x="126" y="234" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="234" width="18" height="18" fill="#262626"/>
+<rect x="792" y="234" width="18" height="18" fill="#080808"/>
+<rect x="810" y="234" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="252" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="252" width="18" height="18" fill="#262626"/>
+<rect x="126" y="252" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="252" width="18" height="18" fill="#262626"/>
+<rect x="792" y="252" width="18" height="18" fill="#080808"/>
+<rect x="810" y="252" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="270" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="270" width="18" height="18" fill="#262626"/>
+<rect x="126" y="270" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="270" width="18" height="18" fill="#262626"/>
+<rect x="792" y="270" width="18" height="18" fill="#080808"/>
+<rect x="810" y="270" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="288" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="288" width="18" height="18" fill="#262626"/>
+<rect x="126" y="288" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="288" width="18" height="18" fill="#262626"/>
+<rect x="792" y="288" width="18" height="18" fill="#080808"/>
+<rect x="810" y="288" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="306" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="306" width="18" height="18" fill="#262626"/>
+<rect x="126" y="306" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="306" width="18" height="18" fill="#262626"/>
+<rect x="792" y="306" width="18" height="18" fill="#080808"/>
+<rect x="810" y="306" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="324" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="324" width="18" height="18" fill="#262626"/>
+<rect x="126" y="324" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="324" width="18" height="18" fill="#262626"/>
+<rect x="792" y="324" width="18" height="18" fill="#080808"/>
+<rect x="810" y="324" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="342" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="342" width="18" height="18" fill="#262626"/>
+<rect x="126" y="342" width="648" height="18" fill="#3a3a3a"/>
+<rect x="774" y="342" width="18" height="18" fill="#262626"/>
+<rect x="792" y="342" width="18" height="18" fill="#080808"/>
+<rect x="810" y="342" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="360" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="360" width="684" height="18" fill="#262626"/>
+<rect x="792" y="360" width="18" height="18" fill="#080808"/>
+<rect x="810" y="360" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="378" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="378" width="684" height="18" fill="#262626"/>
+<rect x="792" y="378" width="18" height="18" fill="#080808"/>
+<rect x="810" y="378" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="396" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="396" width="36" height="18" fill="#262626"/>
+<rect x="144" y="396" width="99" height="18" fill="#626262"/>
+<rect x="243" y="396" width="36" height="18" fill="#262626"/>
+<rect x="279" y="396" width="99" height="18" fill="#626262"/>
+<rect x="378" y="396" width="36" height="18" fill="#262626"/>
+<rect x="414" y="396" width="99" height="18" fill="#626262"/>
+<rect x="513" y="396" width="144" height="18" fill="#262626"/>
+<rect x="657" y="396" width="90" height="18" fill="#3a3a3a"/>
+<rect x="747" y="396" width="45" height="18" fill="#262626"/>
+<rect x="792" y="396" width="18" height="18" fill="#080808"/>
+<rect x="810" y="396" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="414" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="414" width="684" height="18" fill="#262626"/>
+<rect x="792" y="414" width="18" height="18" fill="#080808"/>
+<rect x="810" y="414" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="432" width="108" height="18" fill="#1c1c1c"/>
+<rect x="108" y="432" width="684" height="18" fill="#262626"/>
+<rect x="792" y="432" width="18" height="18" fill="#080808"/>
+<rect x="810" y="432" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="450" width="126" height="18" fill="#1c1c1c"/>
+<rect x="126" y="450" width="684" height="18" fill="#080808"/>
+<rect x="810" y="450" width="90" height="18" fill="#1c1c1c"/>
+<rect x="0" y="468" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="486" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="504" width="900" height="18" fill="#1c1c1c"/>
+<rect x="0" y="522" width="900" height="18" fill="#3a3a3a"/>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="22.5">Ф</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="31.5 40.5 49.5">айл</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="76.5">П</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="85.5 94.5 103.5 112.5 121.5">равка</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="148.5">С</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 265.5">правочникиС</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="274.5">е</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="283.5 292.5 301.5 310.5">рвис</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="337.5">О</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="346.5 355.5 364.5 391.5 400.5 409.5">кноСпр</text>
+<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="418.5">а</text>
+<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="427.5 436.5 445.5">вка</text>
+<text y="32" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="50" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="68" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="86" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="104" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 121.5 130.5">╔═[</text>
+<text y="104" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="139.5">■</text>
+<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 427.5 436.5 445.5 454.5 463.5 472.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5">]═════════════════════════════Товары═══════════════════════════1═[</text>
+<text y="104" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="760.5">↑</text>
+<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="769.5 778.5 787.5">]═╗</text>
+<text y="104" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░</text>
+<text y="122" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="122" fill="#bcbcbc" text-anchor="middle" xml:space="preserve" x="202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 382.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 481.5 499.5 508.5 517.5 526.5 535.5 544.5 562.5 598.5 607.5 616.5 625.5 661.5 679.5 688.5 697.5 724.5">Наименование│Артикул│Кол-во│Цена│Ед.│</text>
+<text y="122" fill="#949494" text-anchor="middle" xml:space="preserve" x="769.5">▲</text>
+<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="122" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="122" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="140" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="140" fill="#626262" text-anchor="middle" xml:space="preserve" x="130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5">────────────────────────────┼──────────┼────────┼──────────┼──────┼────</text>
+<text y="140" fill="#949494" text-anchor="middle" xml:space="preserve" x="769.5">■</text>
+<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="140" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="140" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="158" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="158" fill="#262626" text-anchor="middle" xml:space="preserve" x="130.5 139.5 148.5 157.5 166.5 175.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5">Чайникэлектрический</text>
+<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5">123-4567</text>
+<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5 499.5">12</text>
+<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="571.5 580.5 589.5 598.5">2490</text>
+<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="670.5 679.5">шт</text>
+<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="158" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="158" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="176" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 202.5 211.5 220.5">║Ноутбук15&quot;</text>
+<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5">210-0042</text>
+<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5">3</text>
+<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="571.5 580.5 589.5 598.5 607.5">64990</text>
+<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="670.5 679.5">шт</text>
+<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="176" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="176" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="194" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 211.5 220.5 229.5 247.5 256.5 265.5 274.5 283.5 292.5">║Средстводляпосуды</text>
+<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5">305-1180</text>
+<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5 499.5">40</text>
+<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="571.5 580.5 589.5">189</text>
+<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="670.5">л</text>
+<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="194" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="194" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="212" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 130.5 139.5 148.5 157.5 166.5">║Сахар</text>
+<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5">410-0007</text>
+<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5 499.5 508.5">120</text>
+<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="571.5 580.5">95</text>
+<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="670.5 679.5">кг</text>
+<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="212" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="212" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="230" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 202.5 211.5 229.5 238.5">║Тетрадь48л.</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5">502-3301</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5 499.5 508.5">250</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="571.5 580.5">59</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="670.5 679.5">шт</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="230" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="230" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="248" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5">║Телефон</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5">211-7788</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="490.5">7</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="571.5 580.5 589.5 598.5 607.5">18990</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="670.5 679.5">шт</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="248" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="248" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="266" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="266" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="266" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="266" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="266" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="284" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="284" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="284" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="284" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="284" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="302" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="302" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="302" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="302" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="302" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="320" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="320" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="320" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="320" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="320" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="338" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="338" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="769.5">▒</text>
+<text y="338" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="338" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="338" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="356" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="356" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="382.5">│</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="481.5">│</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="562.5">│</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="661.5">│</text>
+<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="724.5">│</text>
+<text y="356" fill="#949494" text-anchor="middle" xml:space="preserve" x="769.5">▼</text>
+<text y="356" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="356" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="356" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="374" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="374" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5 787.5">║║</text>
+<text y="374" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="374" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="392" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="392" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">╟</text>
+<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5">──────────────────────────────────────────────────────────────────────────</text>
+<text y="392" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">╢</text>
+<text y="392" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="392" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="410" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="410" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="410" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="157.5">Д</text>
+<text y="410" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="166.5 175.5 184.5 193.5 202.5 211.5 220.5">обавить</text>
+<text y="410" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="247.5">▄</text>
+<text y="410" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="292.5">И</text>
+<text y="410" fill="#87af87" text-anchor="middle" xml:space="preserve" x="301.5 310.5 319.5 328.5 337.5 346.5 355.5">зменить</text>
+<text y="410" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="382.5">▄</text>
+<text y="410" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="436.5">У</text>
+<text y="410" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="445.5 454.5 463.5 472.5 481.5 490.5">далить</text>
+<text y="410" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="517.5">▄</text>
+<text y="410" fill="#8a8a8a" text-anchor="middle" xml:space="preserve" x="670.5 679.5 688.5 697.5 706.5 715.5 724.5">Закрыть</text>
+<text y="410" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="751.5">▄</text>
+<text y="410" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="410" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="410" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="428" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="428" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="112.5">║</text>
+<text y="428" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5">▀▀▀▀▀▀▀▀▀▀▀</text>
+<text y="428" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5">▀▀▀▀▀▀▀▀▀▀▀</text>
+<text y="428" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5">▀▀▀▀▀▀▀▀▀▀▀</text>
+<text y="428" fill="#1c1c1c" text-anchor="middle" xml:space="preserve" x="670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5">▀▀▀▀▀▀▀▀▀▀</text>
+<text y="428" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="787.5">║</text>
+<text y="428" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="428" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="446" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5">░░░░░░░░░░░░</text>
+<text y="446" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="112.5 121.5">└─</text>
+<text y="446" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5">════════════════════════════════════════════════════════════════════════</text>
+<text y="446" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="778.5 787.5">─┘</text>
+<text y="446" fill="#585858" text-anchor="middle" xml:space="preserve" x="796.5 805.5">░░</text>
+<text y="446" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="464" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5">░░░░░░░░░░░░░░</text>
+<text y="464" fill="#585858" text-anchor="middle" xml:space="preserve" x="130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="464" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░</text>
+<text y="482" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="500" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="518" fill="#3a3a3a" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5 895.5">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="13.5 22.5 31.5 40.5 49.5">Alt+X</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="67.5 76.5 85.5 94.5 103.5">Выход</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="130.5 139.5">F3</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="157.5 166.5 175.5 184.5 193.5 202.5">Товары</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="229.5 238.5 247.5 256.5 265.5 274.5">Ctrl+F</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="292.5 301.5 310.5 319.5 328.5">Поиск</text>
+<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="355.5 364.5 373.5">F10</text>
+<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5">Меню</text>
+</svg>

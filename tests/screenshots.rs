@@ -25,7 +25,8 @@ use tvstudio::cmds::*;
 use tvstudio::codeedit::CodeWindow;
 use tvstudio::dialogs::Config;
 use tvstudio::ide::{menu_bar, status_line, Ide};
-use tvstudio::model::{Dependency, Form, Kind, Project};
+use tvstudio::model::{Action, AppModel, CommandDef, Dependency, Form, Kind, MenuNode, Project, StatusEntry};
+use tvstudio::props::Prop;
 
 const W: i32 = 100;
 const H: i32 = 30;
@@ -198,6 +199,19 @@ fn config() -> Config {
     Config { lsp_enabled: false, ..Config::default() }
 }
 
+/// Настройки студии — во временный файл: съёмка не должна трогать
+/// настоящий `tvstudio.json` пользователя (недавние проекты и т. п.).
+fn isolate_config() {
+    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("screens");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::env::set_var("TVSTUDIO_CONFIG", dir.join("tvstudio.json"));
+}
+
+/// Путь без префикса `\\?\`, который добавляет `canonicalize` в Windows.
+fn plain(p: &str) -> String {
+    p.strip_prefix(r"\\?\").unwrap_or(p).to_string()
+}
+
 fn git(dir: &Path, args: &[&str]) {
     assert!(Command::new("git").current_dir(dir).args(args).status().unwrap().success(), "git {args:?}");
 }
@@ -205,6 +219,7 @@ fn git(dir: &Path, args: &[&str]) {
 #[test]
 #[ignore]
 fn guide_screenshots() {
+    isolate_config();
     locale::set_language(locale::Language::Ru);
 
     // --- Стартовая страница -------------------------------------------
@@ -332,4 +347,422 @@ fn guide_screenshots() {
     s.key(kb::ctrl_f(12));
     s.modal_until("symbols", "Символ в файле");
     s.ide.shutdown(&mut s.app);
+}
+
+// ======================================================================
+// Учебный проект «Склад» по шагам (глава «Что строим»)
+// ======================================================================
+
+/// Новая форма — так же, как её создаёт «Форма → Новая форма» (с кнопками
+/// OK / Отмена у диалога и «Закрыть» у окна).
+fn new_form(name: &str, title: &str, w: i32, h: i32, window: bool) -> Form {
+    let v = Value::List(vec![
+        Value::Str(name.into()),
+        Value::Str(title.into()),
+        Value::Str(w.to_string()),
+        Value::Str(h.to_string()),
+        Value::U32(u32::from(window)),
+    ]);
+    tvstudio::dialogs::read_new_form(&v, &[]).unwrap()
+}
+
+/// Добавить элемент и задать свойства так, как их вводят в Инспекторе.
+fn put(f: &mut Form, kind: Kind, name: &str, (x, y, w, h): (i32, i32, i32, i32), props: &[(Prop, &str)]) {
+    let mut c = f.new_control(kind, x, y);
+    c.name = name.into();
+    (c.w, c.h) = (w, h);
+    // Кнопки формы держим последними, как в дизайнере.
+    let at = f.controls.iter().position(|c| c.kind == Kind::Button).unwrap_or(f.controls.len());
+    f.controls.insert(at, c);
+    for (p, v) in props {
+        // Строки таблицы — многострочный текст (как в диалоге свойств),
+        // остальное — одной строкой, как в Инспекторе.
+        let r = if *p == Prop::Text && kind == Kind::Table {
+            tvstudio::props::set_full(f, Some(at), *p, v)
+        } else {
+            tvstudio::props::set(f, Some(at), *p, v)
+        };
+        r.unwrap_or_else(|e| panic!("{name}: {e}"));
+    }
+}
+
+/// Метка, связанная с полем.
+fn label(f: &mut Form, text: &str, (x, y): (i32, i32), link: &str) {
+    // Метка рисует текст с отступом в одну клетку.
+    let w = text.chars().filter(|&c| c != '~').count() as i32 + 1;
+    let name = format!("l_{link}");
+    put(f, Kind::Label, &name, (x, y, w, 1), &[(Prop::Text, text), (Prop::Link, link)]);
+}
+
+/// Модель «Склада» из шага 2: команды, меню, строка состояния.
+fn sklad_model(app: &mut AppModel) {
+    app.title = "Склад".into();
+    app.russian = true;
+    let cmd = |name: &str, value: u16, action: Action, comment: &str| CommandDef { name: name.into(), value, action, comment: comment.into() };
+    app.commands = vec![
+        cmd("ABOUT", 100, Action::Form("about".into()), "окно «О программе»"),
+        cmd("GOODS", 101, Action::None, "окно «Товары» с данными"),
+        cmd("SUPPLIERS", 102, Action::None, "окно «Поставщики»"),
+        cmd("CATEGORIES", 103, Action::None, "дерево категорий"),
+        cmd("JOURNAL", 104, Action::None, "журнал операций"),
+        cmd("FIND", 105, Action::None, "поиск товара"),
+        cmd("SETTINGS", 106, Action::None, "диалог «Настройки»"),
+        cmd("EXPORT", 107, Action::None, "выгрузка с полосой выполнения"),
+        cmd("GOOD_ADD", 110, Action::None, "добавить товар"),
+        cmd("GOOD_EDIT", 111, Action::None, "изменить товар"),
+        cmd("GOOD_DEL", 112, Action::None, "удалить товар"),
+        cmd("SUP_ADD", 113, Action::None, "добавить поставщика"),
+        cmd("SUP_EDIT", 114, Action::None, "изменить поставщика"),
+        cmd("SUP_DEL", 115, Action::None, "удалить поставщика"),
+    ];
+    let item = |t: &str, c: &str, k: &str| MenuNode::Item { title: t.into(), command: c.into(), key: k.into(), help: 0 };
+    let sub = |t: &str, children: Vec<MenuNode>| MenuNode::Sub { title: t.into(), key: String::new(), help: 0, children };
+    app.menu = vec![
+        sub("~Ф~айл", vec![item("~Э~кспорт...", "EXPORT", ""), MenuNode::Separator, item("В~ы~ход", "cm::QUIT", "Alt+X")]),
+        sub("~П~равка", vec![item("~Н~айти...", "FIND", "Ctrl+F")]),
+        sub("~С~правочники", vec![item("~Т~овары", "GOODS", "F3"), item("~П~оставщики", "SUPPLIERS", ""), item("~К~атегории", "CATEGORIES", "")]),
+        sub("С~е~рвис", vec![item("~Н~астройки...", "SETTINGS", "")]),
+        sub(
+            "~О~кно",
+            vec![
+                item("~Ж~урнал", "JOURNAL", ""),
+                MenuNode::Separator,
+                item("~С~ледующее", "cm::NEXT", "F6"),
+                item("~З~акрыть", "cm::CLOSE", "Alt+F3"),
+            ],
+        ),
+        sub("Спр~а~вка", vec![item("~О~ программе", "ABOUT", "")]),
+    ];
+    let st = |t: &str, k: &str, c: &str| StatusEntry { text: t.into(), key: k.into(), command: c.into() };
+    app.status = vec![
+        st("~Alt+X~ Выход", "Alt+X", "cm::QUIT"),
+        st("~F3~ Товары", "F3", "GOODS"),
+        st("~Ctrl+F~ Поиск", "Ctrl+F", "FIND"),
+        st("~F10~ Меню", "F10", "cm::MENU"),
+    ];
+}
+
+/// Диалог «Товар» из шага 3; `upto` — сколько полей уже расставлено.
+fn good_edit(upto: usize) -> Form {
+    let mut f = new_form("good_edit", "Товар", 60, 20, false);
+    f.x = 2;
+    f.y = 1;
+    type Step = fn(&mut Form);
+    let steps: [Step; 8] = [
+        |f| {
+            put(f, Kind::InputLine, "name", (16, 2, 40, 1), &[(Prop::MaxLen, "80")]);
+            label(f, "~Н~аименование:", (2, 2), "name");
+        },
+        |f| {
+            put(f, Kind::InputLine, "sku", (16, 4, 12, 1), &[(Prop::Validator, "picture:###-####")]);
+            label(f, "~А~ртикул:", (2, 4), "sku");
+        },
+        |f| {
+            put(f, Kind::ComboBox, "category", (16, 6, 30, 1), &[(Prop::Items, "Электроника | Химия | Продукты | Канцтовары")]);
+            label(f, "~К~атегория:", (2, 6), "category");
+        },
+        |f| {
+            put(f, Kind::InputLine, "qty", (16, 8, 10, 1), &[(Prop::Validator, "range:0..100000")]);
+            label(f, "К~о~л-во:", (2, 8), "qty");
+        },
+        |f| {
+            put(f, Kind::InputLine, "price", (40, 8, 14, 1), &[(Prop::Validator, "filter:0123456789.")]);
+            label(f, "~Ц~ена:", (33, 8), "price");
+        },
+        |f| {
+            put(f, Kind::RadioButtons, "unit", (3, 11, 14, 3), &[(Prop::Items, "шт | кг | л")]);
+            label(f, "~Е~д. изм.", (2, 10), "unit");
+        },
+        |f| put(f, Kind::CheckBoxes, "flags", (20, 11, 24, 3), &[(Prop::Items, "Под заказ | Скидка | Снят с продажи")]),
+        |f| {
+            put(f, Kind::Memo, "note", (16, 14, 40, 2), &[(Prop::Scrollbar, "да")]);
+            label(f, "~П~римечание:", (2, 14), "note");
+        },
+    ];
+    for s in steps.iter().take(upto) {
+        s(&mut f);
+    }
+    f
+}
+
+/// Окно «Товары» из шагов 4 и 5.
+fn goods() -> Form {
+    let mut f = new_form("goods", "Товары", 76, 20, true);
+    (f.x, f.y) = (0, 1);
+    for (p, v) in [(Prop::FormNumber, "1"), (Prop::FormResizable, "да"), (Prop::FormPalette, "синий")] {
+        tvstudio::props::set(&mut f, None, p, v).unwrap();
+    }
+    put(
+        &mut f,
+        Kind::Table,
+        "table",
+        (2, 1, 72, 14),
+        &[
+            (Prop::Items, "Наименование:28 | Артикул:10 | Кол-во:8 | Цена:10 | Ед.:6"),
+            (Prop::Text, "Чайник | 123-4567 | 12 | 2490 | шт"),
+            (Prop::Header, "да"),
+            (Prop::Grid, "да"),
+            (Prop::Scrollbar, "да"),
+        ],
+    );
+    put(&mut f, Kind::Line, "sep", (1, 16, 74, 1), &[(Prop::ToFrame, "да")]);
+    let close = f.controls.iter().position(|c| c.name == "close").unwrap();
+    (f.controls[close].x, f.controls[close].y) = (60, 17);
+    for (i, (name, text, cmd)) in
+        [("add", "~Д~обавить", "GOOD_ADD"), ("edit", "~И~зменить", "GOOD_EDIT"), ("del", "~У~далить", "GOOD_DEL")].into_iter().enumerate()
+    {
+        put(&mut f, Kind::Button, name, (3 + 15 * i as i32, 17, 13, 2), &[(Prop::Text, text), (Prop::Command, cmd)]);
+    }
+    let edit = f.controls.iter().position(|c| c.name == "edit").unwrap();
+    f.controls[edit].default = true;
+    // Кнопка «Закрыть» — последней в порядке Tab.
+    let c = f.controls.remove(close);
+    f.controls.push(c);
+    f
+}
+
+/// Диалог «Настройки» из шага 5.4.
+fn settings() -> Form {
+    let mut f = new_form("settings", "Настройки", 56, 16, false);
+    (f.x, f.y) = (4, 2);
+    put(&mut f, Kind::RadioButtons, "theme", (3, 2, 20, 3), &[(Prop::Items, "~С~иняя | С~е~рая | ~Б~ирюзовая")]);
+    label(&mut f, "~Т~ема", (3, 1), "theme");
+    // «Вертикальная» меняет ширину и высоту местами: 9×1 станет 1×9
+    // (до строки 9, где горизонтальная линия — на стыке будет ┴).
+    put(&mut f, Kind::Line, "vsep", (26, 1, 9, 1), &[(Prop::Vertical, "да")]);
+    put(&mut f, Kind::ListBox, "currency", (29, 2, 24, 4), &[(Prop::Items, "RUB | USD | EUR | CNY")]);
+    label(&mut f, "~В~алюта", (29, 1), "currency");
+    put(&mut f, Kind::Line, "hsep", (1, 9, 54, 1), &[(Prop::ToFrame, "да")]);
+    put(&mut f, Kind::CheckBoxes, "opts", (3, 10, 40, 3), &[(Prop::Items, "~А~втосохранение | ~П~одтверждать удаление | Вести ~ж~урнал")]);
+    f
+}
+
+/// Дерево категорий (шаг 5.2): нужно, чтобы команда CATEGORIES открывала форму.
+fn categories() -> Form {
+    let mut f = new_form("categories", "Категории", 40, 18, true);
+    tvstudio::props::set(&mut f, None, Prop::FormNumber, "3").unwrap();
+    put(
+        &mut f,
+        Kind::TreeView,
+        "tree",
+        (2, 1, 36, 13),
+        &[
+            (Prop::Items, "Все товары | >Электроника | >>Телефоны | >>Ноутбуки | >Хозтовары | >>Бытовая химия | >Продукты"),
+            (Prop::Expanded, "да"),
+            (Prop::Lines, "да"),
+        ],
+    );
+    f
+}
+
+/// `src/main.rs` «Склада»: окно «Товары» с данными, как в шаге 6.3. При
+/// заданной переменной SKLAD_SCREEN программа запускается на невидимом
+/// терминале 100×30 и сохраняет экран в файл (формат — как у `save`).
+const SKLAD_MAIN: &str = r##"mod forms;
+mod ui;
+
+use tvision::*;
+
+struct Good {
+    name: &'static str,
+    sku: &'static str,
+    qty: u32,
+    price: u32,
+    unit: &'static str,
+}
+
+impl Good {
+    fn cells(&self) -> Vec<String> {
+        vec![self.name.into(), self.sku.into(), self.qty.to_string(), self.price.to_string(), self.unit.into()]
+    }
+}
+
+/// Столбцы таблицы товаров (те же, что в дизайнере).
+const GOODS_COLS: [(&str, i32); 5] = [("Наименование", 28), ("Артикул", 10), ("Кол-во", 8), ("Цена", 10), ("Ед.", 6)];
+
+fn fill_goods(t: &mut Table, goods: &[Good]) {
+    let (row, _) = t.cursor();
+    let heads: Vec<&str> = GOODS_COLS.iter().map(|c| c.0).collect();
+    let rows = goods.iter().map(Good::cells).collect();
+    t.set_model(Box::new(VecTableModel::new(&heads, rows)));
+    // set_model сбрасывает столбцы и курсор — возвращаем свои.
+    t.set_columns(GOODS_COLS.iter().map(|(n, w)| TableColumn::new(*w).title(n)).collect());
+    if !goods.is_empty() {
+        t.set_cursor(row.min(goods.len() - 1), 0);
+    }
+}
+
+struct App {
+    goods: Vec<Good>,
+    goods_win: Option<(ViewId, ViewId)>,
+}
+
+impl App {
+    fn open_goods(&mut self, app: &mut Program) {
+        if let Some((win, _)) = self.goods_win {
+            if app.find::<Window>(win).is_some() {
+                app.focus(win);
+                return;
+            }
+        }
+        let (mut w, ids) = forms::goods::build();
+        if let Some(t) = w.group.find_mut::<Table>(ids.table) {
+            fill_goods(t, &self.goods);
+        }
+        let win = app.insert_window(w);
+        self.goods_win = Some((win, ids.table));
+    }
+}
+
+impl AppHandler for App {
+    fn handle_event(&mut self, app: &mut Program, ev: &mut Event) {
+        let Some(command) = ev.command() else { return };
+        if ui::handle_command(app, command) {
+            ev.clear();
+        } else if command == ui::cmd::GOODS {
+            self.open_goods(app);
+            ev.clear();
+        }
+    }
+}
+
+fn sample() -> Vec<Good> {
+    let g = |name, sku, qty, price, unit| Good { name, sku, qty, price, unit };
+    vec![
+        g("Чайник электрический", "123-4567", 12, 2490, "шт"),
+        g("Ноутбук 15\"", "210-0042", 3, 64990, "шт"),
+        g("Средство для посуды", "305-1180", 40, 189, "л"),
+        g("Сахар", "410-0007", 120, 95, "кг"),
+        g("Тетрадь 48 л.", "502-3301", 250, 59, "шт"),
+        g("Телефон", "211-7788", 7, 18990, "шт"),
+    ]
+}
+
+fn main() -> std::io::Result<()> {
+    ui::setup();
+    let mut state = App { goods: sample(), goods_win: None };
+    if let Ok(out) = std::env::var("SKLAD_SCREEN") {
+        let backend = platform::HeadlessBackend::new(100, 30);
+        let mut app = Program::new(Box::new(backend), Some(ui::menu_bar()), Some(ui::status_line()));
+        ui::startup(&mut app);
+        state.open_goods(&mut app);
+        app.redraw();
+        let s = app.screen();
+        let mut text = format!("{} {}\n", s.width, s.height);
+        for y in 0..s.height {
+            let row: Vec<String> = (0..s.width).map(|x| s.get(x, y)).map(|c| format!("{:x}:{:x}", c.attr, c.ch as u32)).collect();
+            text.push_str(&row.join(" "));
+            text.push('\n');
+        }
+        return std::fs::write(out, text);
+    }
+    let mut app = Program::with_terminal(Some(ui::menu_bar()), Some(ui::status_line()))?;
+    ui::startup(&mut app);
+    state.open_goods(&mut app);
+    app.run(&mut state);
+    Ok(())
+}
+"##;
+
+#[test]
+#[ignore]
+fn sklad_screenshots() {
+    isolate_config();
+    locale::set_language(locale::Language::Ru);
+    let base = temp("sklad_steps");
+    let tv = plain(&tvision_path());
+
+    // --- Шаг 1: новый проект через «Файл → Новый проект» ----------------
+    // Каталог по умолчанию — родитель последнего проекта из «недавних».
+    std::fs::create_dir_all(base.join("prev")).unwrap();
+    let cfg = || Config { recent: vec![base.join("prev").join("prev.tvsp").display().to_string()], dep_value: tv.clone(), ..config() };
+    let mut s = Studio::new(vec![], cfg());
+    s.cmd(CM_NEW_PROJECT);
+    s.key(KeyEvent::new(Key::Tab, Mods::NONE));
+    s.keys("sklad");
+    s.modal("sklad_new_project");
+    s.cmd(CM_NEW_PROJECT);
+    s.key(KeyEvent::new(Key::Tab, Mods::NONE));
+    s.keys("sklad");
+    s.cmd(cm::OK);
+    s.pump();
+    s.wait(|s| s.app.screen_text().contains("О программе"));
+    s.shot("sklad_created");
+    drop(s);
+
+    // --- Шаг 2: модель приложения --------------------------------------
+    let file = base.join("sklad").join("sklad.tvsp");
+    let mut p = Project::load(&file).unwrap();
+    sklad_model(&mut p.app);
+    p.save().unwrap();
+    let mut s = Studio::new(vec![file.display().to_string()], cfg());
+    s.cmd(CM_EDIT_COMMANDS);
+    s.modal("sklad_commands");
+    s.cmd(CM_EDIT_MENU);
+    s.modal("sklad_menu");
+
+    // --- Шаг 3: диалог «Товар» — расстановка, свойства, порядок Tab ------
+    let save_form = |p: &mut Project, f: &Form| {
+        f.save(&p.form_path(&f.name)).unwrap();
+        if !p.forms.contains(&f.name) {
+            p.forms.push(f.name.clone());
+        }
+        p.save().unwrap();
+    };
+    save_form(&mut p, &good_edit(3));
+    let mut s = Studio::new(vec![file.display().to_string()], cfg());
+    s.ide.open_form(&mut s.app, "good_edit");
+    // Выделить «Категорию» (пятый элемент: поле, метка, поле, метка, поле).
+    for _ in 0..5 {
+        s.key(KeyEvent::new(Key::Tab, Mods::NONE));
+    }
+    s.shot("sklad_place");
+
+    save_form(&mut p, &good_edit(8));
+    let mut s = Studio::new(vec![file.display().to_string()], cfg());
+    s.ide.open_form(&mut s.app, "good_edit");
+    // «Артикул» — третий элемент; Enter открывает все его свойства.
+    for _ in 0..3 {
+        s.key(KeyEvent::new(Key::Tab, Mods::NONE));
+    }
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.modal("sklad_properties");
+    s.cmd(CM_TABNUM);
+    s.shot("sklad_tab_order");
+    s.cmd(CM_TABNUM);
+    s.cmd(CM_FORM_TEST);
+    s.keys("Чайник электрический");
+    s.key(KeyEvent::new(Key::Tab, Mods::NONE));
+    s.keys("1234567");
+    s.modal_until("sklad_preview", "Чайник");
+
+    // --- Шаги 4–5: окно «Товары», «Настройки», «Категории» --------------
+    save_form(&mut p, &goods());
+    save_form(&mut p, &settings());
+    save_form(&mut p, &categories());
+    p.app.commands.iter_mut().find(|c| c.name == "CATEGORIES").unwrap().action = Action::Form("categories".into());
+    p.save().unwrap();
+    let mut s = Studio::new(vec![file.display().to_string()], cfg());
+    s.ide.open_form(&mut s.app, "goods");
+    s.shot("sklad_goods");
+    s.ide.open_form(&mut s.app, "settings");
+    s.pump();
+    s.cmd(CM_FORM_TEST);
+    s.modal_until("sklad_settings", "Валюта");
+    drop(s);
+
+    // --- Шаг 6–7: собранная программа ------------------------------------
+    let forms: Vec<Form> = p.forms.iter().map(|n| Form::load(&p.form_path(n)).unwrap()).collect();
+    tvstudio::codegen::generate_all(&p, &forms).unwrap();
+    std::fs::write(p.dir.join("src").join("main.rs"), SKLAD_MAIN).unwrap();
+    let target = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("sklad_target");
+    let shot = out_dir().join("sklad_running.screen");
+    let st = Command::new("cargo")
+        .args(["run", "--quiet"])
+        .current_dir(&p.dir)
+        .env("CARGO_TARGET_DIR", &target)
+        .env("SKLAD_SCREEN", &shot)
+        .status()
+        .unwrap();
+    assert!(st.success(), "«Склад» не собрался");
 }
