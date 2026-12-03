@@ -2,3 +2,4 @@
 # Cargo.lock самой среды хранится в git (это приложение).
 # Примеры зависят от соседней ../tvision-rs по пути — их lock-файлы не храним.
 /examples/*/Cargo.lock
+docs/screens/*.screen
