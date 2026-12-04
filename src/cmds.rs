@@ -78,6 +78,10 @@ pub const CM_NEXT_ERR: u16 = 199;
 pub const CM_PREV_ERR: u16 = 200;
 pub const CM_RENAME_FORM: u16 = 201;
 pub const CM_EXTRACT_FORMS: u16 = 202;
+/// Проект → Данные…: таблицы данных.
+pub const CM_EDIT_DATA: u16 = 224;
+/// Проект → Записи таблицы…: окно записей в студии.
+pub const CM_OPEN_RECORDS: u16 = 225;
 
 // --- Сервер LSP (rust-analyzer); разрешены, когда открыт редактор кода ---
 /// Дополнение (Ctrl+Space; само — после `.` и `::`). Info::Str — символ-триггер.
@@ -130,6 +134,14 @@ pub const CM_LE_UP: u16 = 1205;
 pub const CM_LE_DOWN: u16 = 1206;
 pub const CM_LE_LEFT: u16 = 1207;
 pub const CM_LE_RIGHT: u16 = 1208;
+/// Диалог таблицы данных: «Создать форму правки».
+pub const CM_DE_FORM: u16 = 1209;
+/// Диалог таблицы данных: «Тест диалога» (автодиалог записи).
+pub const CM_DE_PREVIEW: u16 = 1211;
+/// Окно записей таблицы: добавить, изменить, удалить запись.
+pub const CM_DATA_ADD: u16 = 1290;
+pub const CM_DATA_EDIT: u16 = 1291;
+pub const CM_DATA_DEL: u16 = 1292;
 /// Новый проект: кнопка «…» выбора каталога.
 pub const CM_BROWSE: u16 = 1210;
 
@@ -144,6 +156,10 @@ pub const HC_APP_MODEL: u16 = 1006;
 pub const HC_BUILD: u16 = 1007;
 pub const HC_KEYS: u16 = 1008;
 pub const HC_PROBLEMS: u16 = 1009;
+/// Таблицы данных (Проект → Данные…).
+pub const HC_DATA: u16 = 1013;
+/// Окно записей таблицы в студии.
+pub const HC_DATA_VIEW: u16 = 1014;
 pub const CM_GIT_SHOW: u16 = 1250;
 pub const CM_GIT_CONFIG: u16 = 1251;
 pub const CM_GIT_INIT: u16 = 1252;

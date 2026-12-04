@@ -110,10 +110,12 @@ pub fn menu_bar() -> Menu {
                 .item("Строка ~с~остояния...", CM_EDIT_STATUS)
                 .item("~К~оманды...", CM_EDIT_COMMANDS)
                 .item("~П~араметры программы...", CM_APP_OPTIONS)
+                .item("~Д~анные...", CM_EDIT_DATA)
+                .item("Записи табли~ц~ы...", CM_OPEN_RECORDS)
                 .separator()
                 .item("~Ф~ормы из кода", CM_EXTRACT_FORMS)
                 .item("~Г~енерировать код", CM_GENERATE)
-                .item("~Д~ерево проекта", CM_SHOW_PROJECT)
+                .item("Дерево про~е~кта", CM_SHOW_PROJECT)
                 .item("~З~ависимости...", CM_DEPENDENCIES)
                 .separator()
                 .submenu("~G~it", git_glue::menu()),
@@ -256,6 +258,29 @@ pub fn status_line() -> Vec<StatusDef> {
                 StatusItem::new("~Alt+F9~ Проверить", kb::alt_f(9), CM_CHECK),
                 StatusItem::new("~Alt+F3~ Закрыть", kb::ALT_F3, cm::CLOSE),
             ]),
+        ),
+        StatusDef::range(
+            HC_DATA_VIEW,
+            HC_DATA_VIEW,
+            with(vec![
+                hint_item("~Ins~ Добавить"),
+                hint_item("~Enter~ Изменить"),
+                hint_item("~Del~ Удалить"),
+                hint_item("~Щелчок по заголовку~ Сортировка"),
+                StatusItem::new("~Alt+F3~ Закрыть", kb::ALT_F3, cm::CLOSE),
+            ]),
+        ),
+        StatusDef::range(
+            HC_DATA,
+            HC_DATA,
+            vec![
+                hint_item("~Ins~ Добавить"),
+                hint_item("~Enter~ Изменить"),
+                hint_item("~Del~ Удалить"),
+                hint_item("~Ctrl+↑↓~ Порядок"),
+                hint_item("~Esc~ Отмена"),
+                StatusItem::new("~F1~ Справка", kb::F1, cm::HELP),
+            ],
         ),
         StatusDef::range(
             HC_APP_MODEL,

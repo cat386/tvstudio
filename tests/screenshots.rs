@@ -25,7 +25,9 @@ use tvstudio::cmds::*;
 use tvstudio::codeedit::CodeWindow;
 use tvstudio::dialogs::Config;
 use tvstudio::ide::{menu_bar, status_line, Ide};
-use tvstudio::model::{Action, AppModel, CommandDef, Dependency, Form, Kind, MenuNode, Project, StatusEntry};
+use tvstudio::model::{
+    Action, AppModel, CommandDef, DataEditor, DataField, DataKind, DataTable, Dependency, Form, Kind, MenuNode, Project, StatusEntry,
+};
 use tvstudio::props::Prop;
 
 const W: i32 = 100;
@@ -555,97 +557,89 @@ fn categories() -> Form {
     f
 }
 
-/// `src/main.rs` «Склада»: окно «Товары» с данными, как в шаге 6.3. При
-/// заданной переменной SKLAD_SCREEN программа запускается на невидимом
-/// терминале 100×30 и сохраняет экран в файл (формат — как у `save`).
+/// Таблица данных «Товары» (шаг 6.3).
+fn goods_table() -> DataTable {
+    let mut t = DataTable::new("goods", "Товары");
+    t.file = "data/goods.json".into();
+    t.number = 1;
+    let mut name = DataField::new("name", "~Н~аименование", DataKind::Text);
+    (name.required, name.width, name.max_len) = (true, 28, 80);
+    let mut sku = DataField::new("sku", "~А~ртикул", DataKind::Text);
+    (sku.width, sku.check) = (10, "picture:###-####".into());
+    let mut qty = DataField::new("qty", "К~о~л-во", DataKind::Int);
+    (qty.width, qty.check) = (8, "range:0..100000".into());
+    let mut price = DataField::new("price", "~Ц~ена", DataKind::Real);
+    price.width = 10;
+    t.fields = vec![
+        name,
+        sku,
+        qty,
+        price,
+        DataField::new("unit", "~Е~д.", DataKind::Choice(vec!["шт".into(), "кг".into(), "л".into()])),
+        DataField::new("order", "Под ~з~аказ", DataKind::Bool),
+    ];
+    t
+}
+
+/// Таблица данных «Поставщики» (шаг 6.3): правка — автодиалогом.
+fn suppliers_table() -> DataTable {
+    let mut t = DataTable::new("suppliers", "Поставщики");
+    t.file = "data/suppliers.json".into();
+    t.number = 2;
+    let mut name = DataField::new("name", "~Н~азвание", DataKind::Text);
+    (name.required, name.width) = (true, 24);
+    let mut phone = DataField::new("phone", "~Т~елефон", DataKind::Text);
+    (phone.width, phone.check) = (12, "picture:###-##-##".into());
+    let mut city = DataField::new("city", "~Г~ород", DataKind::Text);
+    city.width = 14;
+    t.fields = vec![name, phone, city, DataField::new("since", "~Д~оговор с", DataKind::Date)];
+    t
+}
+
+/// Записать образцы записей в файл данных таблицы (каталог проекта).
+fn fill_table(dir: &Path, t: &DataTable, rows: &[&[&str]]) {
+    let model = tvstudio::datarun::open_model(dir, t).unwrap();
+    let schema = model.borrow().schema().clone();
+    for row in rows {
+        let values = schema.fields.iter().zip(row.iter()).map(|(f, v)| f.parse(v).unwrap()).collect();
+        model.borrow_mut().add(tvision::mvc::Record::new(values)).unwrap();
+    }
+}
+
+/// `src/main.rs` «Склада» для снимка: обработчик из шаблона студии
+/// (`ui::handle_command`, `ui::idle`). При заданной переменной SKLAD_SCREEN
+/// программа запускается на невидимом терминале 100×30, открывает «Товары»
+/// (F3) и сохраняет экран в файл (формат — как у `save`).
 const SKLAD_MAIN: &str = r##"mod forms;
 mod ui;
 
 use tvision::*;
 
-struct Good {
-    name: &'static str,
-    sku: &'static str,
-    qty: u32,
-    price: u32,
-    unit: &'static str,
-}
-
-impl Good {
-    fn cells(&self) -> Vec<String> {
-        vec![self.name.into(), self.sku.into(), self.qty.to_string(), self.price.to_string(), self.unit.into()]
-    }
-}
-
-/// Столбцы таблицы товаров (те же, что в дизайнере).
-const GOODS_COLS: [(&str, i32); 5] = [("Наименование", 28), ("Артикул", 10), ("Кол-во", 8), ("Цена", 10), ("Ед.", 6)];
-
-fn fill_goods(t: &mut Table, goods: &[Good]) {
-    let (row, _) = t.cursor();
-    let heads: Vec<&str> = GOODS_COLS.iter().map(|c| c.0).collect();
-    let rows = goods.iter().map(Good::cells).collect();
-    t.set_model(Box::new(VecTableModel::new(&heads, rows)));
-    // set_model сбрасывает столбцы и курсор — возвращаем свои.
-    t.set_columns(GOODS_COLS.iter().map(|(n, w)| TableColumn::new(*w).title(n)).collect());
-    if !goods.is_empty() {
-        t.set_cursor(row.min(goods.len() - 1), 0);
-    }
-}
-
-struct App {
-    goods: Vec<Good>,
-    goods_win: Option<(ViewId, ViewId)>,
-}
-
-impl App {
-    fn open_goods(&mut self, app: &mut Program) {
-        if let Some((win, _)) = self.goods_win {
-            if app.find::<Window>(win).is_some() {
-                app.focus(win);
-                return;
-            }
-        }
-        let (mut w, ids) = forms::goods::build();
-        if let Some(t) = w.group.find_mut::<Table>(ids.table) {
-            fill_goods(t, &self.goods);
-        }
-        let win = app.insert_window(w);
-        self.goods_win = Some((win, ids.table));
-    }
-}
+struct App;
 
 impl AppHandler for App {
     fn handle_event(&mut self, app: &mut Program, ev: &mut Event) {
         let Some(command) = ev.command() else { return };
         if ui::handle_command(app, command) {
             ev.clear();
-        } else if command == ui::cmd::GOODS {
-            self.open_goods(app);
-            ev.clear();
         }
     }
-}
 
-fn sample() -> Vec<Good> {
-    let g = |name, sku, qty, price, unit| Good { name, sku, qty, price, unit };
-    vec![
-        g("Чайник электрический", "123-4567", 12, 2490, "шт"),
-        g("Ноутбук 15\"", "210-0042", 3, 64990, "шт"),
-        g("Средство для посуды", "305-1180", 40, 189, "л"),
-        g("Сахар", "410-0007", 120, 95, "кг"),
-        g("Тетрадь 48 л.", "502-3301", 250, 59, "шт"),
-        g("Телефон", "211-7788", 7, 18990, "шт"),
-    ]
+    fn idle(&mut self, app: &mut Program) {
+        ui::idle(app);
+    }
 }
 
 fn main() -> std::io::Result<()> {
     ui::setup();
-    let mut state = App { goods: sample(), goods_win: None };
     if let Ok(out) = std::env::var("SKLAD_SCREEN") {
         let backend = platform::HeadlessBackend::new(100, 30);
         let mut app = Program::new(Box::new(backend), Some(ui::menu_bar()), Some(ui::status_line()));
         ui::startup(&mut app);
-        state.open_goods(&mut app);
+        app.put_event(Event::KeyDown(KeyEvent::new(Key::F(3), Mods::NONE)));
+        for _ in 0..4 {
+            app.pump(&mut App);
+        }
         app.redraw();
         let s = app.screen();
         let mut text = format!("{} {}\n", s.width, s.height);
@@ -658,8 +652,7 @@ fn main() -> std::io::Result<()> {
     }
     let mut app = Program::with_terminal(Some(ui::menu_bar()), Some(ui::status_line()))?;
     ui::startup(&mut app);
-    state.open_goods(&mut app);
-    app.run(&mut state);
+    app.run(&mut App);
     Ok(())
 }
 "##;
@@ -749,6 +742,56 @@ fn sklad_screenshots() {
     s.pump();
     s.cmd(CM_FORM_TEST);
     s.modal_until("sklad_settings", "Валюта");
+    drop(s);
+
+    // --- Шаг 6.3: товары и поставщики — таблицы данных -------------------
+    let mut goods_t = goods_table();
+    let edit = goods_t.edit_form();
+    save_form(&mut p, &edit);
+    goods_t.editor = DataEditor::Form(edit.name.clone());
+    let sup_t = suppliers_table();
+    // Флажок «Создать команду, пункт меню…»: свои GOODS и SUPPLIERS
+    // получают действие «таблица», в строке состояния — Ins / Enter / Del.
+    assert_eq!(p.app.add_table_ui(&goods_t), "GOODS");
+    assert_eq!(p.app.add_table_ui(&sup_t), "SUPPLIERS");
+    p.data = vec![goods_t.clone(), sup_t.clone()];
+    p.save().unwrap();
+    #[rustfmt::skip]
+    let goods_rows: [&[&str]; 6] = [
+        &["Чайник электрический", "123-4567", "12", "2490", "шт", "0"],
+        &["Ноутбук 15\"", "210-0042", "3", "64990", "шт", "1"],
+        &["Средство для посуды", "305-1180", "40", "189", "л", "0"],
+        &["Сахар", "410-0007", "120", "95", "кг", "0"],
+        &["Тетрадь 48 л.", "502-3301", "250", "59", "шт", "0"],
+        &["Телефон", "211-7788", "7", "18990", "шт", "1"],
+    ];
+    fill_table(&p.dir, &goods_t, &goods_rows);
+    fill_table(&p.dir, &sup_t, &[&["ООО «Чайный дом»", "495-12-34", "Москва", "2025-03-01"], &["ИП Сахаров", "812-55-10", "Тверь", "2026-01-15"]]);
+    let mut s = Studio::new(vec![file.display().to_string()], cfg());
+    // Проект → Данные: список таблиц; Enter — таблица «Товары»; в ней
+    // Tab ×7 — к списку полей, ↓ — «Артикул», Enter — его свойства.
+    s.cmd(CM_EDIT_DATA);
+    s.modal_until("sklad_data", "Таблицы:");
+    s.cmd(CM_EDIT_DATA);
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.modal_until("sklad_table", "Поля:");
+    s.cmd(CM_EDIT_DATA);
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    for _ in 0..7 {
+        s.key(KeyEvent::new(Key::Tab, Mods::NONE));
+    }
+    s.key(KeyEvent::new(Key::Down, Mods::NONE));
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.modal_until("sklad_field", "Обязательное");
+    // Форма правки, созданная по таблице, — в дизайнере.
+    s.ide.open_form(&mut s.app, "goods_edit");
+    s.shot("sklad_goods_edit");
+    // Проект → Записи таблицы: выбор таблицы, окно записей прямо в студии.
+    s.cmd(CM_OPEN_RECORDS);
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.pump();
+    s.wait(|s| s.app.screen_text().contains("Записи: Товары"));
+    s.shot("sklad_records");
     drop(s);
 
     // --- Шаг 6–7: собранная программа ------------------------------------

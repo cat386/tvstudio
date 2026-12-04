@@ -29,6 +29,8 @@ pub mod builder;
 pub mod cmds;
 pub mod codeedit;
 pub mod codegen;
+pub mod datadesign;
+pub mod datarun;
 pub mod debug;
 pub mod designer;
 pub mod dialogs;

@@ -6,7 +6,7 @@
 //! добавляется в список команд. «Отмена» отбрасывает все изменения.
 
 use tvision::*;
-mod item_dialog;
+pub(crate) mod item_dialog;
 use item_dialog::{ActionFields, ItemDialog};
 
 use crate::cmds::*;
@@ -105,6 +105,8 @@ pub struct ListEditor {
     pub rows: Vec<MenuRow>,
     /// Имена форм проекта (для действий команд).
     pub forms: Vec<String>,
+    /// Имена таблиц данных проекта (для действия «открыть таблицу»).
+    pub tables: Vec<String>,
     pending: Option<Pending>,
 }
 
@@ -122,6 +124,12 @@ fn pad(s: &str, w: usize) -> String {
 }
 
 impl ListEditor {
+    /// Таблицы данных проекта — для действия команды «открыть таблицу».
+    pub fn with_tables(mut self, tables: &[String]) -> Self {
+        self.tables = tables.to_vec();
+        self
+    }
+
     pub fn new(kind: LeKind, app: &AppModel, forms: &[String]) -> Self {
         let title = match kind {
             LeKind::Menu => "Строка меню",
@@ -164,7 +172,7 @@ impl ListEditor {
         d.select(list_id);
         let mut rows = Vec::new();
         flatten(&app.menu, 0, &mut rows);
-        let mut e = ListEditor { dlg: d, list_id, kind, app: app.clone(), rows, forms: forms.to_vec(), pending: None };
+        let mut e = ListEditor { dlg: d, list_id, kind, app: app.clone(), rows, forms: forms.to_vec(), tables: Vec::new(), pending: None };
         e.refresh(None);
         e
     }
@@ -305,27 +313,37 @@ impl ListEditor {
                     self.app.commands[p.index].clone()
                 };
                 let forms: Vec<&str> = self.forms.iter().map(|s| s.as_str()).collect();
+                let tables: Vec<&str> = self.tables.iter().map(|s| s.as_str()).collect();
                 let mut d = Dialog::centered(64, 18, "Команда");
                 let first = field(&mut d, 2, "~И~мя", &c.name, None, 30);
                 field(&mut d, 3, "~Н~омер", &c.value.to_string(), None, 8);
-                let mut rb =
-                    RadioButtons::radio_buttons(Rect::new(18, 5, 50, 8), &["Ваш ~к~од (main.rs)", "Открыть фо~р~му", "Показать соо~б~щение"]);
+                let mut rb = RadioButtons::radio_buttons(
+                    Rect::new(18, 5, 50, 9),
+                    &["Ваш ~к~од (main.rs)", "Открыть фо~р~му", "Показать соо~б~щение", "Открыть т~а~блицу"],
+                );
                 rb.value = match c.action {
                     Action::None => 0,
                     Action::Form(_) => 1,
                     Action::Message(_) => 2,
+                    Action::Table(_) => 3,
                 };
                 let rb = d.add(rb);
                 d.add(Label::new(Rect::new(2, 5, 18, 6), "~Д~ействие", Some(rb)));
                 let form = if let Action::Form(f) = &c.action { f.clone() } else { String::new() };
                 let msg = if let Action::Message(m) = &c.action { m.clone() } else { String::new() };
+                let table = if let Action::Table(t) = &c.action { t.clone() } else { String::new() };
+                // Поля действий стоят в одной строке: видно только поле выбранного.
+                let ids_since = |d: &Dialog, start: usize| d.win.group.children[start..].iter().map(|v| v.vs().id).collect::<Vec<_>>();
                 let start = d.win.group.children.len();
-                field(&mut d, 9, "~Ф~орма", &form, Some(&forms), 30);
-                let form_fields = d.win.group.children[start..].iter().map(|v| v.vs().id).collect();
+                field(&mut d, 10, "~Ф~орма", &form, Some(&forms), 30);
+                let form_fields = ids_since(&d, start);
                 let start = d.win.group.children.len();
                 field(&mut d, 10, "~Т~екст", &msg, None, 42);
-                let text_fields = d.win.group.children[start..].iter().map(|v| v.vs().id).collect();
-                action = Some((rb, form_fields, text_fields));
+                let text_fields = ids_since(&d, start);
+                let start = d.win.group.children.len();
+                field(&mut d, 10, "Табли~ц~а", &table, Some(&tables), 30);
+                let table_fields = ids_since(&d, start);
+                action = Some((rb, vec![form_fields, text_fields, table_fields]));
                 field(&mut d, 12, "Ко~м~ментарий", &c.comment, None, 42);
                 d.add(StaticText::new(Rect::new(2, 13, 62, 14), "Номер предложен автоматически. Подробнее — F1."));
                 ok_cancel(&mut d, 15);
@@ -334,11 +352,11 @@ impl ListEditor {
             }
         };
         dialog.win.group.vs.help_ctx = HC_APP_MODEL;
-        let (kind, model, rows, forms) = (self.kind, self.app.clone(), self.rows.clone(), self.forms.clone());
+        let (kind, model, rows, forms, tables) = (self.kind, self.app.clone(), self.rows.clone(), self.forms.clone(), self.tables.clone());
         ItemDialog::new(
             dialog,
             Box::new(move |data| {
-                let mut draft = ListEditor::new(kind, &model, &forms);
+                let mut draft = ListEditor::new(kind, &model, &forms).with_tables(&tables);
                 draft.rows = rows.clone();
                 draft.apply(p, data)
             }),
@@ -459,10 +477,17 @@ impl ListEditor {
                         Action::Form(f)
                     }
                     2 => Action::Message(s(4)),
+                    3 => {
+                        let t = s(5).trim().to_string();
+                        if !self.tables.contains(&t) {
+                            return Err(format!("В проекте нет таблицы данных «{}».", t));
+                        }
+                        Action::Table(t)
+                    }
                     _ => Action::None,
                 };
                 let old_name = if p.new { None } else { Some(self.app.commands[p.index].name.clone()) };
-                let c = CommandDef { name: name.clone(), value, action, comment: s(5) };
+                let c = CommandDef { name: name.clone(), value, action, comment: s(6) };
                 if p.new {
                     let at = (p.index + 1).min(self.app.commands.len());
                     self.app.commands.insert(at, c);

@@ -3,7 +3,7 @@
 use super::imports::*;
 
 impl Ide {
-    pub(in crate::ide::project_glue) fn load_forms(&self, app: &Program, p: &Project) -> Result<Vec<Form>, String> {
+    pub(in crate::ide) fn load_forms(&self, app: &Program, p: &Project) -> Result<Vec<Form>, String> {
         let open: Vec<DocRef> =
             Self::windows::<DesignWindow>(app).into_iter().filter_map(|id| app.find::<DesignWindow>(id).map(|w| w.doc.clone())).collect();
         p.forms

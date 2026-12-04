@@ -2,9 +2,11 @@
 use super::*;
 
 type Validate = Box<dyn Fn(&Value) -> Result<(), String>>;
-pub(super) type ActionFields = (ViewId, Vec<ViewId>, Vec<ViewId>);
+/// Переключатели действия и поля каждого варианта: группа `i` видна, когда
+/// выбран вариант `i + 1` (вариант 0 — «ваш код» — полей не имеет).
+pub(crate) type ActionFields = (ViewId, Vec<Vec<ViewId>>);
 
-pub(super) struct ItemDialog {
+pub(crate) struct ItemDialog {
     pub dialog: Dialog,
     validate: Validate,
     error: ViewId,
@@ -23,11 +25,11 @@ impl ItemDialog {
     }
 
     fn refresh(&mut self) {
-        if let Some((radio, form, text)) = &self.action {
-            let value = self.dialog.win.group.find::<RadioButtons>(*radio).unwrap().value;
-            for (ids, visible) in [(form, value == 1), (text, value == 2)] {
+        if let Some((radio, groups)) = &self.action {
+            let value = self.dialog.win.group.find::<RadioButtons>(*radio).unwrap().value as usize;
+            for (i, ids) in groups.iter().enumerate() {
                 for id in ids {
-                    self.dialog.win.group.view_mut(*id).unwrap().set_state(sf::VISIBLE, visible);
+                    self.dialog.win.group.view_mut(*id).unwrap().set_state(sf::VISIBLE, value == i + 1);
                 }
             }
         }

@@ -10,6 +10,7 @@
 mod app_model_glue;
 mod build_glue;
 mod commands_glue;
+mod data_glue;
 mod forms_glue;
 mod git_glue;
 mod handler;

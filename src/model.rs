@@ -15,6 +15,9 @@ use tvision::{Key, KeyEvent, Mods, Rect};
 
 use crate::json::Json;
 
+mod data;
+pub use data::{control_fits, DataEditor, DataField, DataKind, DataTable};
+
 // ======================================================================
 // Элементы формы
 // ======================================================================
@@ -823,6 +826,10 @@ pub const BUILTIN_COMMANDS: &[(&str, u16, &str)] = &[
     ("cm::REPLACE", 83, "заменить"),
     ("cm::SEARCH_AGAIN", 84, "искать дальше"),
     ("cm::SELECT_ALL", 524, "выделить всё"),
+    // Записи таблиц данных (`tvision::mvc`): действуют в активном окне таблицы.
+    ("mvc::CM_RECORD_ADD", 180, "таблица: добавить запись"),
+    ("mvc::CM_RECORD_EDIT", 181, "таблица: изменить запись"),
+    ("mvc::CM_RECORD_DELETE", 182, "таблица: удалить запись"),
 ];
 
 /// Действие, которое выполняет команда (в сгенерированном `ui::handle_command`).
@@ -834,6 +841,8 @@ pub enum Action {
     Form(String),
     /// Показать сообщение.
     Message(String),
+    /// Открыть окно таблицы данных.
+    Table(String),
 }
 
 impl Action {
@@ -842,12 +851,15 @@ impl Action {
             Action::None => String::new(),
             Action::Form(f) => format!("form:{}", f),
             Action::Message(m) => format!("message:{}", m),
+            Action::Table(t) => format!("table:{}", t),
         }
     }
     pub fn parse(s: &str) -> Action {
         let s = s.trim();
         if let Some(f) = s.strip_prefix("form:") {
             Action::Form(f.trim().to_string())
+        } else if let Some(t) = s.strip_prefix("table:") {
+            Action::Table(t.trim().to_string())
         } else if let Some(m) = s.strip_prefix("message:") {
             Action::Message(m.to_string())
         } else if s.is_empty() {
@@ -861,6 +873,7 @@ impl Action {
             Action::None => "— (ваш код)".into(),
             Action::Form(f) => format!("открыть форму {}", f),
             Action::Message(m) => format!("сообщение «{}»", m),
+            Action::Table(t) => format!("открыть таблицу {}", t),
         }
     }
 }
@@ -1030,7 +1043,10 @@ impl AppModel {
 
     /// Свободный номер для новой команды (100..=255 можно запрещать).
     pub fn next_command_value(&self) -> u16 {
-        (100..=255).chain(1000..u16::MAX).find(|v| !self.commands.iter().any(|c| c.value == *v)).unwrap_or(1000)
+        (100..=255)
+            .chain(1000..u16::MAX)
+            .find(|v| !self.commands.iter().any(|c| c.value == *v) && !BUILTIN_COMMANDS.iter().any(|(_, b, _)| b == v))
+            .unwrap_or(1000)
     }
 
     /// Все имена команд (стандартные и свои) — для подсказок.
@@ -1188,6 +1204,8 @@ pub struct Project {
     pub build: BuildOptions,
     /// Точки останова: (путь от каталога проекта через «/», строка с 1).
     pub breakpoints: Vec<(String, usize)>,
+    /// Таблицы данных (раздел `data`).
+    pub data: Vec<DataTable>,
 }
 
 // ======================================================================
@@ -1397,6 +1415,9 @@ impl Project {
                 let list: Vec<String> = self.breakpoints.iter().map(|(f, l)| format!("{f}:{l}")).collect();
                 v.push(("breakpoints".into(), Json::from_strings(&list)));
             }
+            if !self.data.is_empty() {
+                v.push(("data".into(), Json::Arr(self.data.iter().map(DataTable::to_json).collect())));
+            }
         }
         j
     }
@@ -1424,6 +1445,7 @@ impl Project {
                 .iter()
                 .filter_map(|b| b.rsplit_once(':').and_then(|(f, l)| Some((f.to_string(), l.parse().ok().filter(|l| *l > 0)?))))
                 .collect(),
+            data: j.arr("data").iter().map(DataTable::from_json).collect(),
         })
     }
 
@@ -1465,6 +1487,7 @@ impl Project {
             open_files: vec!["src/main.rs".into()],
             build: BuildOptions::default(),
             breakpoints: Vec::new(),
+            data: Vec::new(),
         };
         p.save()?;
         Ok(p)
@@ -1501,6 +1524,7 @@ impl Project {
             open_files,
             build: BuildOptions::default(),
             breakpoints: Vec::new(),
+            data: Vec::new(),
         };
         if p.file().exists() {
             return Err(format!("файл проекта {} уже есть", p.file().display()));
@@ -1543,6 +1567,7 @@ impl Project {
             open_files: vec![],
             build: BuildOptions::default(),
             breakpoints: Vec::new(),
+            data: Vec::new(),
         };
         write(dir.join("src").join("main.rs"), crate::codegen::main_rs(&p))?;
         about_form(&title).save(&p.form_path("about"))?;

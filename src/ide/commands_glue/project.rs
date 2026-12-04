@@ -70,6 +70,18 @@ impl Ide {
                 self.app_options(app);
                 true
             }
+            CM_EDIT_DATA => {
+                self.edit_data(app, None);
+                true
+            }
+            CM_OPEN_RECORDS => {
+                self.open_records(app, None);
+                true
+            }
+            CM_DATA_ADD | CM_DATA_EDIT | CM_DATA_DEL => {
+                self.data_record(app, c);
+                true
+            }
             CM_EXTRACT_FORMS => {
                 self.extract_forms(app);
                 true
@@ -84,7 +96,11 @@ impl Ide {
     }
 
     pub(in crate::ide::commands_glue) fn open_tree_item(&mut self, app: &mut Program, data: &str) {
-        if let Some(f) = data.strip_prefix("form:") {
+        if let Some(t) = data.strip_prefix("records:") {
+            self.open_records(app, Some(t));
+        } else if let Some(t) = data.strip_prefix("table:") {
+            self.edit_data(app, Some(t));
+        } else if let Some(f) = data.strip_prefix("form:") {
             self.open_form(app, f);
         } else if let Some(f) = data.strip_prefix("file:") {
             self.open_file(app, Path::new(f), None);
@@ -94,6 +110,7 @@ impl Ide {
                 "model:status" => self.edit_model(app, LeKind::Status),
                 "model:commands" => self.edit_model(app, LeKind::Commands),
                 "model:options" => self.app_options(app),
+                "data" => self.edit_data(app, None),
                 _ => {}
             }
         }

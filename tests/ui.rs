@@ -1351,3 +1351,152 @@ fn command_palette_runs_a_command() {
     let goto = all.iter().find(|c| c.command == CM_GOTO_FILE).expect("Перейти к файлу");
     assert_eq!(goto.key, "Ctrl+P");
 }
+
+/// Проект → Данные: новая таблица с двумя полями через диалоги; неверное
+/// поле не закрывает свой диалог. Таблица, команда и узел дерева на месте.
+#[test]
+fn data_editor_creates_table_with_fields() {
+    let mut t = T::new("data");
+    let put = |t: &mut T, s: &str| {
+        for c in s.chars() {
+            t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+        }
+    };
+    t.app.put_event(Event::command_event(CM_EDIT_DATA));
+    // Список таблиц пуст; Ins — новая таблица (курсор в поле «Имя»).
+    t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Ins, Mods::NONE)));
+    put(&mut t, "goods");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    put(&mut t, "Товары");
+    // Поле «name».
+    t.app.put_event(Event::command_event(CM_LE_ADD));
+    put(&mut t, "name");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    put(&mut t, "~Н~аименование");
+    t.app.put_event(Event::command_event(cm::OK));
+    // Поле «id» запрещено: диалог остаётся, «Отмена» его закрывает.
+    t.app.put_event(Event::command_event(CM_LE_ADD));
+    put(&mut t, "id");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    put(&mut t, "Ключ");
+    t.app.put_event(Event::command_event(cm::OK));
+    t.app.put_event(Event::command_event(cm::CANCEL));
+    // Поле «qty»: вид «целое» — стрелка вниз в переключателях.
+    t.app.put_event(Event::command_event(CM_LE_ADD));
+    put(&mut t, "qty");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    put(&mut t, "Кол-во");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Down, Mods::NONE)));
+    t.app.put_event(Event::command_event(cm::OK));
+    // Таблица, затем список таблиц.
+    t.app.put_event(Event::command_event(cm::OK));
+    t.app.put_event(Event::command_event(cm::OK));
+    t.pump();
+    let p = t.ide.project.as_ref().unwrap();
+    assert_eq!(p.data.len(), 1, "{:?}", p.data);
+    let tb = &p.data[0];
+    assert_eq!((tb.name.as_str(), tb.title.as_str(), tb.file.as_str()), ("goods", "Товары", "data/goods.json"));
+    let fields: Vec<(&str, &str)> = tb.fields.iter().map(|f| (f.name.as_str(), f.kind.tag())).collect();
+    assert_eq!(fields, vec![("name", "text"), ("qty", "int")]);
+    assert!(p.app.commands.iter().any(|c| c.name == "OPEN_GOODS"));
+    let saved = Project::load(&p.file()).unwrap();
+    assert_eq!(saved.data, p.data);
+    assert_eq!(saved.app, p.app);
+    // Узел дерева проекта: «Данные» → «goods — Товары».
+    t.pump();
+    let id = Ide::windows::<ProjectWindow>(&t.app)[0];
+    let w = t.app.find_mut::<ProjectWindow>(id).unwrap();
+    let tree = w.win.group.find_mut::<TreeView>(w.tree_id).unwrap();
+    let mut nodes = Vec::new();
+    tree.for_each(|_, node| nodes.push((node.text.clone(), node.data.clone())));
+    assert!(nodes.contains(&("goods — Товары".to_string(), "table:goods".to_string())), "{nodes:?}");
+}
+
+/// «Создать форму» в диалоге таблицы: форма goods_edit появляется в
+/// проекте и становится формой правки таблицы; проверка модели довольна.
+#[test]
+fn data_editor_creates_edit_form() {
+    let mut t = T::new("dataform");
+    let put = |t: &mut T, s: &str| {
+        for c in s.chars() {
+            t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+        }
+    };
+    t.app.put_event(Event::command_event(CM_EDIT_DATA));
+    t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Ins, Mods::NONE)));
+    put(&mut t, "goods");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    put(&mut t, "Товары");
+    t.app.put_event(Event::command_event(CM_LE_ADD));
+    put(&mut t, "name");
+    t.app.put_event(Event::KeyDown(kb::TAB));
+    put(&mut t, "~Н~аименование");
+    t.app.put_event(Event::command_event(cm::OK));
+    t.app.put_event(Event::command_event(CM_DE_FORM));
+    t.app.put_event(Event::command_event(cm::OK));
+    t.app.put_event(Event::command_event(cm::OK));
+    t.pump();
+    let p = t.ide.project.as_ref().unwrap();
+    assert_eq!(p.data[0].editor, tvstudio::model::DataEditor::Form("goods_edit".into()));
+    assert!(p.forms.iter().any(|f| f == "goods_edit"), "{:?}", p.forms);
+    let form = tvstudio::model::Form::load(&p.form_path("goods_edit")).unwrap();
+    assert!(form.controls.iter().any(|c| c.name == "name" && c.kind == Kind::InputLine));
+    let forms: Vec<_> = p.forms.iter().map(|n| tvstudio::model::Form::load(&p.form_path(n)).unwrap()).collect();
+    let w = tvstudio::codegen::check_project(p, &forms);
+    assert!(w.is_empty(), "{w:?}");
+    let saved = Project::load(&p.file()).unwrap();
+    assert_eq!(saved.forms, p.forms);
+    assert_eq!(saved.data, p.data);
+}
+
+/// Проект → Записи таблицы: окно записей прямо в студии; запись
+/// добавляется, удаляется (с вопросом), правится. Файл данных — в каталоге
+/// проекта.
+#[test]
+fn records_window_edits_project_data_file() {
+    use tvstudio::datarun::DataWindow;
+    use tvstudio::model::{DataField, DataKind, DataTable};
+    let mut t = T::new("records");
+    {
+        let p = t.ide.project.as_mut().unwrap();
+        let mut tb = DataTable::new("goods", "Товары");
+        let mut name = DataField::new("name", "~Н~аименование", DataKind::Text);
+        name.required = true;
+        tb.fields = vec![name, DataField::new("qty", "К~о~л-во", DataKind::Int)];
+        p.data.push(tb);
+        p.save().unwrap();
+    }
+    let put = |t: &mut T, s: &str| {
+        for c in s.chars() {
+            t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+        }
+    };
+    t.app.put_event(Event::command_event(CM_OPEN_RECORDS));
+    // Ins / Enter / Del окно переводит в CM_DATA_* через post_command —
+    // в конец очереди, после уже поставленных событий; поэтому здесь
+    // команды подаются сразу.
+    for item in ["Чайник", "Утюг"] {
+        t.app.put_event(Event::command_event(CM_DATA_ADD));
+        put(&mut t, item);
+        t.app.put_event(Event::KeyDown(kb::TAB));
+        put(&mut t, "3");
+        t.app.put_event(Event::command_event(cm::OK));
+    }
+    // Курсор на добавленной «Утюг»: удалить и «Да».
+    t.app.put_event(Event::command_event(CM_DATA_DEL));
+    t.app.put_event(Event::command_event(cm::YES));
+    // Правка «Чайника»; «Отмена» ничего не меняет.
+    t.app.put_event(Event::command_event(CM_DATA_EDIT));
+    t.app.put_event(Event::command_event(cm::CANCEL));
+    t.pump();
+    assert_eq!(Ide::windows::<DataWindow>(&t.app).len(), 1);
+    let file = t.dir.join("data").join("goods.json");
+    let text = std::fs::read_to_string(&file).unwrap();
+    assert!(text.contains("Чайник") && !text.contains("Утюг"), "{text}");
+    // Повторная команда не плодит окна; закрытие проекта их закрывает.
+    t.cmd(CM_OPEN_RECORDS);
+    assert_eq!(Ide::windows::<DataWindow>(&t.app).len(), 1);
+    t.ide.close_project(&mut t.app);
+    assert!(Ide::windows::<DataWindow>(&t.app).is_empty());
+}

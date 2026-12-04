@@ -85,15 +85,16 @@ fn invalid_shortcut_does_not_create_command() {
 
 #[test]
 fn command_action_fields_hide_without_losing_values() {
-    let editor = ListEditor::new(LeKind::Commands, &AppModel::starter("audit"), &["about".into()]);
+    let editor = ListEditor::new(LeKind::Commands, &AppModel::starter("audit"), &["about".into()]).with_tables(&["goods".into()]);
     let mut dialog = editor.edit_dialog(Pending { index: 0, new: true, sub: false });
-    for action in [0, 1, 2, 1] {
+    for action in [0, 1, 2, 3, 1] {
         let data = Value::List(vec![
             Value::Str("TEST".into()),
             Value::Str("150".into()),
             Value::U32(action),
             Value::Str("about".into()),
             Value::Str("Hello".into()),
+            Value::Str("goods".into()),
             Value::Str("Comment".into()),
         ]);
         dialog.set_data(&data);
@@ -103,6 +104,7 @@ fn command_action_fields_hide_without_losing_values() {
                 match input.text().as_str() {
                     "about" => assert_eq!(input.vs.state & sf::VISIBLE != 0, action == 1),
                     "Hello" => assert_eq!(input.vs.state & sf::VISIBLE != 0, action == 2),
+                    "goods" => assert_eq!(input.vs.state & sf::VISIBLE != 0, action == 3),
                     _ => {}
                 }
             }

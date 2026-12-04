@@ -58,6 +58,11 @@ pub fn handle_command(app: &mut Program, command: u16) -> bool {
     }
 }
 
+/// Между событиями (`AppHandler::idle`): запрет и разрешение команд.
+pub fn idle(app: &mut Program) {
+    let _ = app;
+}
+
 /// Настройка до создания программы.
 pub fn setup() {
 }

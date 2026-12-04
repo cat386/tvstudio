@@ -260,3 +260,213 @@ fn breakpoints_are_saved_with_the_project() {
     assert_eq!(back.breakpoints, p.breakpoints);
     let _ = std::fs::remove_dir_all(&base);
 }
+
+/// Таблица «Товары» из плана «Мастера данных».
+fn goods_table() -> DataTable {
+    let mut t = DataTable::new("goods", "Товары");
+    t.number = 1;
+    let mut name = DataField::new("name", "~Н~аименование", DataKind::Text);
+    name.required = true;
+    name.max_len = 80;
+    let mut sku = DataField::new("sku", "~А~ртикул", DataKind::Text);
+    sku.check = "picture:###-####".into();
+    t.fields = vec![
+        name,
+        sku,
+        DataField::new("qty", "К~о~л-во", DataKind::Int),
+        DataField::new("price", "~Ц~ена", DataKind::Real),
+        DataField::new("unit", "~Е~д.", DataKind::Choice(vec!["шт".into(), "кг".into(), "л".into()])),
+        DataField::new("order", "Под ~з~аказ", DataKind::Bool),
+        DataField::new("since", "~Д~ата", DataKind::Date),
+    ];
+    t
+}
+
+/// Таблицы данных и действие «открыть таблицу» переживают запись и чтение
+/// файла проекта; проект без раздела `data` читается как раньше.
+#[test]
+fn data_tables_round_trip() {
+    let base = std::env::temp_dir().join(format!("tvs_data_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let mut p = Project::create_rust(&base, "store").unwrap();
+    assert!(!std::fs::read_to_string(p.file()).unwrap().contains("data:"), "пустой раздел не пишется");
+    let mut t = goods_table();
+    t.editor = DataEditor::Form("good_edit".into());
+    p.data.push(t.clone());
+    let mut db = DataTable::new("suppliers", "Поставщики");
+    db.file = "data/store.db".into();
+    db.fields.push(DataField::new("name", "~И~мя", DataKind::Text));
+    p.data.push(db);
+    p.app.commands.push(CommandDef { name: "GOODS".into(), value: 101, action: Action::Table("goods".into()), comment: String::new() });
+    p.save().unwrap();
+    let text = std::fs::read_to_string(p.file()).unwrap();
+    assert!(text.contains("data:") && text.contains("table:goods") && text.contains("form:good_edit"), "{text}");
+    let q = Project::load(&p.file()).unwrap();
+    assert_eq!(q.data, p.data);
+    assert_eq!(q.app.commands.last().unwrap().action, Action::Table("goods".into()));
+    assert!(!q.data[0].is_sqlite() && q.data[1].is_sqlite());
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn data_kinds_and_actions() {
+    for tag in DataKind::TAGS {
+        assert_eq!(DataKind::from_tag(tag, vec!["a".into()]).tag(), tag);
+    }
+    assert_eq!(DataKind::from_tag("что-то", vec![]), DataKind::Text);
+    assert_eq!(Action::parse("table: goods"), Action::Table("goods".into()));
+    assert_eq!(Action::Table("goods".into()).to_str(), "table:goods");
+    assert_eq!(Action::Table("goods".into()).describe(), "открыть таблицу goods");
+    assert_eq!(DataEditor::parse("form:good_edit"), DataEditor::Form("good_edit".into()));
+    assert_eq!(DataEditor::parse("form:"), DataEditor::Auto);
+    // Ширина столбца по умолчанию не меньше подписи («Под заказ» — 9).
+    let t = goods_table();
+    assert_eq!(t.fields[5].column_width(), 9);
+    assert_eq!(t.fields[2].column_width(), 8);
+}
+
+/// Номера 180–182 заняты командами записей `tvision::mvc`: их не
+/// предлагают для новых команд, а по имени они известны модели.
+#[test]
+fn record_commands_are_reserved() {
+    let mut app = AppModel::starter("x");
+    for v in 101..180u16 {
+        app.commands.push(CommandDef { name: format!("C{v}"), value: v, action: Action::None, comment: String::new() });
+    }
+    assert_eq!(app.next_command_value(), 183);
+    assert_eq!(app.command_value("mvc::CM_RECORD_ADD"), Some(180));
+    assert_eq!(app.command_expr("mvc::CM_RECORD_DELETE"), "mvc::CM_RECORD_DELETE");
+}
+
+#[test]
+fn data_table_checks() {
+    let t = goods_table();
+    assert!(t.check(&[]).is_empty(), "{:?}", t.check(&[]));
+    let mut bad = goods_table();
+    bad.name = "1goods".into();
+    bad.file = "data/goods.csv".into();
+    bad.editor = DataEditor::Form("nope".into());
+    bad.fields[1].name = "name".into();
+    bad.fields[2].name = "id".into();
+    bad.fields[3].title = "~~".into();
+    bad.fields[4].kind = DataKind::Choice(vec![]);
+    bad.fields[0].check = "range:a..b".into();
+    let w = bad.check(&[]).join("\n");
+    for part in
+        ["идентификатор", ".csv", "нет формы правки «nope»", "«name» повторяется", "занято ключом", "пустая подпись", "нет пунктов", "проверка"]
+    {
+        assert!(w.contains(part), "нет «{part}» в:\n{w}");
+    }
+    // Форма правки должна быть диалогом.
+    let mut win = Form::new("good_edit", "Товар");
+    win.class = FormClass::Window;
+    let mut t = goods_table();
+    t.editor = DataEditor::Form("good_edit".into());
+    assert!(t.check(&[win]).join("\n").contains("должна быть диалогом"));
+    let mut empty = DataTable::new("empty", "Пусто");
+    empty.file = String::new();
+    let w = empty.check(&[]).join("\n");
+    assert!(w.contains("не задан файл") && w.contains("нет ни одного поля"), "{w}");
+}
+
+/// Подключение таблицы к каркасу: команда, «Справочники», клавиши записей.
+#[test]
+fn add_table_ui_adds_command_menu_and_status() {
+    let mut app = AppModel::starter("Склад");
+    let t = DataTable::new("goods", "Товары");
+    let name = app.add_table_ui(&t);
+    assert_eq!(name, "OPEN_GOODS");
+    let c = app.commands.iter().find(|c| c.name == name).unwrap();
+    assert_eq!(c.action, Action::Table("goods".into()));
+    assert!(!BUILTIN_COMMANDS.iter().any(|(_, v, _)| *v == c.value));
+    let titles: Vec<String> = app.menu.iter().map(|m| if let MenuNode::Sub { title, .. } = m { title.clone() } else { String::new() }).collect();
+    assert_eq!(titles, vec!["~Ф~айл", "~С~правочники", "~О~кно"]);
+    let MenuNode::Sub { children, .. } = &app.menu[1] else { panic!() };
+    assert!(matches!(&children[0], MenuNode::Item { title, command, .. } if title == "~Т~овары" && command == "OPEN_GOODS"));
+    let keys: Vec<&str> = app.status.iter().map(|e| e.command.as_str()).collect();
+    assert!(keys.ends_with(&["mvc::CM_RECORD_ADD", "mvc::CM_RECORD_EDIT", "mvc::CM_RECORD_DELETE"]), "{keys:?}");
+    // Второй раз ничего не повторяется; вторая таблица — своя буква.
+    let before = app.clone();
+    assert_eq!(app.add_table_ui(&t), "OPEN_GOODS");
+    assert_eq!(app, before);
+    app.add_table_ui(&DataTable::new("suppliers", "Товарищества"));
+    let MenuNode::Sub { children, .. } = &app.menu[1] else { panic!() };
+    assert!(matches!(&children[1], MenuNode::Item { title, .. } if title == "Т~о~варищества"), "{children:?}");
+    assert_eq!(app.status.len(), before.status.len());
+}
+
+/// Своя команда `GOODS` («ваш код») с пунктом меню становится командой
+/// таблицы `goods`: без второй команды и второго пункта.
+#[test]
+fn add_table_ui_reuses_own_command() {
+    let mut app = AppModel::starter("Склад");
+    let value = app.next_command_value();
+    app.commands.push(CommandDef { name: "GOODS".into(), value, action: Action::None, comment: String::new() });
+    let item = MenuNode::Item { title: "~Т~овары".into(), command: "GOODS".into(), key: "F3".into(), help: 0 };
+    app.menu.insert(1, MenuNode::Sub { title: "~С~клад".into(), key: String::new(), help: 0, children: vec![item] });
+    let commands = app.commands.len();
+    assert_eq!(app.add_table_ui(&DataTable::new("goods", "Товары")), "GOODS");
+    assert_eq!(app.commands.len(), commands);
+    assert_eq!(app.commands.last().unwrap().action, Action::Table("goods".into()));
+    let MenuNode::Sub { children, .. } = &app.menu[1] else { panic!() };
+    assert_eq!(children.len(), 1);
+    // «Справочники» не создаётся: пункт уже есть; клавиши записей есть.
+    assert_eq!(app.menu.len(), 3);
+    assert!(app.status.iter().any(|e| e.command == "mvc::CM_RECORD_ADD"));
+}
+
+/// Удаление таблицы убирает всё, что добавило подключение.
+#[test]
+fn remove_table_ui_undoes_add_table_ui() {
+    let start = AppModel::starter("Склад");
+    let mut app = start.clone();
+    app.add_table_ui(&DataTable::new("goods", "Товары"));
+    app.add_table_ui(&DataTable::new("firms", "Поставщики"));
+    app.remove_table_ui("goods", false);
+    assert!(app.commands.iter().any(|c| c.name == "OPEN_FIRMS"));
+    assert!(app.status.iter().any(|e| e.command == "mvc::CM_RECORD_ADD"), "другие таблицы остались — клавиши тоже");
+    app.remove_table_ui("firms", true);
+    assert_eq!(app, start);
+}
+
+/// Форма правки по таблице: элемент по виду поля, метки со связями, OK и
+/// «Отмена»; проверка формы её принимает и видит расхождения.
+#[test]
+fn edit_form_matches_table_and_checks() {
+    let t = goods_table();
+    let f = t.edit_form();
+    assert_eq!(f.name, "goods_edit");
+    assert_eq!(f.class, FormClass::Dialog);
+    assert!(f.check().is_empty(), "{:?}", f.check());
+    let kind = |n: &str| f.controls.iter().find(|c| c.name == n).map(|c| c.kind);
+    assert_eq!(
+        ["name", "sku", "qty", "price", "unit", "order", "since"].map(kind),
+        [Kind::InputLine, Kind::InputLine, Kind::InputLine, Kind::InputLine, Kind::RadioButtons, Kind::CheckBoxes, Kind::DatePicker].map(Some)
+    );
+    let ctl = |n: &str| f.controls.iter().find(|c| c.name == n).unwrap().clone();
+    assert_eq!(ctl("sku").validator, "picture:###-####");
+    assert_eq!(ctl("qty").validator, "filter:-0123456789");
+    assert_eq!(ctl("name").max_len, 80);
+    assert_eq!(ctl("unit").items, vec!["шт", "кг", "л"]);
+    assert_eq!(ctl("lbl_name").link, "name");
+    assert!(f.controls.iter().any(|c| c.kind == Kind::Button && c.command == "cm::CANCEL"));
+    assert!(t.check_form(&f).is_empty(), "{:?}", t.check_form(&f));
+    // Много вариантов — поле со списком.
+    let mut many = t.clone();
+    many.fields[4].kind = DataKind::Choice((1..=6).map(|i| i.to_string()).collect());
+    assert_eq!(many.edit_form().controls.iter().find(|c| c.name == "unit").unwrap().kind, Kind::ComboBox);
+    // Расхождения: нет поля, не тот элемент, лишний элемент, нет OK.
+    let mut g = f.clone();
+    g.controls.retain(|c| c.name != "price" && c.name != "ok");
+    g.controls.iter_mut().find(|c| c.name == "order").unwrap().kind = Kind::InputLine;
+    g.controls.push(Control::new(Kind::InputLine, "note", 2, 2));
+    let w = t.check_form(&g).join("\n");
+    for part in ["нет элемента для поля «price»", "поле «order» (да/нет) нельзя править", "элемент «note» не связан", "нет кнопки с командой cm::OK"]
+    {
+        assert!(w.contains(part), "нет «{part}» в:\n{w}");
+    }
+    // Через check() таблицы с editor: form:… — те же замечания.
+    let mut tf = t.clone();
+    tf.editor = DataEditor::Form("goods_edit".into());
+    assert!(tf.check(&[g]).iter().any(|x| x.contains("price")));
+}

@@ -214,9 +214,14 @@ impl ProjectWindow {
                     .child(TreeNode::new("Строка состояния").data("model:status"))
                     .child(TreeNode::new("Команды").data("model:commands"))
                     .child(TreeNode::new("Параметры").data("model:options"));
+                let mut data = TreeNode::new("Данные").icon('▦').expanded(true).data("data");
+                for t in &p.data {
+                    let node = TreeNode::new(&format!("{} — {}", t.name, t.title)).icon('▤').data(&format!("table:{}", t.name));
+                    data = data.child(node.child(TreeNode::new("Записи").icon('≡').data(&format!("records:{}", t.name))));
+                }
                 let root = TreeNode::new(&p.name).icon('◘').expanded(true).data("project");
                 // У программы на Rust нет ни форм, ни модели — только файлы.
-                let mut root = if p.has_forms() { root.child(forms).child(model) } else { root };
+                let mut root = if p.has_forms() { root.child(forms).child(model).child(data) } else { root };
                 // Узлы пакета и участников workspace, затем файлы корня.
                 let layout = cargo_layout(&p.dir);
                 for n in crate_children(&p.dir) {

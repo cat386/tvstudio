@@ -31,6 +31,7 @@ impl Ide {
         for id in Self::windows::<CodeWindow>(app).into_iter().chain(Self::windows::<DesignWindow>(app)) {
             app.desktop_mut().group.remove(id);
         }
+        Self::close_data_windows(app);
         self.lsp_stop(app);
         self.project = None;
         self.git.reset_panel(app);

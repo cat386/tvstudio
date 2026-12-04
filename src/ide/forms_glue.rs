@@ -132,6 +132,11 @@ impl Ide {
                     c.action = crate::model::Action::Form(new.clone());
                 }
             }
+            for t in p.data.iter_mut() {
+                if t.editor == crate::model::DataEditor::Form(stem.clone()) {
+                    t.editor = crate::model::DataEditor::Form(new.clone());
+                }
+            }
             if p.app.startup_form == stem {
                 p.app.startup_form = new.clone();
             }

@@ -6,6 +6,8 @@
 //! * `src/forms/mod.rs` и `src/forms/<форма>.rs` — для каждой формы:
 //!   структура данных, `build()` (построить диалог) и `run()` (показать
 //!   модально и прочитать данные);
+//! * `src/ui/data.rs` — таблицы данных (если они есть в модели): схемы,
+//!   окна таблиц, правка записей (модуль `tvision::mvc`);
 //! * `src/main.rs` — только если его ещё нет: это файл программиста.
 //!
 //! Сгенерированные файлы помечены первой строкой [`GENERATED_MARK`] и
@@ -41,8 +43,13 @@ fn digest_json(j: &Json) -> u64 {
 
 fn ui_inputs_digest(p: &Project, forms: &[Form]) -> u64 {
     let mut h = DefaultHasher::new();
+    // Версия шаблона ui.rs: при её смене файл перестраивается у всех проектов.
+    "ui-2: idle, data".hash(&mut h);
     digest_json(&p.app.to_json()).hash(&mut h);
     p.name.hash(&mut h);
+    for t in &p.data {
+        (t.name.as_str(), t.title.as_str()).hash(&mut h);
+    }
     let mut names: Vec<_> = forms.iter().map(|f| (f.name.as_str(), digest_json(&f.to_json()))).collect();
     names.sort_by_key(|(n, _)| *n);
     for (n, d) in names {
@@ -134,6 +141,11 @@ impl AppHandler for App {{
         //     ev.clear();
         // }}
     }}
+
+    /// Между событиями: запрет и разрешение команд (окна таблиц данных).
+    fn idle(&mut self, app: &mut Program) {{
+        ui::idle(app);
+    }}
 }}
 
 fn main() -> std::io::Result<()> {{
@@ -207,6 +219,10 @@ pub fn ui_rs(p: &Project, forms: &[Form]) -> String {
     let _ = writeln!(s, "//! Каркас программы «{}»: команды, меню, строка состояния, действия.", app.title);
     let _ = writeln!(s, "//! Источник — модель проекта `{}.tvsp` (Проект → Модель приложения).", p.name);
     s.push_str("#![allow(dead_code, unused_imports, unused_variables)]\n\nuse tvision::*;\n\n");
+    let tables = !p.data.is_empty();
+    if tables {
+        s.push_str("/// Таблицы данных (`ui/data.rs`).\npub mod data;\n\n");
+    }
 
     // --- Команды ---
     s.push_str("/// Свои команды программы. Номера 100..=255 можно запрещать\n");
@@ -274,15 +290,31 @@ pub fn ui_rs(p: &Project, forms: &[Form]) -> String {
                     rust_str(m)
                 );
             }
+            Action::Table(t) if p.data.iter().any(|d| &d.name == t) => {
+                let _ = writeln!(s, "        cmd::{} => {{\n            data::open_{}(app);\n            true\n        }}", c.name, t);
+            }
+            Action::Table(t) => {
+                let _ = writeln!(s, "        // cmd::{}: таблицы данных «{}» нет в проекте", c.name, t);
+            }
         }
     }
+    if tables {
+        s.push_str("        // Добавить / изменить / удалить запись — окну таблицы.\n");
+        s.push_str("        mvc::CM_RECORD_ADD | mvc::CM_RECORD_EDIT | mvc::CM_RECORD_DELETE => data::handle_command(app, command),\n");
+    }
     s.push_str("        _ => false,\n    }\n}\n\n");
+    s.push_str("/// Между событиями (`AppHandler::idle`): запрет и разрешение команд.\npub fn idle(app: &mut Program) {\n");
+    s.push_str(if tables { "    data::idle(app);\n" } else { "    let _ = app;\n" });
+    s.push_str("}\n\n");
 
     // --- Настройка ---
     s.push_str("/// Настройка до создания программы.\npub fn setup() {\n");
     if app.russian {
         s.push_str("    // Русские надписи стандартных диалогов (Да/Нет/Отмена, файлы...).\n");
         s.push_str("    locale::set_language(locale::Language::Ru);\n");
+    }
+    if tables {
+        s.push_str("    // Каталог файлов данных: аргумент запуска --data <каталог>.\n    data::init_from_args();\n");
     }
     s.push_str("}\n\n/// Действия сразу после запуска (стартовая форма).\npub fn startup(app: &mut Program) {\n");
     if !app.startup_form.is_empty() && forms.iter().any(|f| f.name == app.startup_form) {
@@ -670,6 +702,9 @@ pub fn form_rs(p: &Project, f: &Form) -> String {
     s
 }
 
+mod data;
+pub use data::{check_message, data_rs, edit_form, sqlite_feature};
+
 // ======================================================================
 // Запись файлов
 // ======================================================================
@@ -704,6 +739,29 @@ pub fn check_project(p: &Project, forms: &[Form]) -> Vec<String> {
                 out.push(format!("команда {}: нет формы «{}»", c.name, fname));
             }
         }
+        if let Action::Table(t) = &c.action {
+            if !p.data.iter().any(|d| &d.name == t) {
+                out.push(format!("команда {}: нет таблицы данных «{}»", c.name, t));
+            }
+        }
+        if let Some(&(b, _, _)) = crate::model::BUILTIN_COMMANDS.iter().find(|(_, v, _)| *v == c.value) {
+            out.push(format!("команда {}: номер {} занят стандартной командой {}", c.name, c.value, b));
+        }
+    }
+    // Таблицы данных: свои замечания, повторы имён, номера окон.
+    let mut tables = std::collections::HashSet::new();
+    let mut numbers: std::collections::HashMap<i16, String> =
+        forms.iter().filter(|f| f.class == FormClass::Window && f.number > 0).map(|f| (f.number, format!("форма {}", f.name))).collect();
+    for t in &p.data {
+        out.extend(t.check(forms));
+        if !tables.insert(t.name.clone()) {
+            out.push(format!("таблица «{}» повторяется", t.name));
+        }
+        if t.number > 0 {
+            if let Some(other) = numbers.insert(t.number, format!("таблица {}", t.name)) {
+                out.push(format!("таблица {}: номер окна {} уже у: {}", t.name, t.number, other));
+            }
+        }
     }
     fn walk(app: &AppModel, items: &[MenuNode], out: &mut Vec<String>) {
         for it in items {
@@ -723,6 +781,22 @@ pub fn check_project(p: &Project, forms: &[Form]) -> Vec<String> {
                     walk(app, children, out)
                 }
                 MenuNode::Separator => {}
+            }
+        }
+    }
+    if !p.data.is_empty() {
+        let main = p.dir.join("src").join("main.rs");
+        if std::fs::read_to_string(&main).is_ok_and(|t| !t.contains("ui::idle")) {
+            out.push(
+                "main.rs: нет вызова ui::idle — команды записей не будут запрещаться; добавьте в impl AppHandler: \
+                 fn idle(&mut self, app: &mut Program) { ui::idle(app); }"
+                    .into(),
+            );
+        }
+        let sqlite = p.data.iter().any(|t| t.is_sqlite());
+        if let Ok(toml) = std::fs::read_to_string(p.dir.join("Cargo.toml")) {
+            if let Err(e) = sqlite_feature(&toml, sqlite) {
+                out.push(format!("Cargo.toml: {e} — признак sqlite у tvision-rs поправьте руками"));
             }
         }
     }
@@ -765,6 +839,37 @@ pub fn generate_all(p: &Project, forms: &[Form]) -> Result<Vec<PathBuf>, String>
         let text = add_codegen_digest(&ui_rs(p, forms), ui_digest);
         if write_if_changed(&ui, &text)? {
             changed.push(ui);
+        }
+    }
+    // Таблицы данных: ui/data.rs и признак sqlite в Cargo.toml.
+    let data = src.join("ui").join("data.rs");
+    if p.data.is_empty() {
+        if std::fs::read_to_string(&data).is_ok_and(|t| t.starts_with(GENERATED_MARK)) {
+            let _ = std::fs::remove_file(&data);
+            let _ = std::fs::remove_dir(src.join("ui"));
+        }
+    } else {
+        let tables = Json::Arr(p.data.iter().map(|t| t.to_json()).collect());
+        let mut digest = digest_json(&tables) ^ hash_bytes(format!("{}\n{}", p.name, p.app.title).as_bytes());
+        // Формы правки: их элементы определяют перевод записи в форму.
+        for t in &p.data {
+            if let Some(f) = edit_form(t, forms) {
+                digest = digest.rotate_left(7) ^ form_inputs_digest(f);
+            }
+        }
+        if needs_codegen(&data, digest) {
+            let text = add_codegen_digest(&data_rs(p, forms), digest);
+            if write_if_changed(&data, &text)? {
+                changed.push(data);
+            }
+        }
+    }
+    let cargo = p.dir.join("Cargo.toml");
+    if let Ok(toml) = std::fs::read_to_string(&cargo) {
+        if let Ok(Some(text)) = sqlite_feature(&toml, p.data.iter().any(|t| t.is_sqlite())) {
+            if write_if_changed(&cargo, &text)? {
+                changed.push(cargo);
+            }
         }
     }
     let fm = src.join("forms").join("mod.rs");
