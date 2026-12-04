@@ -369,6 +369,10 @@ SQLite) в стиле будущего сгенерированного кода
   `BEGIN`, затем вопрос «Изменится строк: N» → `COMMIT` / `ROLLBACK`;
   после «Применить» окна записей этой базы перечитываются. BEGIN /
   COMMIT / ROLLBACK / SAVEPOINT / VACUUM / ATTACH запрещены.
+- Работа с базой — через крейт `tvision-sql` (tvision-rs `crates/tvision-sql`,
+  та же ревизия): `Database`, транзакция `Transaction` держится, пока открыт
+  вопрос «Применить?» (удаление без ответа — откат), результат —
+  `SqlQueryModel` прямо в `Table` (`NULL` — «·»).
 - Тесты: `sqlconsole::tests` (разбор, виды, лимит, ошибки, транзакции),
   `tests/ui.rs::sql_console_reads_and_changes_project_database`; снимок
   окна в руководстве; справка `SqlConsole` (1015).

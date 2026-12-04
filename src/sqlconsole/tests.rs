@@ -24,75 +24,78 @@ fn classify_kinds() {
 #[cfg(feature = "sqlite")]
 mod db {
     use super::super::*;
-    use tvision::sqlite::{Connection, SqlValue};
+    use tvision_sql::SqlValue;
 
-    fn base() -> Connection {
-        let c = Connection::open_in_memory().unwrap();
-        c.execute_batch(
-            "CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT, qty INTEGER); INSERT INTO goods (name, qty) VALUES ('Чайник', 3), ('Утюг', 0);",
-        )
-        .unwrap();
-        c
+    fn base() -> Database {
+        let db = Database::open("sqlite::memory:").unwrap();
+        db.exec("CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT, qty INTEGER)", &[]).unwrap();
+        db.exec("INSERT INTO goods (name, qty) VALUES ('Чайник', 3), ('Утюг', 0)", &[]).unwrap();
+        db
     }
 
-    fn count(c: &Connection) -> i64 {
-        c.query("SELECT COUNT(*) FROM goods", &[]).unwrap()[0][0].as_i64().unwrap()
+    fn count(db: &Database) -> i64 {
+        db.query("SELECT COUNT(*) FROM goods").fetch_one().unwrap().get(0usize).unwrap()
+    }
+
+    fn rows(o: Result<Outcome<'_>, String>) -> ResultSet {
+        match o {
+            Ok(Outcome::Rows { rows }) => rows,
+            Ok(Outcome::Pending { .. }) => panic!("ожидалось чтение"),
+            Err(e) => panic!("{e}"),
+        }
     }
 
     #[test]
     fn read_returns_rows_with_limit() {
-        let c = base();
-        let Outcome::Rows { rows, truncated } = execute(&c, "SELECT name, qty FROM goods ORDER BY name;").unwrap() else { panic!() };
-        assert_eq!(rows.columns, vec!["name", "qty"]);
-        assert_eq!(rows.rows[0], vec![SqlValue::Text("Утюг".into()), SqlValue::Int(0)]);
-        assert!(!truncated);
-        let Outcome::Rows { rows, truncated } =
-            execute(&c, "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 5000) SELECT i FROM n").unwrap()
-        else {
-            panic!()
-        };
-        assert_eq!((rows.rows.len(), truncated), (MAX_ROWS, true));
-        let Outcome::Rows { rows, .. } = execute(&c, "PRAGMA table_info(goods)").unwrap() else { panic!() };
-        assert_eq!(rows.rows.len(), 3);
+        let db = base();
+        let r = rows(execute(&db, "SELECT name, qty FROM goods ORDER BY name;"));
+        assert_eq!(r.columns().iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), vec!["name", "qty"]);
+        assert_eq!(r.rows[0].values(), &[SqlValue::Text("Утюг".into()), SqlValue::Int(0)]);
+        assert!(!r.truncated);
+        let r = rows(execute(&db, "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 5000) SELECT i FROM n"));
+        assert_eq!((r.len(), r.truncated), (MAX_ROWS, true));
+        assert_eq!(rows(execute(&db, "PRAGMA table_info(goods)")).len(), 3);
     }
 
     #[test]
     fn errors_are_readable() {
-        let c = base();
-        assert!(execute(&c, "SELECT * FROM nope").unwrap_err().contains("nope"));
-        assert!(execute(&c, "  ").is_err());
-        assert!(execute(&c, "SELECT 1; SELECT 2").unwrap_err().contains("по одному"));
-        assert!(execute(&c, "SELECT 1; DELETE FROM goods").unwrap_err().contains("Не смешивайте"));
-        assert!(execute(&c, "COMMIT").unwrap_err().starts_with("COMMIT:"));
-        assert_eq!(count(&c), 2);
+        let db = base();
+        let e = |sql: &str| execute(&db, sql).err().unwrap();
+        assert!(e("SELECT * FROM nope").contains("nope"));
+        assert!(execute(&db, "  ").is_err());
+        assert!(e("SELECT 1; SELECT 2").contains("по одному"));
+        assert!(e("SELECT 1; DELETE FROM goods").contains("Не смешивайте"));
+        assert!(e("COMMIT").starts_with("COMMIT:"));
+        assert!(e("SELECT * FROM goods WHERE id = :id").contains(":id"), "параметры в консоли не задаются");
+        assert_eq!(count(&db), 2);
     }
 
     #[test]
     fn changes_wait_for_apply_or_cancel() {
-        let c = base();
-        let Outcome::Pending { changed, schema, statements } =
-            execute(&c, "UPDATE goods SET qty = qty + 1; DELETE FROM goods WHERE name = 'Утюг'").unwrap()
+        let db = base();
+        let Ok(Outcome::Pending { tx, changed, schema, statements }) =
+            execute(&db, "UPDATE goods SET qty = qty + 1; DELETE FROM goods WHERE name = 'Утюг'")
         else {
             panic!()
         };
         assert_eq!((changed, schema, statements), (3, false, 2));
-        assert_eq!(count(&c), 1, "внутри транзакции изменения видны");
-        finish(&c, false).unwrap();
-        assert_eq!(count(&c), 2, "«Отменить» вернул всё");
-        let Outcome::Pending { schema, .. } = execute(&c, "CREATE TABLE readers (name TEXT); INSERT INTO readers VALUES ('Аня')").unwrap() else {
+        assert_eq!(count(&db), 1, "внутри транзакции изменения видны");
+        finish(tx, false).unwrap();
+        assert_eq!(count(&db), 2, "«Отменить» вернул всё");
+        let Ok(Outcome::Pending { tx, schema, .. }) = execute(&db, "CREATE TABLE readers (name TEXT); INSERT INTO readers VALUES ('Аня')") else {
             panic!()
         };
         assert!(schema);
-        finish(&c, true).unwrap();
-        let names: Vec<String> = schema_of(&c);
+        finish(tx, true).unwrap();
+        let names: Vec<String> = super::super::schema(&db).unwrap().into_iter().map(|t| format!("{}: {}", t.name, t.columns.join(", "))).collect();
         assert_eq!(names, vec!["goods: id INTEGER, name TEXT, qty INTEGER", "readers: name TEXT"]);
         // Ошибка во второй команде откатывает и первую.
-        let e = execute(&c, "DELETE FROM goods; INSERT INTO nope VALUES (1)").unwrap_err();
+        let e = execute(&db, "DELETE FROM goods; INSERT INTO nope VALUES (1)").err().unwrap();
         assert!(e.contains("nope") && e.contains("INSERT INTO nope"), "{e}");
-        assert_eq!(count(&c), 2);
-    }
-
-    fn schema_of(c: &Connection) -> Vec<String> {
-        schema(c).unwrap().into_iter().map(|t| format!("{}: {}", t.name, t.columns.join(", "))).collect()
+        assert_eq!(count(&db), 2);
+        assert!(!db.in_transaction());
+        // Вопрос брошен (транзакция удалена без ответа) — тоже откат.
+        let Ok(Outcome::Pending { .. }) = execute(&db, "DELETE FROM goods") else { panic!() };
+        assert_eq!(count(&db), 2);
     }
 }

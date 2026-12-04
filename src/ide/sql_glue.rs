@@ -110,7 +110,8 @@ impl Ide {
         let Some(id) = Self::top_sql_window(app) else { return };
         let Some(w) = app.find_mut::<SqlWindow>(id) else { return };
         let Some(t) = w.tree_table() else { return };
-        w.set_query(&format!("SELECT * FROM {}", tvision::sqlite::quote_ident(&t)));
+        let q = format!("SELECT * FROM {}", w.db.quote_ident(&t));
+        w.set_query(&q);
         self.sql_run(app);
     }
 
@@ -123,18 +124,22 @@ impl Ide {
         let Some(w) = app.find_mut::<SqlWindow>(id) else { return };
         let text = w.query_text();
         w.remember(&text);
-        let (changed, schema, path) = match execute(&w.conn, &text) {
+        // Своя ссылка на соединение: транзакция живёт, пока открыт вопрос
+        // «Применить?», а окно на это время отдаётся диалогу.
+        let (db, path) = (w.db.clone(), w.path.clone());
+        let (tx, changed, schema) = match execute(&db, &text) {
             Err(e) => {
                 w.clear_rows();
                 return w.set_status(&format!("■ Ошибка: {e}"));
             }
-            Ok(Outcome::Rows { rows, truncated }) => return w.show_rows(&rows, truncated),
-            Ok(Outcome::Pending { changed, schema, .. }) => (changed, schema, w.path.clone()),
+            Ok(Outcome::Rows { rows }) => return w.show_rows(rows),
+            Ok(Outcome::Pending { tx, changed, schema, .. }) => (tx, changed, schema),
         };
         let apply = confirm_changes(app, changed, schema);
+        let done = finish(tx, apply);
         let Some(w) = app.find_mut::<SqlWindow>(id) else { return };
         w.clear_rows();
-        match finish(&w.conn, apply) {
+        match done {
             Ok(()) if apply => {
                 let mut s = format!("Применено. Изменено строк: {changed}.");
                 if schema {
@@ -169,7 +174,7 @@ impl Ide {
 
 /// «Изменится строк: N. Применить?» — `true`, если «Применить».
 #[cfg(feature = "sqlite")]
-fn confirm_changes(app: &mut Program, changed: usize, schema: bool) -> bool {
+fn confirm_changes(app: &mut Program, changed: u64, schema: bool) -> bool {
     let mut text = format!("\x03Изменится строк: {changed}.");
     if schema {
         text.push_str("\n\x03Запрос меняет структуру базы.");

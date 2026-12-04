@@ -53,7 +53,8 @@ cargo run --locked --release --bin tvstudio -- путь/к/каталогу
 При первой сборке Cargo нужен доступ к зависимостям.
 
 Студия по умолчанию собирается с SQLite (признак `sqlite`): записи
-таблиц `.db` и SQL-консоль. Нужна системная библиотека SQLite: в Windows
+таблиц `.db` и SQL-консоль (через крейт `tvision-sql` из рабочего
+пространства tvision-rs, ревизия та же). Нужна системная библиотека SQLite: в Windows
 и macOS она есть всегда, в Linux — пакет `libsqlite3-dev`
 (`sudo apt-get install libsqlite3-dev`). Без SQLite:
 
@@ -424,7 +425,7 @@ cargo run --bin tvs-import -- --examples ../tvision-rs examples
 | `appdesign` | редакторы меню, строки состояния и команд |
 | `datadesign` | «Проект → Данные»: таблицы, поля, форма правки |
 | `datarun` | записи таблиц в студии: схема `tvision::mvc`, окно записей |
-| `sqlconsole` | SQL-консоль: разбор и вид запросов, выполнение в транзакции, окно |
+| `sqlconsole` | SQL-консоль: разбор и вид запросов, выполнение в транзакции, окно (слой баз данных `tvision-sql`) |
 | `codeedit`, `highlight` | редактор кода и подсветка |
 | `runner` | cargo в фоновом потоке |
 | `importer` | импорт программ на tvision-rs (лексер Rust, разбор цепочек `Menu::new()`) |

@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: cat386/tvision-rs
-          ref: b59537195a94dde91046f2c99d5eb0968eff8a7e
+          ref: 9ee6bae0cbbfe1b527d6be63bcf9c004b1398f64
           path: tvision-rs
       - uses: dtolnay/rust-toolchain@stable
         with:
