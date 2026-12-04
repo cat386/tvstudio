@@ -1,4 +1,5 @@
-//! Примеры tvision-rs, импортированные в проекты TV Studio (`examples/`).
+//! Примеры TV Studio (`examples/`): импортированные примеры tvision-rs и
+//! примеры таблиц данных (`data_json`, `data_sqlite`).
 //!
 //! Быстрый тест: каждый проект открывается, модель без ошибок, а
 //! сгенерированный код совпадает с моделью (ничего не устарело).
@@ -30,7 +31,7 @@ fn read_lf(p: &std::path::Path) -> String {
 #[test]
 fn examples_are_consistent() {
     let ps = projects();
-    assert_eq!(ps.len(), 23, "все примеры tvision-rs");
+    assert_eq!(ps.len(), 25, "23 примера tvision-rs и 2 примера таблиц данных");
     for p in &ps {
         let forms: Vec<Form> = p.forms.iter().map(|n| Form::load(&p.form_path(n)).unwrap()).collect();
         let w = codegen::check_project(p, &forms);
@@ -39,12 +40,20 @@ fn examples_are_consistent() {
         for f in &forms {
             assert_eq!(read_lf(&p.form_code_path(&f.name)), codegen::form_rs(p, f), "{}: форма {}", p.name, f.name);
         }
+        let data = p.dir.join("src/ui/data.rs");
+        if p.data.is_empty() {
+            assert!(!data.exists(), "{}: лишний ui/data.rs", p.name);
+        } else {
+            assert_eq!(read_lf(&data), codegen::data_rs(p, &forms), "{}: ui/data.rs устарел", p.name);
+        }
     }
-    // Формы — у всех примеров с диалогами (25 форм в 13 проектах).
+    // Формы — у всех примеров с диалогами (28 форм в 15 проектах).
     let with_forms: Vec<&str> = ps.iter().filter(|p| !p.forms.is_empty()).map(|p| p.name.as_str()).collect();
     assert_eq!(
         with_forms,
         vec![
+            "data_json",
+            "data_sqlite",
             "demo",
             "guide_contacts",
             "hello",
@@ -60,7 +69,10 @@ fn examples_are_consistent() {
             "tvdemo"
         ]
     );
-    assert_eq!(ps.iter().map(|p| p.forms.len()).sum::<usize>(), 25);
+    assert_eq!(ps.iter().map(|p| p.forms.len()).sum::<usize>(), 28);
+    // Таблицы данных: JSON и SQLite.
+    let tables: Vec<(&str, usize)> = ps.iter().filter(|p| !p.data.is_empty()).map(|p| (p.name.as_str(), p.data.len())).collect();
+    assert_eq!(tables, vec![("data_json", 2), ("data_sqlite", 2)]);
     // Повторное извлечение ничего не добавляет (формы уже есть).
     for p in &ps {
         let src = std::fs::read_to_string(p.dir.join("src/main.rs")).unwrap();

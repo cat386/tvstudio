@@ -1,0 +1,151 @@
+format: tvstudio-project
+version: 1
+name: data_sqlite
+kind: tvision
+forms: [about]
+open_files: []
+app:
+  title: Библиотека (SQLite)
+  russian: true
+  startup_form: ''
+  menu:
+    - title: ~Ф~айл
+      items:
+        - title: ~О~ программе...
+          command: ABOUT
+          key: ''
+          help: 0
+        - separator: true
+        - title: ~В~ыход
+          command: cm::QUIT
+          key: Alt+X
+          help: 0
+    - title: ~С~правочники
+      items:
+        - title: ~К~ниги
+          command: BOOKS
+          key: F3
+          help: 0
+        - title: ~Ч~итатели
+          command: READERS
+          key: F4
+          help: 0
+    - title: ~О~тчёты
+      items:
+        - title: Книги по ~ж~анрам...
+          command: GENRES
+          key: Ctrl+G
+          help: 0
+    - title: ~О~кно
+      items:
+        - title: ~С~ледующее
+          command: cm::NEXT
+          key: F6
+          help: 0
+        - title: Р~а~спахнуть
+          command: cm::ZOOM
+          key: F5
+          help: 0
+        - title: ~З~акрыть
+          command: cm::CLOSE
+          key: Alt+F3
+          help: 0
+  status:
+    - text: ~Alt+X~ Выход
+      key: Alt+X
+      command: cm::QUIT
+    - text: ''
+      key: Ctrl+G
+      command: GENRES
+    - text: ''
+      key: F4
+      command: READERS
+    - text: ~F3~ Книги
+      key: F3
+      command: BOOKS
+    - text: ~F10~ Меню
+      key: F10
+      command: cm::MENU
+    - text: ''
+      key: Alt+F3
+      command: cm::CLOSE
+    - text: ''
+      key: F6
+      command: cm::NEXT
+    - text: ''
+      key: F5
+      command: cm::ZOOM
+    - text: ~Ins~ Добавить
+      key: Ins
+      command: mvc::CM_RECORD_ADD
+    - text: ~Enter~ Изменить
+      key: ''
+      command: mvc::CM_RECORD_EDIT
+    - text: ~Del~ Удалить
+      key: Del
+      command: mvc::CM_RECORD_DELETE
+  commands:
+    - name: ABOUT
+      value: 100
+      action: form:about
+      comment: окно «О программе»
+    - name: BOOKS
+      value: 101
+      action: table:books
+      comment: окно таблицы «Книги»
+    - name: READERS
+      value: 102
+      action: table:readers
+      comment: окно таблицы «Читатели»
+    - name: GENRES
+      value: 103
+      action: ''
+      comment: книги по жанрам — свой запрос SQL
+data:
+  - name: books
+    title: Книги
+    file: data/library.db
+    number: 1
+    fields:
+      - name: title
+        title: ~Н~азвание
+        kind: text
+        required: true
+        width: 30
+        max_len: 100
+      - name: author
+        title: ~А~втор
+        kind: text
+        width: 20
+        max_len: 60
+      - name: year
+        title: ~Г~од
+        kind: int
+        width: 6
+        check: range:1450..2100
+      - name: genre
+        title: ~Ж~анр
+        kind: choice
+        options: [роман, повесть, стихи, научное, детское]
+        width: 9
+      - name: available
+        title: На ~п~олке
+        kind: bool
+  - name: readers
+    title: Читатели
+    file: data/library.db
+    number: 2
+    fields:
+      - name: name
+        title: ~Ф~амилия, имя
+        kind: text
+        required: true
+        width: 26
+      - name: phone
+        title: ~Т~елефон
+        kind: text
+        width: 12
+        check: picture:###-##-##
+      - name: since
+        title: ~З~аписан
+        kind: date

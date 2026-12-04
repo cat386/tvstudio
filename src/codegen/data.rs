@@ -324,7 +324,9 @@ pub fn data_rs(p: &Project, forms: &[Form]) -> String {
     let _ = writeln!(s, "{}", GENERATED_MARK);
     let _ = writeln!(s, "//! Таблицы данных программы «{}» — источник: раздел `data` модели `{}.tvsp`.", p.app.title, p.name);
     s.push_str("//!\n//! Файлы данных ищутся от текущего каталога; другой каталог задаётся\n//! аргументом запуска `--data <каталог>`.\n");
-    s.push_str("#![allow(dead_code, unused_imports)]\n\n");
+    // Правка формой заполняет `ИмяData` по полю — clippy предложил бы
+    // один литерал структуры.
+    s.push_str("#![allow(dead_code, unused_imports, clippy::field_reassign_with_default)]\n\n");
     s.push_str("use std::cell::RefCell;\nuse std::path::{Path, PathBuf};\nuse std::sync::OnceLock;\n\n");
     s.push_str("use tvision::mvc::*;\nuse tvision::*;\n\npub use tvision::mvc::{CM_RECORD_ADD, CM_RECORD_DELETE, CM_RECORD_EDIT};\n\n");
     s.push_str(COMMON);

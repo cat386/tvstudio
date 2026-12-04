@@ -1,0 +1,33 @@
+format: tvstudio-form
+version: 1
+name: about
+title: О программе
+x: 10
+y: 3
+w: 40
+h: 11
+centered: true
+palette: gray
+help_ctx: 0
+class: Dialog
+number: 0
+resizable: true
+controls:
+  - kind: static_text
+    name: info
+    x: 3
+    y: 2
+    w: 34
+    h: 4
+    text: "\x03Склад (JSON)\n\n\x03Пример таблиц данных TV Studio\n\x03хранение — файлы JSON"
+    scrollbar: false
+  - kind: button
+    name: ok
+    x: 14
+    y: 7
+    w: 12
+    h: 2
+    text: O~K~
+    command: cm::OK
+    default: true
+    scrollbar: false

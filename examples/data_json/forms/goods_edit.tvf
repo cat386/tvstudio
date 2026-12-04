@@ -1,0 +1,130 @@
+format: tvstudio-form
+version: 1
+name: goods_edit
+title: 'Товары: запись'
+x: 10
+y: 3
+w: 50
+h: 14
+centered: true
+palette: gray
+help_ctx: 0
+class: Dialog
+number: 0
+resizable: true
+controls:
+  - kind: label
+    name: lbl_name
+    x: 2
+    y: 2
+    w: 14
+    h: 1
+    text: ~Н~аименование
+    link: name
+    scrollbar: false
+  - kind: input_line
+    name: name
+    x: 17
+    y: 2
+    w: 30
+    h: 1
+    max_len: 80
+    scrollbar: false
+  - kind: label
+    name: lbl_sku
+    x: 2
+    y: 3
+    w: 14
+    h: 1
+    text: ~А~ртикул
+    link: sku
+    scrollbar: false
+  - kind: input_line
+    name: sku
+    x: 17
+    y: 3
+    w: 12
+    h: 1
+    max_len: 100
+    validator: picture:###-####
+    scrollbar: false
+  - kind: label
+    name: lbl_qty
+    x: 2
+    y: 4
+    w: 14
+    h: 1
+    text: К~о~л-во
+    link: qty
+    scrollbar: false
+  - kind: input_line
+    name: qty
+    x: 17
+    y: 4
+    w: 10
+    h: 1
+    max_len: 20
+    validator: range:0..100000
+    scrollbar: false
+  - kind: label
+    name: lbl_price
+    x: 2
+    y: 5
+    w: 14
+    h: 1
+    text: ~Ц~ена
+    link: price
+    scrollbar: false
+  - kind: input_line
+    name: price
+    x: 17
+    y: 5
+    w: 12
+    h: 1
+    max_len: 30
+    validator: filter:-0123456789.,
+    scrollbar: false
+  - kind: label
+    name: lbl_unit
+    x: 2
+    y: 6
+    w: 14
+    h: 1
+    text: ~Е~д.
+    link: unit
+    scrollbar: false
+  - kind: radio_buttons
+    name: unit
+    x: 17
+    y: 6
+    w: 8
+    h: 3
+    items: [шт, кг, л]
+    scrollbar: false
+  - kind: check_boxes
+    name: order
+    x: 17
+    y: 9
+    w: 15
+    h: 1
+    items: [Под ~з~аказ]
+    scrollbar: false
+  - kind: button
+    name: ok
+    x: 12
+    y: 11
+    w: 12
+    h: 2
+    text: O~K~
+    command: cm::OK
+    default: true
+    scrollbar: false
+  - kind: button
+    name: cancel
+    x: 26
+    y: 11
+    w: 12
+    h: 2
+    text: Отмена
+    command: cm::CANCEL
+    scrollbar: false

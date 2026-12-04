@@ -1,0 +1,159 @@
+format: tvstudio-project
+version: 1
+name: data_json
+kind: tvision
+forms: [about, goods_edit]
+open_files: []
+app:
+  title: Склад (JSON)
+  russian: true
+  startup_form: ''
+  menu:
+    - title: ~Ф~айл
+      items:
+        - title: ~О~ программе...
+          command: ABOUT
+          key: ''
+          help: 0
+        - separator: true
+        - title: ~В~ыход
+          command: cm::QUIT
+          key: Alt+X
+          help: 0
+    - title: ~С~правочники
+      items:
+        - title: ~Т~овары
+          command: GOODS
+          key: F3
+          help: 0
+        - title: ~П~оставщики
+          command: SUPPLIERS
+          key: F4
+          help: 0
+    - title: С~е~рвис
+      items:
+        - title: ~И~тоги...
+          command: TOTALS
+          key: Ctrl+T
+          help: 0
+    - title: ~О~кно
+      items:
+        - title: ~С~ледующее
+          command: cm::NEXT
+          key: F6
+          help: 0
+        - title: Р~а~спахнуть
+          command: cm::ZOOM
+          key: F5
+          help: 0
+        - title: ~З~акрыть
+          command: cm::CLOSE
+          key: Alt+F3
+          help: 0
+  status:
+    - text: ~Alt+X~ Выход
+      key: Alt+X
+      command: cm::QUIT
+    - text: ''
+      key: Ctrl+T
+      command: TOTALS
+    - text: ''
+      key: F4
+      command: SUPPLIERS
+    - text: ~F3~ Товары
+      key: F3
+      command: GOODS
+    - text: ~F10~ Меню
+      key: F10
+      command: cm::MENU
+    - text: ''
+      key: Alt+F3
+      command: cm::CLOSE
+    - text: ''
+      key: F6
+      command: cm::NEXT
+    - text: ''
+      key: F5
+      command: cm::ZOOM
+    - text: ~Ins~ Добавить
+      key: Ins
+      command: mvc::CM_RECORD_ADD
+    - text: ~Enter~ Изменить
+      key: ''
+      command: mvc::CM_RECORD_EDIT
+    - text: ~Del~ Удалить
+      key: Del
+      command: mvc::CM_RECORD_DELETE
+  commands:
+    - name: ABOUT
+      value: 100
+      action: form:about
+      comment: окно «О программе»
+    - name: GOODS
+      value: 101
+      action: table:goods
+      comment: окно таблицы «Товары»
+    - name: SUPPLIERS
+      value: 102
+      action: table:suppliers
+      comment: окно таблицы «Поставщики»
+    - name: TOTALS
+      value: 103
+      action: ''
+      comment: итоги по товарам (свой код)
+data:
+  - name: goods
+    title: Товары
+    file: data/goods.json
+    number: 1
+    editor: form:goods_edit
+    fields:
+      - name: name
+        title: ~Н~аименование
+        kind: text
+        required: true
+        width: 28
+        max_len: 80
+      - name: sku
+        title: ~А~ртикул
+        kind: text
+        width: 10
+        check: picture:###-####
+      - name: qty
+        title: К~о~л-во
+        kind: int
+        width: 8
+        check: range:0..100000
+      - name: price
+        title: ~Ц~ена
+        kind: real
+        width: 10
+      - name: unit
+        title: ~Е~д.
+        kind: choice
+        options: [шт, кг, л]
+      - name: order
+        title: Под ~з~аказ
+        kind: bool
+  - name: suppliers
+    title: Поставщики
+    file: data/suppliers.json
+    number: 2
+    fields:
+      - name: name
+        title: ~Н~азвание
+        kind: text
+        required: true
+        width: 24
+      - name: phone
+        title: ~Т~елефон
+        kind: text
+        width: 12
+        check: picture:###-##-##
+      - name: city
+        title: ~Г~ород
+        kind: text
+        width: 14
+      - name: since
+        title: ~Д~оговор с
+        kind: date

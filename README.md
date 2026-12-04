@@ -210,6 +210,11 @@ Ctrl+Y в дизайнере также выполняет повтор, а в �
 * свой код получает записи открытой таблицы через
   `ui::data::model("goods")`.
 
+Готовые примеры: [`examples/data_json`](examples/data_json) («Склад»,
+JSON, форма правки, итоги своим кодом) и
+[`examples/data_sqlite`](examples/data_sqlite) («Библиотека», две
+таблицы в одной базе SQLite, отчёт своим запросом SQL).
+
 **Генерация кода** (перед каждой сборкой и по Проект → Генерировать код):
 
 | Файл | Что в нём |
@@ -357,8 +362,9 @@ Ctrl+B — точка останова на строке («♦» на поло�
 
 ## Примеры и импорт программ
 
-В каталоге [`examples/`](examples/README.md) — все 23 примера tvision-rs,
-каждый как проект TV Studio: меню, строка состояния и команды — в модели,
+В каталоге [`examples/`](examples/README.md) — все 23 примера tvision-rs
+и два примера таблиц данных (`data_json` — «Склад» на JSON,
+`data_sqlite` — «Библиотека» на SQLite), каждый как проект TV Studio: меню, строка состояния и команды — в модели,
 все диалоги — формы `forms/*.tvf` (25 форм в 13 проектах; hello,
 learn_05_dialog и learn_06_form уже строят диалоги из своих форм):
 
@@ -438,7 +444,7 @@ controls:
 ```
 cargo test --locked                             # в том числе тесты на HeadlessBackend
 cargo test --locked --test codegen_build -- --ignored    # сгенерированный проект со всеми элементами собирается без предупреждений
-cargo test --locked --test examples -- --ignored         # все 23 примера собираются и проходят свои тесты
+cargo test --locked --test examples -- --ignored         # все 25 примеров собираются и проходят свои тесты
 cargo test --locked --test data_gen -- --ignored         # таблицы данных: программа с JSON, с формой правки и с SQLite собирается и хранит записи
 ```
 
