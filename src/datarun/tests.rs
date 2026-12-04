@@ -49,8 +49,8 @@ fn schema_of_checks_like_generated_code() {
     assert!(f[1].parse("123-4567").is_ok());
 }
 
-/// Записи пишутся в файл таблицы от каталога проекта; .db без SQLite в
-/// студии — понятная ошибка.
+/// Записи пишутся в файл таблицы от каталога проекта; .db — в базу SQLite
+/// (студия без признака `sqlite` — понятная ошибка).
 #[test]
 fn open_model_writes_project_file() {
     let dir = std::env::temp_dir().join(format!("tvs_datarun_{}", std::process::id()));
@@ -65,8 +65,19 @@ fn open_model_writes_project_file() {
     assert_eq!(open_model(&dir, &t).unwrap().borrow().len(), 1);
     let mut db = goods();
     db.file = "data/goods.db".into();
-    if let Err(e) = open_model(&dir, &db) {
-        assert!(e.contains("SQLite"), "{e}");
+    let opened = open_model(&dir, &db);
+    assert_eq!(opened.is_ok(), cfg!(feature = "sqlite"), "{:?}", opened.as_ref().err());
+    match opened {
+        Ok(m) => {
+            let mut rec = m.borrow().schema().new_record();
+            rec.values[0] = Data::Text("Утюг".into());
+            m.borrow_mut().add(rec).unwrap();
+            drop(m);
+            assert_eq!(open_model(&dir, &db).unwrap().borrow().records()[0].text(0), "Утюг");
+        }
+        Err(e) => {
+            assert!(e.contains("SQLite") && e.contains("--no-default-features"), "{e}");
+        }
     }
     let _ = std::fs::remove_dir_all(&dir);
 }

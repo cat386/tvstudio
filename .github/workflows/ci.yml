@@ -39,8 +39,14 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: tvstudio
+      - name: SQLite для Linux (признак sqlite включён по умолчанию)
+        if: runner.os == 'Linux'
+        working-directory: .
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - name: Сборка
         run: cargo build --locked --all-targets
+      - name: Тесты без SQLite (--no-default-features)
+        run: cargo test --locked --no-default-features --lib
       - name: Тесты
         run: cargo test --locked
       - name: Долгие тесты (сгенерированный проект и все примеры собираются)

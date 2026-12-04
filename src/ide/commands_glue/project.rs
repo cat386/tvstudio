@@ -78,6 +78,18 @@ impl Ide {
                 self.open_records(app, None);
                 true
             }
+            CM_SQL_CONSOLE => {
+                self.open_sql_console(app, None);
+                true
+            }
+            CM_SQL_RUN => {
+                self.sql_run(app);
+                true
+            }
+            CM_SQL_TABLE => {
+                self.sql_table(app);
+                true
+            }
             CM_DATA_ADD | CM_DATA_EDIT | CM_DATA_DEL => {
                 self.data_record(app, c);
                 true

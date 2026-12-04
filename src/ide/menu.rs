@@ -112,6 +112,7 @@ pub fn menu_bar() -> Menu {
                 .item("~П~араметры программы...", CM_APP_OPTIONS)
                 .item("~Д~анные...", CM_EDIT_DATA)
                 .item("Записи табли~ц~ы...", CM_OPEN_RECORDS)
+                .item("S~Q~L-консоль...", CM_SQL_CONSOLE)
                 .separator()
                 .item("~Ф~ормы из кода", CM_EXTRACT_FORMS)
                 .item("~Г~енерировать код", CM_GENERATE)
@@ -267,6 +268,16 @@ pub fn status_line() -> Vec<StatusDef> {
                 hint_item("~Enter~ Изменить"),
                 hint_item("~Del~ Удалить"),
                 hint_item("~Щелчок по заголовку~ Сортировка"),
+                StatusItem::new("~Alt+F3~ Закрыть", kb::ALT_F3, cm::CLOSE),
+            ]),
+        ),
+        StatusDef::range(
+            HC_SQL,
+            HC_SQL,
+            with(vec![
+                hint_item("~Enter~ Выполнить"),
+                hint_item("~↑↓~ История"),
+                hint_item("~Tab~ Дерево · запрос · результат"),
                 StatusItem::new("~Alt+F3~ Закрыть", kb::ALT_F3, cm::CLOSE),
             ]),
         ),

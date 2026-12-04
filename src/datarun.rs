@@ -5,6 +5,9 @@
 //! окно записей файла данных проекта: посмотреть, добавить, изменить и
 //! удалить записи, не собирая программу.
 //!
+//! Таблицы `.db` (SQLite) открываются, если студия собрана с признаком
+//! `sqlite` (по умолчанию).
+//!
 //! Номера команд записей tvision-rs (180–182) в студии заняты вставкой
 //! элементов дизайнера, поэтому окно переводит Ins / Enter / Del в свои
 //! команды `CM_DATA_*`, а правку ведёт [`crate::ide::Ide`].
@@ -160,8 +163,11 @@ pub fn open_model(dir: &Path, t: &DataTable) -> Result<ModelRef, String> {
         std::fs::create_dir_all(d).map_err(|e| format!("{}: {}", d.display(), e))?;
     }
     let storage = open_storage(&path).map_err(|e| {
-        if t.is_sqlite() {
-            format!("Файл {} — база SQLite, а студия собрана без SQLite: записи видны только в собранной программе.\n({e})", t.file.trim())
+        if t.is_sqlite() && !cfg!(feature = "sqlite") {
+            format!(
+                "Файл {} — база SQLite, а студия собрана без SQLite (--no-default-features): записи видны только в собранной программе.\n({e})",
+                t.file.trim()
+            )
         } else {
             e
         }

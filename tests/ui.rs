@@ -1500,3 +1500,96 @@ fn records_window_edits_project_data_file() {
     t.ide.close_project(&mut t.app);
     assert!(Ide::windows::<DataWindow>(&t.app).is_empty());
 }
+
+/// SQL-консоль: база таблицы проекта, чтение, история, выбор таблицы в
+/// дереве, изменения с «Отменить» и «Применить» (окно записей той же
+/// базы перечитывается).
+#[cfg(feature = "sqlite")]
+#[test]
+fn sql_console_reads_and_changes_project_database() {
+    use tvstudio::datarun::{open_model, DataWindow};
+    use tvstudio::model::{DataField, DataKind, DataTable};
+    use tvstudio::sqlconsole::SqlWindow;
+    let mut t = T::new("sql");
+    let tb = {
+        let p = t.ide.project.as_mut().unwrap();
+        let mut tb = DataTable::new("goods", "Товары");
+        tb.file = "data/shop.db".into();
+        tb.fields = vec![DataField::new("name", "~Н~аименование", DataKind::Text), DataField::new("qty", "К~о~л-во", DataKind::Int)];
+        p.data.push(tb.clone());
+        p.save().unwrap();
+        tb
+    };
+    {
+        let m = open_model(&t.dir, &tb).unwrap();
+        let s = m.borrow().schema().clone();
+        for (name, qty) in [("Чайник", "3"), ("Утюг", "0")] {
+            let rec = tvision::mvc::Record::new(vec![s.fields[0].parse(name).unwrap(), s.fields[1].parse(qty).unwrap()]);
+            m.borrow_mut().add(rec).unwrap();
+        }
+    }
+    let put = |t: &mut T, s: &str| {
+        for c in s.chars() {
+            t.app.put_event(Event::KeyDown(KeyEvent::new(Key::Char(c), Mods::NONE)));
+        }
+    };
+    let win = |t: &T| {
+        let id = Ide::windows::<SqlWindow>(&t.app)[0];
+        let w = t.app.find::<SqlWindow>(id).unwrap();
+        (w.status_text(), w.result(), w.query_text())
+    };
+    // Записи таблицы открыты: после «Применить» они перечитаются.
+    t.cmd(CM_OPEN_RECORDS);
+    // База из таблиц проекта — первая в списке выбора.
+    t.app.put_event(Event::command_event(CM_SQL_CONSOLE));
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.pump();
+    put(&mut t, "SELECT name, qty FROM goods ORDER BY name");
+    t.app.put_event(Event::command_event(CM_SQL_RUN));
+    t.pump();
+    let (status, (heads, rows), q) = win(&t);
+    assert_eq!(status, "Строк: 2.", "запрос: {q}");
+    assert_eq!(heads, vec!["name", "qty"]);
+    assert_eq!(rows, vec![vec!["Утюг", "0"], vec!["Чайник", "3"]]);
+    assert!(t.screen().contains("SQL — shop.db") && t.screen().contains("Чайник"), "{}", t.screen());
+    // Ошибка SQLite — под запросом.
+    let set = |t: &mut T, q: &str| {
+        let id = Ide::windows::<SqlWindow>(&t.app)[0];
+        t.app.find_mut::<SqlWindow>(id).unwrap().set_query(q);
+    };
+    set(&mut t, "SELECT * FROM nope");
+    t.cmd(CM_SQL_RUN);
+    assert!(win(&t).0.starts_with("■ Ошибка:") && win(&t).0.contains("nope"), "{}", win(&t).0);
+    // Enter в строке запроса — выполнить.
+    set(&mut t, "SELECT count(*) FROM goods");
+    t.key(kb::ENTER);
+    assert_eq!(win(&t).1 .1, vec![vec!["2".to_string()]]);
+    // ↑ — предыдущие запросы.
+    t.key(KeyEvent::new(Key::Up, Mods::NONE));
+    t.key(KeyEvent::new(Key::Up, Mods::NONE));
+    t.key(KeyEvent::new(Key::Up, Mods::NONE));
+    assert_eq!(win(&t).2, "SELECT name, qty FROM goods ORDER BY name");
+    // Изменение: «Отменить» — база прежняя.
+    set(&mut t, "DELETE FROM goods WHERE qty = 0");
+    t.app.put_event(Event::command_event(CM_SQL_RUN));
+    t.app.put_event(Event::command_event(cm::CANCEL));
+    t.pump();
+    assert_eq!(win(&t).0, "Отменено: база не изменилась.");
+    // «Применить».
+    t.app.put_event(Event::command_event(CM_SQL_RUN));
+    t.app.put_event(Event::command_event(cm::OK));
+    t.pump();
+    assert_eq!(win(&t).0, "Применено. Изменено строк: 1.");
+    let dw = Ide::windows::<DataWindow>(&t.app)[0];
+    assert_eq!(t.app.find::<DataWindow>(dw).unwrap().inner.model.borrow().len(), 1, "окно записей перечитано");
+    // Дерево: выбор таблицы показывает её строки.
+    t.cmd(CM_SQL_TABLE);
+    let (status, (heads, _), q) = win(&t);
+    assert_eq!(q, "SELECT * FROM \"goods\"");
+    assert_eq!((status.as_str(), heads), ("Строк: 1.", vec!["id".to_string(), "name".into(), "qty".into()]));
+    // Повторная команда не открывает второе окно той же базы.
+    t.app.put_event(Event::command_event(CM_SQL_CONSOLE));
+    t.app.put_event(Event::KeyDown(kb::ENTER));
+    t.pump();
+    assert_eq!(Ide::windows::<SqlWindow>(&t.app).len(), 1);
+}

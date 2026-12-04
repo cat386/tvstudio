@@ -809,3 +809,50 @@ fn sklad_screenshots() {
         .unwrap();
     assert!(st.success(), "«Склад» не собрался");
 }
+
+/// SQL-консоль студии на базе примера «Библиотека» (examples/data_sqlite):
+/// запрос с результатом и вопрос перед изменением базы.
+#[cfg(feature = "sqlite")]
+#[test]
+#[ignore]
+fn sql_console_screenshots() {
+    isolate_config();
+    locale::set_language(locale::Language::Ru);
+    let base = temp("sql_console");
+    let src = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples").join("data_sqlite");
+    let dir = base.join("library");
+    std::fs::create_dir_all(dir.join("forms")).unwrap();
+    std::fs::copy(src.join("data_sqlite.tvsp"), dir.join("library.tvsp")).unwrap();
+    std::fs::copy(src.join("forms").join("about.tvf"), dir.join("forms").join("about.tvf")).unwrap();
+    let file = dir.join("library.tvsp");
+    let p = Project::load(&file).unwrap();
+    let books: [&[&str]; 7] = [
+        &["Евгений Онегин", "А. С. Пушкин", "1833", "стихи", "1"],
+        &["Мёртвые души", "Н. В. Гоголь", "1842", "роман", "1"],
+        &["Отцы и дети", "И. С. Тургенев", "1862", "роман", "0"],
+        &["Преступление и наказание", "Ф. М. Достоевский", "1866", "роман", "1"],
+        &["Каштанка", "А. П. Чехов", "1887", "повесть", "1"],
+        &["Мастер и Маргарита", "М. А. Булгаков", "1967", "роман", "0"],
+        &["Денискины рассказы", "В. Ю. Драгунский", "1959", "детское", "1"],
+    ];
+    fill_table(&p.dir, &p.data[0], &books);
+    fill_table(&p.dir, &p.data[1], &[&["Иванова Анна", "123-45-67", "2025-09-01"], &["Петров Олег", "765-43-21", "2026-02-10"]]);
+    let mut s = Studio::new(vec![file.display().to_string()], config());
+    // Проект → SQL-консоль: база из таблиц проекта — первая в списке.
+    s.cmd(CM_SQL_CONSOLE);
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.pump();
+    s.wait(|s| s.app.screen_text().contains("SQL — library.db"));
+    s.keys("SELECT title, author, year FROM books WHERE year < 1900");
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.pump();
+    s.wait(|s| s.app.screen_text().contains("Строк: 5."));
+    s.shot("sql_console");
+    // Изменение — в транзакции, с вопросом «Применить / Отменить».
+    for _ in 0..80 {
+        s.key(KeyEvent::new(Key::Backspace, Mods::NONE));
+    }
+    s.keys("UPDATE books SET available = 1 WHERE year < 1900");
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.modal_until("sql_console_apply", "Изменится строк");
+}

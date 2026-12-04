@@ -21,6 +21,7 @@ mod menu;
 mod paths;
 mod prelude;
 mod project_glue;
+mod sql_glue;
 mod state;
 mod ui_glue;
 mod windows_glue;

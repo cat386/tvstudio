@@ -82,6 +82,8 @@ pub const CM_EXTRACT_FORMS: u16 = 202;
 pub const CM_EDIT_DATA: u16 = 224;
 /// Проект → Записи таблицы…: окно записей в студии.
 pub const CM_OPEN_RECORDS: u16 = 225;
+/// Проект → SQL-консоль…: запросы к базе SQLite.
+pub const CM_SQL_CONSOLE: u16 = 226;
 
 // --- Сервер LSP (rust-analyzer); разрешены, когда открыт редактор кода ---
 /// Дополнение (Ctrl+Space; само — после `.` и `::`). Info::Str — символ-триггер.
@@ -142,6 +144,9 @@ pub const CM_DE_PREVIEW: u16 = 1211;
 pub const CM_DATA_ADD: u16 = 1290;
 pub const CM_DATA_EDIT: u16 = 1291;
 pub const CM_DATA_DEL: u16 = 1292;
+/// SQL-консоль: выполнить запрос; выбрана таблица в дереве.
+pub const CM_SQL_RUN: u16 = 1293;
+pub const CM_SQL_TABLE: u16 = 1294;
 /// Новый проект: кнопка «…» выбора каталога.
 pub const CM_BROWSE: u16 = 1210;
 
@@ -160,6 +165,8 @@ pub const HC_PROBLEMS: u16 = 1009;
 pub const HC_DATA: u16 = 1013;
 /// Окно записей таблицы в студии.
 pub const HC_DATA_VIEW: u16 = 1014;
+/// SQL-консоль.
+pub const HC_SQL: u16 = 1015;
 pub const CM_GIT_SHOW: u16 = 1250;
 pub const CM_GIT_CONFIG: u16 = 1251;
 pub const CM_GIT_INIT: u16 = 1252;

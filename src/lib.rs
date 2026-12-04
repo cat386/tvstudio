@@ -50,6 +50,7 @@ pub mod modfile;
 pub mod props;
 pub mod runner;
 pub mod rustfmt;
+pub mod sqlconsole;
 mod start_page;
 pub mod testpick;
 pub mod textsearch;

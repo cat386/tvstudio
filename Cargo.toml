@@ -12,6 +12,13 @@ emojis-rs = "0.1.3"
 # при обновлении меняйте обе (и `cargo update -p tvision-rs`).
 tvision-rs = { git = "https://github.com/cat386/tvision-rs", rev = "b59537195a94dde91046f2c99d5eb0968eff8a7e" }
 
+[features]
+default = ["sqlite"]
+# SQLite в студии: записи таблиц данных `.db` и SQL-консоль. Нужна
+# системная библиотека: Windows — winsqlite3 (есть всегда), macOS — есть
+# всегда, Linux — пакет libsqlite3-dev. Без SQLite: --no-default-features.
+sqlite = ["tvision-rs/sqlite"]
+
 [lib]
 name = "tvstudio"
 path = "src/lib.rs"
