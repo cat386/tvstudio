@@ -99,6 +99,9 @@ pub const CM_DIAGNOSTICS: u16 = 207;
 /// Быстрые исправления под курсором (Alt+Enter, Ctrl+.).
 pub const CM_CODE_ACTIONS: u16 = 208;
 
+/// Перейти к открытому окну
+pub const CM_GOTO_OPEN_WINDOW: u16 = 209;
+
 // --- Всегда разрешённые ---
 pub const CM_NEW_PROJECT: u16 = 1100;
 pub const CM_OPEN_PROJECT: u16 = 1101;
