@@ -17,6 +17,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 
+use crate::fileio::FileWalk;
 use crate::importer::{lex, Tk, Tok};
 use crate::model::{is_ident, Control, Form, FormClass, Kind, Pal, BUILTIN_COMMANDS};
 
@@ -1667,21 +1668,6 @@ impl FormsReport {
     }
 }
 
-fn rs_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
-    let Ok(rd) = std::fs::read_dir(dir) else { return };
-    let mut v: Vec<_> = rd.flatten().map(|e| e.path()).collect();
-    v.sort();
-    for p in v {
-        if p.is_dir() {
-            if p.file_name().map(|n| n != "forms").unwrap_or(true) {
-                rs_files(&p, out);
-            }
-        } else if p.extension().map(|x| x == "rs").unwrap_or(false) {
-            out.push(p);
-        }
-    }
-}
-
 /// Убрать из `main.rs` объявление `const ИМЯ: u16 = …;` (с документацией).
 fn remove_const(src: &str, name: &str) -> Option<String> {
     let lines: Vec<&str> = src.split_inclusive('\n').collect();
@@ -1757,7 +1743,7 @@ pub fn extract_into_project(p: &mut crate::model::Project) -> Result<FormsReport
         known.insert(c.name.clone(), c.value as i64);
     }
     let mut files = Vec::new();
-    rs_files(&src_dir, &mut files);
+    FileWalk { skip_dirs: &["forms"], ..FileWalk::new(&["rs"]) }.collect(&src_dir, &mut files);
     let mut report = FormsReport::default();
     let mut moved = false;
     let mut names: Vec<String> = p.forms.clone();

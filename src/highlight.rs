@@ -4,6 +4,8 @@
 //! «внутри многострочного комментария / строки». Этого достаточно для
 //! редактора: подсветка не обязана быть компилятором.
 
+use crate::names::is_ident_char;
+
 /// Ключевые слова Rust.
 pub const RUST_KEYWORDS: &[&str] = &[
     "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let",
@@ -72,10 +74,6 @@ pub enum State {
 
 fn is_ident_start(c: char) -> bool {
     c.is_alphabetic() || c == '_'
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
 }
 
 /// Подсветить строку. `state` — состояние в начале строки, после вызова —

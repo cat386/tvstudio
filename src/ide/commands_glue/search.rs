@@ -1,6 +1,7 @@
 //! Поиск текста по файлам проекта.
 
 use super::imports::*;
+use crate::fileio::FileWalk;
 use crate::textsearch::{self, SearchOptions};
 use tvision::View;
 
@@ -18,7 +19,7 @@ impl Ide {
     /// в их текущем (возможно, несохранённом) тексте.
     fn search_project(&self, app: &Program, dir: &Path, o: &SearchOptions) -> Vec<FileHits> {
         let mut files = Vec::new();
-        collect_files(dir, &mut files, 0);
+        collect_files(dir, &mut files);
         let mut out = Vec::new();
         for f in files {
             let name = f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -157,23 +158,16 @@ impl Ide {
     }
 }
 
-pub(in crate::ide) fn collect_files(dir: &Path, out: &mut Vec<PathBuf>, depth: usize) {
-    if depth > 8 {
-        return;
+/// Текстовые файлы проекта для поиска и перехода: без `target` и скрытых
+/// каталогов, не глубже 8 уровней.
+pub(in crate::ide) fn collect_files(dir: &Path, out: &mut Vec<PathBuf>) {
+    FileWalk {
+        skip_dirs: &["target"],
+        skip_hidden_dirs: true,
+        max_depth: 8,
+        ..FileWalk::new(&["rs", "toml", FORM_EXT, "md", "txt", "yaml", "yml", "json"])
     }
-    let Ok(rd) = std::fs::read_dir(dir) else { return };
-    let mut v: Vec<PathBuf> = rd.flatten().map(|e| e.path()).collect();
-    v.sort();
-    for p in v {
-        let name = p.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
-        if p.is_dir() {
-            if name != "target" && !name.starts_with('.') {
-                collect_files(&p, out, depth + 1);
-            }
-        } else if ["rs", "toml", FORM_EXT, "md", "txt", "yaml", "yml", "json"].iter().any(|e| p.extension().map(|x| x == *e).unwrap_or(false)) {
-            out.push(p);
-        }
-    }
+    .collect(dir, out);
 }
 
 impl Ide {
@@ -182,7 +176,7 @@ impl Ide {
     pub(in crate::ide::commands_glue) fn goto_file(&mut self, app: &mut Program) {
         let Some(dir) = self.base_dir() else { return };
         let mut files = Vec::new();
-        collect_files(&dir, &mut files, 0);
+        collect_files(&dir, &mut files);
         // Формы открываются в дизайнере — из дерева проекта.
         files.retain(|f| f.extension().is_none_or(|x| x != FORM_EXT));
         let items: Vec<dialogs::PickItem> = files

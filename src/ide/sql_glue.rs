@@ -18,15 +18,6 @@ fn project_databases(p: &crate::model::Project) -> Vec<PathBuf> {
     out
 }
 
-/// Один и тот же файл (с учётом `..` и регистра в Windows).
-#[cfg(feature = "sqlite")]
-fn same_file(a: &Path, b: &Path) -> bool {
-    match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
-        (Ok(x), Ok(y)) => x == y,
-        _ => a == b,
-    }
-}
-
 impl Ide {
     /// Проект → SQL-консоль…: база из таблиц проекта или любая через диалог
     /// открытия. Окно этой базы уже открыто — наверх.

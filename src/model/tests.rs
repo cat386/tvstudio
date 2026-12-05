@@ -1,4 +1,5 @@
 use super::*;
+use tvision::{Key, KeyEvent, Mods};
 
 #[test]
 fn keys() {

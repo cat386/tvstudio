@@ -11,9 +11,12 @@
 
 use std::path::{Path, PathBuf};
 
-use tvision::{Key, KeyEvent, Mods, Rect};
+use tvision::Rect;
 
 use crate::json::Json;
+
+pub use crate::keys::{key_expr, parse_key};
+pub use crate::names::{camel, is_crate_name, is_ident, is_keyword, rust_str};
 
 mod data;
 pub use data::{control_fits, DataEditor, DataField, DataKind, DataTable};
@@ -1812,122 +1815,6 @@ pub fn about_form(title: &str) -> Form {
     b.default = true;
     f.controls.push(b);
     f
-}
-
-// ======================================================================
-// Клавиши
-// ======================================================================
-
-/// Разбор сочетания клавиш: `F2`, `Alt+X`, `Ctrl+N`, `Shift+F6`,
-/// `Ctrl+Ins`, `Shift+Del`. Разделитель — `+` или `-`.
-pub fn parse_key(s: &str) -> Option<KeyEvent> {
-    let s = s.trim();
-    if s.is_empty() {
-        return None;
-    }
-    let parts: Vec<&str> = s.split(['+', '-']).filter(|p| !p.is_empty()).collect();
-    let (last, mods_part) = parts.split_last()?;
-    let mut mods = Mods::NONE;
-    for m in mods_part {
-        match m.to_lowercase().as_str() {
-            "ctrl" | "ctl" | "control" => mods.ctrl = true,
-            "alt" => mods.alt = true,
-            "shift" => mods.shift = true,
-            _ => return None,
-        }
-    }
-    let l = last.to_lowercase();
-    let key = match l.as_str() {
-        "enter" => Key::Enter,
-        "esc" | "escape" => Key::Esc,
-        "tab" => Key::Tab,
-        "backspace" | "bksp" => Key::Backspace,
-        "up" => Key::Up,
-        "down" => Key::Down,
-        "left" => Key::Left,
-        "right" => Key::Right,
-        "home" => Key::Home,
-        "end" => Key::End,
-        "pgup" | "pageup" => Key::PgUp,
-        "pgdn" | "pagedown" => Key::PgDn,
-        "ins" | "insert" => Key::Ins,
-        "del" | "delete" => Key::Del,
-        "space" => Key::Char(' '),
-        _ if l.len() >= 2 && l.starts_with('f') && l[1..].chars().all(|c| c.is_ascii_digit()) => {
-            let n: u8 = l[1..].parse().ok()?;
-            if !(1..=12).contains(&n) {
-                return None;
-            }
-            Key::F(n)
-        }
-        _ if last.chars().count() == 1 => Key::Char(last.chars().next()?.to_ascii_uppercase()),
-        _ => return None,
-    };
-    Some(KeyEvent::new(key, mods))
-}
-
-/// Выражение Rust, создающее сочетание клавиш.
-pub fn key_expr(k: &KeyEvent) -> String {
-    let key = match k.key {
-        Key::Char(c) => format!("Key::Char({:?})", c),
-        Key::F(n) => format!("Key::F({})", n),
-        other => format!("Key::{:?}", other),
-    };
-    let m = k.mods;
-    let mods = match (m.shift, m.ctrl, m.alt) {
-        (false, false, false) => "Mods::NONE".to_string(),
-        (true, false, false) => "Mods::SHIFT".to_string(),
-        (false, true, false) => "Mods::CTRL".to_string(),
-        (false, false, true) => "Mods::ALT".to_string(),
-        (true, true, false) => "Mods::CTRL_SHIFT".to_string(),
-        (s, c, a) => format!("Mods {{ shift: {}, ctrl: {}, alt: {} }}", s, c, a),
-    };
-    format!("KeyEvent::new({}, {})", key, mods)
-}
-
-// ======================================================================
-// Имена
-// ======================================================================
-
-/// Годится ли строка как идентификатор Rust (латиница, цифры, `_`).
-pub fn is_ident(s: &str) -> bool {
-    let mut ch = s.chars();
-    match ch.next() {
-        Some(c) if c.is_ascii_alphabetic() || c == '_' => {}
-        _ => return false,
-    }
-    ch.all(|c| c.is_ascii_alphanumeric() || c == '_') && !is_keyword(s)
-}
-
-/// Годится ли строка как имя пакета Cargo.
-pub fn is_crate_name(s: &str) -> bool {
-    !s.is_empty()
-        && s.chars().next().map(|c| c.is_ascii_alphabetic()).unwrap_or(false)
-        && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
-}
-
-/// Ключевые слова Rust (их нельзя брать именами).
-pub fn is_keyword(s: &str) -> bool {
-    crate::highlight::RUST_KEYWORDS.contains(&s)
-}
-
-/// `about_dialog` → `AboutDialog`.
-pub fn camel(s: &str) -> String {
-    s.split('_')
-        .filter(|p| !p.is_empty())
-        .map(|p| {
-            let mut c = p.chars();
-            match c.next() {
-                Some(f) => f.to_ascii_uppercase().to_string() + c.as_str(),
-                None => String::new(),
-            }
-        })
-        .collect()
-}
-
-/// Строка → литерал Rust в кавычках.
-pub fn rust_str(s: &str) -> String {
-    format!("{:?}", s)
 }
 
 #[cfg(test)]

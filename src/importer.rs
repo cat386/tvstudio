@@ -20,7 +20,9 @@ use std::path::{Path, PathBuf};
 
 use tvision::{Key, KeyEvent, Mods};
 
-use crate::model::{parse_key, Action, AppModel, CommandDef, Dependency, MenuNode, Project, StatusEntry, BUILTIN_COMMANDS};
+pub use crate::keys::key_name;
+use crate::keys::key_text;
+use crate::model::{Action, AppModel, CommandDef, Dependency, MenuNode, Project, StatusEntry, BUILTIN_COMMANDS};
 
 // ======================================================================
 // Лексер
@@ -466,46 +468,6 @@ impl<'a> Parser<'a> {
         let _ = used;
         Some((Arg::Menu(m, vars), i))
     }
-}
-
-/// Текст клавиши для модели: подпись из программы, если она означает ту
-/// же клавишу (сохраняем «Alt-X» как было), иначе — каноническая запись.
-fn key_text(k: &KeyEvent, param: &str) -> String {
-    if let Some(p) = parse_key(param) {
-        if p == *k || (matches!((p.key, k.key), (Key::Char(a), Key::Char(b)) if a.eq_ignore_ascii_case(&b)) && p.mods == k.mods) {
-            return param.trim().to_string();
-        }
-    }
-    key_name(k)
-}
-
-/// Каноническое имя клавиши, понятное `parse_key`.
-pub fn key_name(k: &KeyEvent) -> String {
-    let mut s = String::new();
-    let mut shift = k.mods.shift;
-    if k.mods.ctrl {
-        s.push_str("Ctrl+");
-    }
-    if k.mods.alt {
-        s.push_str("Alt+");
-    }
-    let name = match k.key {
-        Key::Char(' ') => "Space".to_string(),
-        Key::Char(c) => c.to_uppercase().to_string(),
-        Key::F(n) => format!("F{}", n),
-        Key::BackTab => {
-            shift = true;
-            "Tab".into()
-        }
-        Key::PgUp => "PgUp".into(),
-        Key::PgDn => "PgDn".into(),
-        other => format!("{:?}", other),
-    };
-    if shift {
-        s.push_str("Shift+");
-    }
-    s.push_str(&name);
-    s
 }
 
 fn key_by_name(n: &str) -> Option<Key> {

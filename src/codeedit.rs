@@ -108,10 +108,7 @@ pub const AUTO_COMPLETE: &str = "auto";
 /// Наибольшая высота списка дополнения.
 pub const COMPLETION_ROWS: usize = 8;
 
-/// Буква идентификатора Rust.
-pub fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
+pub use crate::names::is_ident_char;
 
 /// Совпадает ли `pat` с `text` как подпоследовательность (без учёта регистра).
 fn subsequence(pat: &str, text: &str) -> bool {

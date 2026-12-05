@@ -23,3 +23,25 @@ fn replaces_existing_and_preserves_target_on_failure() {
     assert_eq!(fs::read_dir(&dir).unwrap().count(), 2, "временный файл удалён после ошибки");
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn file_walk_filters_and_limits() {
+    let dir = std::env::temp_dir().join(format!("tvs-walk-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    for f in ["a.rs", "b.txt", ".h.rs", "forms/f.rs", "target/t.rs", ".git/g.rs", "x/y/z.rs"] {
+        let p = dir.join(f);
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(&p, "").unwrap();
+    }
+    let names = |w: &FileWalk| {
+        let mut v = Vec::new();
+        w.collect(&dir, &mut v);
+        v.iter().map(|p| p.strip_prefix(&dir).unwrap().to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/")).collect::<Vec<_>>()
+    };
+    let rs = FileWalk::new(&["rs"]);
+    assert_eq!(names(&rs), [".git/g.rs", ".h.rs", "a.rs", "forms/f.rs", "target/t.rs", "x/y/z.rs"]);
+    assert_eq!(names(&FileWalk { skip_dirs: &["forms", "target"], skip_hidden_dirs: true, ..rs }), [".h.rs", "a.rs", "x/y/z.rs"]);
+    assert_eq!(names(&FileWalk { skip_hidden_dirs: true, skip_hidden_files: true, max_depth: 1, ..rs }), ["a.rs", "forms/f.rs", "target/t.rs"]);
+    assert_eq!(names(&FileWalk { max_files: 2, ..rs }).len(), 2);
+    let _ = fs::remove_dir_all(&dir);
+}

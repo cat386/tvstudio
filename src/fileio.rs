@@ -1,5 +1,9 @@
-//! Сохранение через временный файл в том же каталоге: исходный файл
-//! заменяется только после успешной записи и синхронизации нового.
+//! Работа с файлами.
+//!
+//! * [`write_atomic`] — сохранение через временный файл в том же каталоге:
+//!   исходный файл заменяется только после успешной записи и синхронизации
+//!   нового;
+//! * [`FileWalk`] — сбор файлов каталога с нужными расширениями.
 
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
@@ -41,6 +45,69 @@ pub(crate) fn write_atomic(path: &Path, text: &str) -> io::Result<()> {
     file.sync_all()?;
     drop(file);
     fs::rename(&temp.0, target)
+}
+
+/// Обход каталога: какие файлы собирать и что пропускать.
+pub(crate) struct FileWalk<'a> {
+    /// Расширения нужных файлов.
+    pub exts: &'a [&'a str],
+    /// Имена каталогов, в которые не заходить.
+    pub skip_dirs: &'a [&'a str],
+    /// Не заходить в скрытые каталоги (имя начинается с точки).
+    pub skip_hidden_dirs: bool,
+    /// Пропускать скрытые файлы.
+    pub skip_hidden_files: bool,
+    /// Обходить по алфавиту (иначе — в порядке файловой системы).
+    pub sorted: bool,
+    /// Глубина вложенности: 0 — только сам каталог.
+    pub max_depth: usize,
+    /// Сколько файлов может быть в списке (вместе с уже собранными).
+    pub max_files: usize,
+}
+
+impl<'a> FileWalk<'a> {
+    /// Все файлы с расширениями `exts`, по алфавиту, без ограничений.
+    pub(crate) const fn new(exts: &'a [&'a str]) -> Self {
+        FileWalk {
+            exts,
+            skip_dirs: &[],
+            skip_hidden_dirs: false,
+            skip_hidden_files: false,
+            sorted: true,
+            max_depth: usize::MAX,
+            max_files: usize::MAX,
+        }
+    }
+
+    /// Добавить в `out` файлы каталога `dir` и его подкаталогов.
+    pub(crate) fn collect(&self, dir: &Path, out: &mut Vec<PathBuf>) {
+        self.walk(dir, out, 0);
+    }
+
+    fn walk(&self, dir: &Path, out: &mut Vec<PathBuf>, depth: usize) {
+        if depth > self.max_depth {
+            return;
+        }
+        let Ok(rd) = fs::read_dir(dir) else { return };
+        let mut v: Vec<PathBuf> = rd.flatten().map(|e| e.path()).collect();
+        if self.sorted {
+            v.sort();
+        }
+        for p in v {
+            if out.len() >= self.max_files {
+                return;
+            }
+            let name = p.file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+            let hidden = name.starts_with('.');
+            if p.is_dir() {
+                if !(self.skip_hidden_dirs && hidden) && !self.skip_dirs.contains(&name.as_str()) {
+                    self.walk(&p, out, depth + 1);
+                }
+            } else if !(self.skip_hidden_files && hidden) && p.extension().is_some_and(|x| self.exts.iter().any(|e| x == *e)) {
+                out.push(p);
+            }
+        }
+    }
 }
 
 #[cfg(test)]

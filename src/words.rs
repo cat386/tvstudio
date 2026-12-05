@@ -17,6 +17,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use crate::fileio::FileWalk;
 use crate::lsp::CompletionItem;
 use crate::model::cargo_layout;
 
@@ -70,25 +71,15 @@ fn crates(cargo_toml: &Path, out: &mut BTreeMap<String, i64>) {
     }
 }
 
-/// Файлы `.rs` в каталоге (рекурсивно, без `target` и скрытых).
-fn rs_files(dir: &Path, out: &mut Vec<PathBuf>) {
-    let Ok(rd) = std::fs::read_dir(dir) else { return };
-    for e in rd.flatten() {
-        if out.len() >= MAX_FILES {
-            return;
-        }
-        let p = e.path();
-        let name = e.file_name().to_string_lossy().to_string();
-        if name.starts_with('.') || name == "target" {
-            continue;
-        }
-        if p.is_dir() {
-            rs_files(&p, out);
-        } else if p.extension().map(|x| x == "rs").unwrap_or(false) {
-            out.push(p);
-        }
-    }
-}
+/// Файлы `.rs` проекта: без `target` и скрытых, не больше [`MAX_FILES`].
+const RS_FILES: FileWalk = FileWalk {
+    skip_dirs: &["target"],
+    skip_hidden_dirs: true,
+    skip_hidden_files: true,
+    sorted: false,
+    max_files: MAX_FILES,
+    ..FileWalk::new(&["rs"])
+};
 
 /// Словарь проекта: крейты, модули и имена из его файлов `.rs`.
 pub fn project_words(dir: &Path) -> BTreeMap<String, i64> {
@@ -102,7 +93,7 @@ pub fn project_words(dir: &Path) -> BTreeMap<String, i64> {
     for r in &roots {
         crates(&r.join("Cargo.toml"), &mut out);
         for sub in ["src", "tests", "examples", "benches"] {
-            rs_files(&r.join(sub), &mut files);
+            RS_FILES.collect(&r.join(sub), &mut files);
         }
         if r.join("build.rs").is_file() {
             files.push(r.join("build.rs"));

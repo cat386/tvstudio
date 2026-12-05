@@ -1,4 +1,5 @@
 use super::*;
+use crate::keys::parse_key;
 
 const SAMPLE: &str = r#"//! Пример.
 
