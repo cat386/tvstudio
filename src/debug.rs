@@ -122,13 +122,6 @@ pub fn binary_path(workspace: &Path, opts: &BuildOptions, file: Option<&Path>) -
     None
 }
 
-/// Аргументы для `cargo run` (без слова `run`): профиль, пакет, features…
-pub fn cargo_run_prefix(opts: &BuildOptions) -> Vec<String> {
-    let mut v = opts.cargo_args();
-    v.push("-q".into());
-    v
-}
-
 /// Синтаксис команд отладчика: gdb (`-ex`) или lldb (`-o`); обёртки
 /// rust-gdb и rust-lldb принимают те же аргументы, что и сам отладчик.
 fn gdb_like(program: &str) -> bool {

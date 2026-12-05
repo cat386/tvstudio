@@ -98,28 +98,6 @@ impl Kind {
         }
     }
 
-    /// Тип tvision-rs, который соответствует элементу.
-    pub fn rust_type(self) -> &'static str {
-        match self {
-            Kind::StaticText => "StaticText",
-            Kind::Label => "Label",
-            Kind::Button => "Button",
-            Kind::InputLine => "InputLine",
-            Kind::CheckBoxes => "CheckBoxes",
-            Kind::RadioButtons => "RadioButtons",
-            Kind::ListBox => "ListBox",
-            Kind::Memo => "Memo",
-            Kind::ComboBox => "InputLine + Combo",
-            Kind::ScrollBar => "ScrollBar",
-            Kind::ProgressBar => "ProgressBar",
-            Kind::Table => "Table",
-            Kind::TreeView => "TreeView",
-            Kind::Line => "Line",
-            Kind::Slider => "Slider",
-            Kind::DatePicker => "DatePicker",
-        }
-    }
-
     /// Начало имени нового элемента.
     pub fn prefix(self) -> &'static str {
         match self {

@@ -15,11 +15,13 @@
 //! | [`inspector`] | инспектор свойств |
 //! | [`toolwins`] | палитра, дерево проекта, сообщения |
 //! | [`appdesign`] | редакторы меню, строки состояния, команд |
-//! | [`codeedit`], [`highlight`] | редактор кода и подсветка |
+//! | [`codeedit`], [`highlight`], [`hover`] | редактор кода, подсветка, всплывающие подсказки |
+//! | [`lsp`], [`words`] | клиент LSP (rust-analyzer, crates-lsp), слова проекта для дополнения |
 //! | [`runner`] | запуск cargo в фоне |
 //! | [`debug`] | отладка lldb/gdb после сборки |
 //! | [`dialogs`] | прочие диалоги и настройки среды |
 //! | [`yaml`], [`toml`], [`json`] | формат файлов проекта и форм (YAML; старые — TOML и JSON); TOML — ещё и Cargo.toml |
+//! | [`names`], [`keys`] | имена Rust и сочетания клавиш (общие для модели, импорта и генерации) |
 //! | [`formextract`] | извлечение форм из диалогов в коде |
 //! | [`importer`] | импорт готовой программы на tvision-rs |
 //! | [`ide`] | среда: меню, [`ide::Ide`], glue-модули (проект, формы, git, сборка, LSP…) |
@@ -39,6 +41,7 @@ pub mod formextract;
 pub mod git;
 mod git_ui;
 pub mod highlight;
+pub mod hover;
 pub mod ide;
 pub mod importer;
 pub mod inspector;
@@ -62,5 +65,3 @@ pub mod toolwins;
 pub mod ui_commands;
 pub mod words;
 pub mod yaml;
-
-pub mod hover;

@@ -150,11 +150,6 @@ impl Prop {
         }
     }
 
-    /// Многострочное ли свойство (в диалоге свойств — поле `Memo`).
-    pub fn multiline(self) -> bool {
-        matches!(self, Prop::Text | Prop::Items)
-    }
-
     /// Логическое ли свойство.
     pub fn is_bool(self) -> bool {
         matches!(
