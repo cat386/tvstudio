@@ -442,6 +442,10 @@ cargo run --bin tvs-import -- --examples ../tvision-rs examples
 | `git` | вызов Git, merge/rebase, блоки patch (`git/hunks`) |
 | `fileio` | запись через временный файл, обход каталогов (`FileWalk`) |
 
+Подробно по каждому файлу — назначение, типы и функции, команды glue-модулей —
+[справочник по исходникам](docs/sources.md). Он собирается из комментариев в коде:
+`python docs/tools/sources.py` (после правок), `--check` — не устарел ли.
+
 Файлы проекта (`.tvsp`) и форм (`.tvf`) — YAML: меню, строка состояния и
 команды — списки `app.menu`, `app.status`, `app.commands`, элементы формы —
 список `controls`; удобно читать, править руками и хранить в git. Чтение и
