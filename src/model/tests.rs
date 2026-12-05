@@ -1,4 +1,6 @@
+use super::cargo::wildcard;
 use super::*;
+use crate::json::Json;
 use tvision::{Key, KeyEvent, Mods};
 
 #[test]
