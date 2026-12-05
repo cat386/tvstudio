@@ -1,0 +1,231 @@
+меню: в модели; строка состояния: в модели; команд в модели: 6
+
+Report {
+    menu: true,
+    status: true,
+    commands: [
+        "CM_DIALOG",
+        "CM_LIST",
+        "CM_ABOUT",
+        "CM_ASK_NAME",
+        "CM_OUTLINE",
+        "CM_COLORS",
+    ],
+    notes: [],
+    files: [],
+    had_menu: true,
+    had_status: true,
+}
+
+AppModel {
+    title: "demo",
+    menu: [
+        Sub {
+            title: "~Ф~айл",
+            key: "",
+            help: 0,
+            children: [
+                Item {
+                    title: "~Н~овое окно",
+                    command: "cm::NEW",
+                    key: "F2",
+                    help: 0,
+                },
+                Item {
+                    title: "~С~писок",
+                    command: "CM_LIST",
+                    key: "F3",
+                    help: 0,
+                },
+                Separator,
+                Item {
+                    title: "~В~ыход",
+                    command: "cm::QUIT",
+                    key: "Alt-X",
+                    help: 0,
+                },
+            ],
+        },
+        Sub {
+            title: "~Д~иалоги",
+            key: "",
+            help: 0,
+            children: [
+                Item {
+                    title: "~Н~астройки...",
+                    command: "CM_DIALOG",
+                    key: "Alt-D",
+                    help: 0,
+                },
+                Item {
+                    title: "~В~вод строки...",
+                    command: "CM_ASK_NAME",
+                    key: "",
+                    help: 0,
+                },
+                Item {
+                    title: "~Ц~вета...",
+                    command: "CM_COLORS",
+                    key: "",
+                    help: 0,
+                },
+                Sub {
+                    title: "~Е~щё",
+                    key: "",
+                    help: 0,
+                    children: [
+                        Item {
+                            title: "~О~ программе...",
+                            command: "CM_ABOUT",
+                            key: "",
+                            help: 0,
+                        },
+                    ],
+                },
+            ],
+        },
+        Sub {
+            title: "~О~кна",
+            key: "",
+            help: 0,
+            children: [
+                Item {
+                    title: "~Д~ерево каталогов",
+                    command: "CM_OUTLINE",
+                    key: "",
+                    help: 0,
+                },
+                Separator,
+                Item {
+                    title: "~М~озаика",
+                    command: "cm::TILE",
+                    key: "",
+                    help: 0,
+                },
+                Item {
+                    title: "~К~аскад",
+                    command: "cm::CASCADE",
+                    key: "",
+                    help: 0,
+                },
+                Separator,
+                Item {
+                    title: "~Р~азмер/перемещение",
+                    command: "cm::RESIZE",
+                    key: "Ctrl-F5",
+                    help: 0,
+                },
+                Item {
+                    title: "Р~а~спахнуть",
+                    command: "cm::ZOOM",
+                    key: "F5",
+                    help: 0,
+                },
+                Item {
+                    title: "~С~ледующее",
+                    command: "cm::NEXT",
+                    key: "F6",
+                    help: 0,
+                },
+                Item {
+                    title: "~З~акрыть",
+                    command: "cm::CLOSE",
+                    key: "Alt-F3",
+                    help: 0,
+                },
+            ],
+        },
+    ],
+    status: [
+        StatusEntry {
+            text: "~F1~ Справка",
+            key: "F1",
+            command: "cm::HELP",
+        },
+        StatusEntry {
+            text: "~Alt-X~ Выход",
+            key: "Alt+X",
+            command: "cm::QUIT",
+        },
+        StatusEntry {
+            text: "~F2~ Окно",
+            key: "F2",
+            command: "cm::NEW",
+        },
+        StatusEntry {
+            text: "~F3~ Список",
+            key: "F3",
+            command: "CM_LIST",
+        },
+        StatusEntry {
+            text: "~Alt-D~ Диалог",
+            key: "Alt+D",
+            command: "CM_DIALOG",
+        },
+        StatusEntry {
+            text: "~F10~ Меню",
+            key: "F10",
+            command: "cm::MENU",
+        },
+        StatusEntry {
+            text: "",
+            key: "Alt+F3",
+            command: "cm::CLOSE",
+        },
+        StatusEntry {
+            text: "",
+            key: "F5",
+            command: "cm::ZOOM",
+        },
+        StatusEntry {
+            text: "",
+            key: "F6",
+            command: "cm::NEXT",
+        },
+        StatusEntry {
+            text: "",
+            key: "Ctrl+F5",
+            command: "cm::RESIZE",
+        },
+    ],
+    commands: [
+        CommandDef {
+            name: "CM_DIALOG",
+            value: 100,
+            action: None,
+            comment: "",
+        },
+        CommandDef {
+            name: "CM_LIST",
+            value: 101,
+            action: None,
+            comment: "",
+        },
+        CommandDef {
+            name: "CM_ABOUT",
+            value: 102,
+            action: None,
+            comment: "",
+        },
+        CommandDef {
+            name: "CM_ASK_NAME",
+            value: 103,
+            action: None,
+            comment: "",
+        },
+        CommandDef {
+            name: "CM_OUTLINE",
+            value: 104,
+            action: None,
+            comment: "",
+        },
+        CommandDef {
+            name: "CM_COLORS",
+            value: 105,
+            action: None,
+            comment: "",
+        },
+    ],
+    russian: false,
+    startup_form: "",
+}

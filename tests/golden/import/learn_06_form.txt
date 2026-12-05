@@ -1,0 +1,40 @@
+меню: нет; строка состояния: в модели; команд в модели: 1
+
+Report {
+    menu: false,
+    status: true,
+    commands: [
+        "CM_FORM",
+    ],
+    notes: [],
+    files: [],
+    had_menu: false,
+    had_status: true,
+}
+
+AppModel {
+    title: "learn_06_form",
+    menu: [],
+    status: [
+        StatusEntry {
+            text: "~F2~ Анкета",
+            key: "F2",
+            command: "CM_FORM",
+        },
+        StatusEntry {
+            text: "~Alt-X~ Выход",
+            key: "Alt+X",
+            command: "cm::QUIT",
+        },
+    ],
+    commands: [
+        CommandDef {
+            name: "CM_FORM",
+            value: 100,
+            action: None,
+            comment: "",
+        },
+    ],
+    russian: true,
+    startup_form: "",
+}

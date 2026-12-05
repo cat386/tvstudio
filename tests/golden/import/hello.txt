@@ -1,0 +1,61 @@
+меню: в модели; строка состояния: в модели; команд в модели: 1
+
+Report {
+    menu: true,
+    status: true,
+    commands: [
+        "GREET_THEM_CMD",
+    ],
+    notes: [],
+    files: [],
+    had_menu: true,
+    had_status: true,
+}
+
+AppModel {
+    title: "hello",
+    menu: [
+        Sub {
+            title: "~H~ello",
+            key: "",
+            help: 0,
+            children: [
+                Item {
+                    title: "~G~reeting...",
+                    command: "GREET_THEM_CMD",
+                    key: "Alt-G",
+                    help: 0,
+                },
+                Separator,
+                Item {
+                    title: "E~x~it",
+                    command: "cm::QUIT",
+                    key: "Alt-X",
+                    help: 0,
+                },
+            ],
+        },
+    ],
+    status: [
+        StatusEntry {
+            text: "~Alt-X~ Exit",
+            key: "Alt+X",
+            command: "cm::QUIT",
+        },
+        StatusEntry {
+            text: "",
+            key: "F10",
+            command: "cm::MENU",
+        },
+    ],
+    commands: [
+        CommandDef {
+            name: "GREET_THEM_CMD",
+            value: 100,
+            action: None,
+            comment: "Своя команда приложения (`GreetThemCmd`).",
+        },
+    ],
+    russian: false,
+    startup_form: "",
+}
