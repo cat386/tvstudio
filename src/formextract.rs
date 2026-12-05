@@ -18,8 +18,8 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::fileio::FileWalk;
-use crate::importer::{lex, Tk, Tok};
 use crate::model::{is_ident, Control, Form, FormClass, Kind, Pal, BUILTIN_COMMANDS};
+use crate::rustlex::{lex, Tk, Tok};
 
 /// Начало замечания о нераспознанном элементе.
 const UNRECOGNIZED: &str = "не распознан (свой виджет или вычисляемые координаты): ";

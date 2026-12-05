@@ -52,6 +52,7 @@ pub mod names;
 pub mod props;
 pub mod runner;
 pub mod rustfmt;
+mod rustlex;
 pub mod sqlconsole;
 mod start_page;
 pub mod testpick;
