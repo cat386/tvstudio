@@ -417,7 +417,8 @@ cargo run --bin tvs-import -- --examples ../tvision-rs examples
 
 | Модуль | |
 |--------|---|
-| `model` | формы, элементы, меню, команды, проект, клавиши |
+| `model` | модель: `control` (элементы формы), `form`, `app` (меню, строка состояния, команды), `data` (таблицы), `project` (файл `.tvsp`), `build_options`, `cargo` (сведения из `Cargo.toml`) |
+| `names`, `keys` | имена Rust (`is_ident`, `camel`…) и сочетания клавиш (`parse_key`, `key_expr`) |
 | `props` | свойства для инспектора и диалога свойств |
 | `builder` | живой диалог tvision-rs по модели (для дизайнера и проверки формы) |
 | `codegen` | генерация кода |
@@ -428,15 +429,18 @@ cargo run --bin tvs-import -- --examples ../tvision-rs examples
 | `datadesign` | «Проект → Данные»: таблицы, поля, форма правки |
 | `datarun` | записи таблиц в студии: схема `tvision::mvc`, окно записей |
 | `sqlconsole` | SQL-консоль: разбор и вид запросов, выполнение в транзакции, окно (слой баз данных `tvision::sql`) |
-| `codeedit`, `highlight` | редактор кода и подсветка |
+| `codeedit` | редактор кода: `editor`, `completion` (список дополнения), `view` (отрисовка и клавиши), `gutter`, `window` |
+| `highlight`, `hover` | подсветка синтаксиса; всплывающие подсказки LSP (`hover/markdown` — разметка) |
 | `runner` | cargo в фоновом потоке |
-| `importer` | импорт программ на tvision-rs (лексер Rust, разбор цепочек `Menu::new()`) |
-| `formextract` | диалоги из кода → формы (интерпретатор подмножества Rust) |
-| `lsp` | клиент Language Server Protocol (rust-analyzer, crates-lsp) |
+| `rustlex` | лексер Rust для импорта и извлечения форм |
+| `importer` | импорт программ на tvision-rs: `parse` (цепочки `Menu::new()`, `kb::…`), `convert` (меню и команды → модель), `program` (новый проект) |
+| `formextract` | диалоги из кода → формы: интерпретатор подмножества Rust (`expr`, `value`, `run`, `widgets`, `dialog`, `consts`), `project` — формы в проект |
+| `lsp` | клиент Language Server Protocol (rust-analyzer, crates-lsp): `uri`, `types`, `parse` (разбор ответов), `client` |
 | `words` | словарь проекта для подсказок без сервера LSP |
 | `ide` | `Ide`, `AppHandler`; `state`, `handler`, `paths`, `menu`; glue-каталоги — `commands`, `git`, `lsp`, `project`, `build`, плюс `forms`, `windows`, … |
 | `debug` | отладка после сборки (rust-lldb / gdb) |
 | `git` | вызов Git, merge/rebase, блоки patch (`git/hunks`) |
+| `fileio` | запись через временный файл, обход каталогов (`FileWalk`) |
 
 Файлы проекта (`.tvsp`) и форм (`.tvf`) — YAML: меню, строка состояния и
 команды — списки `app.menu`, `app.status`, `app.commands`, элементы формы —
@@ -474,6 +478,11 @@ cargo test --locked --test data_gen -- --ignored         # таблицы дан
 элементов, отмена, инспектор, диалог свойств, редактор меню, новая форма,
 F12, а также настоящий `cargo check` с ошибкой, переходом F8 к строке и
 пометкой в полосе номеров.
+
+`tests/codegen_golden.rs` сверяет байт в байт с эталонами в `tests/golden/`
+код, который генератор пишет для `examples/data_json` и `examples/data_sqlite`,
+а также вывод импорта программ и извлечения форм. Если изменение вывода
+задумано, эталоны пересоздаются: `UPDATE_GOLDEN=1 cargo test --test codegen_golden`.
 
 `tests/lsp.rs` проверяет LSP с учебным сервером `tvs-fake-lsp` (тот же
 протокол, что у rust-analyzer): диагностику при наборе, список
