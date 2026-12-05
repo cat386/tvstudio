@@ -1,15 +1,15 @@
 //! Снимки экрана для руководства пользователя (`docs/guide.md`).
 //!
 //! Среда работает на «невидимом» терминале, как в остальных тестах, а
-//! экраны — с символами и цветами каждой клетки — пишутся в
-//! `docs/screens/*.screen`. Скрипт `docs/tools/screens.py` делает из них
-//! SVG, `docs/tools/build_pdf.py` собирает PDF руководства.
+//! экран (`Program::screen()`: символы и цвета каждой клетки) пишется в
+//! `docs/screens/*.svg` через `ScreenBuffer::to_svg` — в цвете, с
+//! векторными рамками. `docs/tools/build_pdf.py` запускает эти тесты и
+//! собирает PDF руководства.
 //!
 //! Запуск (долгий: собирает и тестирует маленькие проекты cargo):
 //!
 //! ```text
 //! cargo test --test screenshots -- --ignored
-//! python docs/tools/screens.py
 //! ```
 
 use std::cell::{Cell, RefCell};
@@ -171,17 +171,10 @@ fn out_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("docs").join("screens")
 }
 
-/// Экран в текстовом виде: размер, затем по строке на ряд клеток —
-/// `атрибут:код символа` через пробел (атрибуты — как в tvision-rs).
+/// Экран — в `docs/screens/имя.svg`.
 fn save(name: &str, s: &ScreenBuffer) {
-    let mut out = format!("{} {}\n", s.width, s.height);
-    for y in 0..s.height {
-        let row: Vec<String> = (0..s.width).map(|x| s.get(x, y)).map(|c| format!("{:x}:{:x}", c.attr, c.ch as u32)).collect();
-        out.push_str(&row.join(" "));
-        out.push('\n');
-    }
     std::fs::create_dir_all(out_dir()).unwrap();
-    std::fs::write(out_dir().join(format!("{name}.screen")), out).unwrap();
+    std::fs::write(out_dir().join(format!("{name}.svg")), s.to_svg()).unwrap();
 }
 
 fn tvision_path() -> String {
@@ -276,6 +269,10 @@ fn guide_screenshots() {
     s.modal("replace_in_files");
     s.cmd(CM_BUILD_OPTS);
     s.modal("build_options");
+    s.cmd(CM_OPTIONS);
+    s.modal("options");
+    s.cmd(CM_GIT_CLONE);
+    s.modal("git_clone");
 
     // --- Тест под курсором, точка останова, уведомление -----------------
     let base = temp("tests");
@@ -296,6 +293,16 @@ fn guide_screenshots() {
     s.key(kb::f(7));
     s.wait_jobs();
     s.shot("tests");
+
+    // --- Найти в файлах: места — в «Сообщениях» --------------------------
+    s.app.clear_toasts();
+    s.cmd(CM_FIND_FILES);
+    s.keys("double");
+    s.key(KeyEvent::new(Key::Enter, Mods::NONE));
+    s.wait_jobs();
+    s.wait(|s| s.app.screen_text().contains("›"));
+    s.app.clear_toasts();
+    s.shot("find_files");
 
     // --- Зависимости --------------------------------------------------
     std::fs::write(
@@ -323,6 +330,30 @@ fn guide_screenshots() {
     s.shot("git_panel");
     s.cmd(CM_GIT_DIFF);
     s.modal_until("git_compare", "индекс ↔ рабочая копия");
+
+    // --- Ошибка компиляции: окно «Ошибки и предупреждения» --------------
+    let base = temp("problems");
+    let p = Project::create_rust(&base, "demo").unwrap();
+    let file = p.dir.join("src").join("main.rs");
+    std::fs::write(
+        &file,
+        "fn main() {
+    let total = 2 + 3;
+    println!(\"{}\", totl);
+}
+",
+    )
+    .unwrap();
+    let mut s = Studio::new(vec![p.file().display().to_string()], config());
+    s.ide.open_file(&mut s.app, &file, None).unwrap();
+    s.cmd(CM_CHECK);
+    s.wait_jobs();
+    s.cmd(CM_SHOW_PROBLEMS);
+    s.pump();
+    s.wait(|s| s.app.screen_text().contains("totl"));
+    s.app.clear_toasts();
+    s.shot("problems");
+    drop(s);
 
     // --- LSP: символы файла и подсказка сигнатуры (учебный сервер) -------
     let base = temp("lsp");
@@ -609,7 +640,7 @@ fn fill_table(dir: &Path, t: &DataTable, rows: &[&[&str]]) {
 /// `src/main.rs` «Склада» для снимка: обработчик из шаблона студии
 /// (`ui::handle_command`, `ui::idle`). При заданной переменной SKLAD_SCREEN
 /// программа запускается на невидимом терминале 100×30, открывает «Товары»
-/// (F3) и сохраняет экран в файл (формат — как у `save`).
+/// (F3) и сохраняет экран в файл SVG.
 const SKLAD_MAIN: &str = r##"mod forms;
 mod ui;
 
@@ -641,14 +672,7 @@ fn main() -> std::io::Result<()> {
             app.pump(&mut App);
         }
         app.redraw();
-        let s = app.screen();
-        let mut text = format!("{} {}\n", s.width, s.height);
-        for y in 0..s.height {
-            let row: Vec<String> = (0..s.width).map(|x| s.get(x, y)).map(|c| format!("{:x}:{:x}", c.attr, c.ch as u32)).collect();
-            text.push_str(&row.join(" "));
-            text.push('\n');
-        }
-        return std::fs::write(out, text);
+        return std::fs::write(out, app.screen().to_svg());
     }
     let mut app = Program::with_terminal(Some(ui::menu_bar()), Some(ui::status_line()))?;
     ui::startup(&mut app);
@@ -693,6 +717,13 @@ fn sklad_screenshots() {
     s.modal("sklad_commands");
     s.cmd(CM_EDIT_MENU);
     s.modal("sklad_menu");
+    s.cmd(CM_EDIT_STATUS);
+    s.modal("sklad_status");
+    s.cmd(CM_APP_OPTIONS);
+    s.modal("sklad_app_options");
+    s.cmd(CM_NEW_FORM);
+    s.keys("good_edit");
+    s.modal("sklad_new_form");
 
     // --- Шаг 3: диалог «Товар» — расстановка, свойства, порядок Tab ------
     let save_form = |p: &mut Project, f: &Form| {
@@ -738,6 +769,8 @@ fn sklad_screenshots() {
     let mut s = Studio::new(vec![file.display().to_string()], cfg());
     s.ide.open_form(&mut s.app, "goods");
     s.shot("sklad_goods");
+    s.ide.open_form(&mut s.app, "categories");
+    s.shot("sklad_categories");
     s.ide.open_form(&mut s.app, "settings");
     s.pump();
     s.cmd(CM_FORM_TEST);
@@ -799,7 +832,7 @@ fn sklad_screenshots() {
     tvstudio::codegen::generate_all(&p, &forms).unwrap();
     std::fs::write(p.dir.join("src").join("main.rs"), SKLAD_MAIN).unwrap();
     let target = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("sklad_target");
-    let shot = out_dir().join("sklad_running.screen");
+    let shot = out_dir().join("sklad_running.svg");
     let st = Command::new("cargo")
         .args(["run", "--quiet"])
         .current_dir(&p.dir)

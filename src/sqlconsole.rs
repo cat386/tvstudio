@@ -5,7 +5,7 @@
 //! ней строка состояния с числом строк или ошибкой SQLite, внизу результат
 //! таблицей (не больше [`MAX_ROWS`] строк).
 //!
-//! Работа с базой — через слой `tvision-sql` (крейт рабочего пространства
+//! Работа с базой — через слой `tvision::sql` (модуль
 //! tvision-rs): соединение `Database`, результат — модель `SqlQueryModel`
 //! прямо в `Table`. Запросы, меняющие данные или структуру базы,
 //! выполняются в транзакции: [`execute`] открывает её (`Transaction`) и
@@ -22,9 +22,9 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 #[cfg(feature = "sqlite")]
-use tvision::*;
+use tvision::sql::{Database, ResultSet, SqlError, SqlQueryModel, Transaction};
 #[cfg(feature = "sqlite")]
-use tvision_sql::{Database, ResultSet, SqlError, SqlQueryModel, Transaction};
+use tvision::*;
 
 #[cfg(feature = "sqlite")]
 use crate::cmds::*;
@@ -158,7 +158,7 @@ pub fn classify(stmt: &str) -> Kind {
 }
 
 // ======================================================================
-// Выполнение (слой баз данных tvision-sql)
+// Выполнение (слой баз данных tvision::sql)
 // ======================================================================
 
 /// Итог [`execute`].

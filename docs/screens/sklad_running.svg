@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Cascadia Mono, Consolas, 'DejaVu Sans Mono', monospace" font-size="15">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="'DejaVu Sans Mono', Consolas, 'Cascadia Mono', 'Liberation Mono', monospace" font-size="15">
+<g shape-rendering="crispEdges">
 <rect x="0" y="0" width="900" height="18" fill="#3a3a3a"/>
 <rect x="0" y="18" width="900" height="18" fill="#262626"/>
 <rect x="0" y="36" width="891" height="18" fill="#262626"/>
@@ -94,254 +95,75 @@
 <rect x="18" y="504" width="864" height="18" fill="#3a3a3a"/>
 <rect x="882" y="504" width="18" height="18" fill="#262626"/>
 <rect x="0" y="522" width="900" height="18" fill="#3a3a3a"/>
-<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="22.5">Ф</text>
-<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="31.5 40.5 49.5">айл</text>
-<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="76.5">П</text>
-<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="85.5 94.5 103.5 112.5 121.5">равка</text>
-<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="148.5">С</text>
-<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 265.5">правочникиС</text>
-<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="274.5">е</text>
-<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="283.5 292.5 301.5 310.5">рвис</text>
-<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="337.5">О</text>
-<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="346.5 355.5 364.5 391.5 400.5 409.5">кноСпр</text>
-<text y="14" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="418.5">а</text>
-<text y="14" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="427.5 436.5 445.5">вка</text>
-<text y="32" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5">╔═[</text>
-<text y="32" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="31.5">■</text>
-<text y="32" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 346.5 355.5 364.5 373.5 382.5 391.5 409.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 526.5 535.5 544.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5">]════════════════════════════════Товары—goods.json(6)═══════════════════════════════1═[</text>
-<text y="32" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="868.5">↑</text>
-<text y="32" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="877.5 886.5 895.5">]═╗</text>
-<text y="50" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 265.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 364.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 589.5 598.5 607.5 616.5 634.5 643.5 652.5 661.5 670.5 688.5">║Наименование│Артикул│Кол-во│Цена│Ед.│Подзаказ│</text>
-<text y="50" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▲</text>
-<text y="68" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="68" fill="#767676" text-anchor="middle" xml:space="preserve" x="13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5 877.5 886.5">────────────────────────────┼──────────┼────────┼──────────┼────┼──────────┼──────────────────────</text>
-<text y="68" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">■</text>
-<text y="86" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="86" fill="#262626" text-anchor="middle" xml:space="preserve" x="13.5 22.5 31.5 40.5 49.5 58.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 364.5 427.5 436.5 445.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 589.5 688.5">Чайникэлектрический│123-4567│12│2490│шт││</text>
-<text y="86" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 85.5 94.5 103.5">║Ноутбук15&quot;</text>
-<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5">210-0042</text>
-<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="436.5">3</text>
-<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="499.5 508.5 517.5 526.5 535.5">64990</text>
-<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="553.5 562.5">шт</text>
-<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="104" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="634.5">✓</text>
-<text y="104" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="104" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 94.5 103.5 112.5 130.5 139.5 148.5 157.5 166.5 175.5">║Средстводляпосуды</text>
-<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5">305-1180</text>
-<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="427.5 436.5">40</text>
-<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="517.5 526.5 535.5">189</text>
-<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="122" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="553.5">л</text>
-<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="122" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="122" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5">║Сахар</text>
-<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5">410-0007</text>
-<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="418.5 427.5 436.5">120</text>
-<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="526.5 535.5">95</text>
-<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="140" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="553.5 562.5">кг</text>
-<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="140" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="140" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5 85.5 94.5 112.5 121.5">║Тетрадь48л.</text>
-<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5">502-3301</text>
-<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="418.5 427.5 436.5">250</text>
-<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="526.5 535.5">59</text>
-<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="158" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="553.5 562.5">шт</text>
-<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="158" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="158" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5 13.5 22.5 31.5 40.5 49.5 58.5 67.5">║Телефон</text>
-<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5">211-7788</text>
-<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="436.5">7</text>
-<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="499.5 508.5 517.5 526.5 535.5">18990</text>
-<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="553.5 562.5">шт</text>
-<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="176" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="634.5">✓</text>
-<text y="176" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="176" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="194" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="194" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="194" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="212" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="212" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="212" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="230" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="230" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="230" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="248" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="248" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="248" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="266" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="266" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="266" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="284" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="284" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="284" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="302" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="302" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="302" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="320" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="320" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="320" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="338" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="338" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="338" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="356" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="356" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="356" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="374" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="374" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="374" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="392" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="392" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="392" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="410" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="410" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="410" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="428" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="428" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="428" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="446" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="446" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="446" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="464" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="464" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="464" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="482" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="482" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="482" fill="#626262" text-anchor="middle" xml:space="preserve" x="895.5">▒</text>
-<text y="500" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="4.5">║</text>
-<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="265.5">│</text>
-<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="364.5">│</text>
-<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="445.5">│</text>
-<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="544.5">│</text>
-<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="589.5">│</text>
-<text y="500" fill="#767676" text-anchor="middle" xml:space="preserve" x="688.5">│</text>
-<text y="500" fill="#949494" text-anchor="middle" xml:space="preserve" x="895.5">▼</text>
-<text y="518" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="4.5 13.5">└─</text>
-<text y="518" fill="#949494" text-anchor="middle" xml:space="preserve" x="22.5 31.5">◄■</text>
-<text y="518" fill="#626262" text-anchor="middle" xml:space="preserve" x="40.5 49.5 58.5 67.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 247.5 256.5 265.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 346.5 355.5 364.5 373.5 382.5 391.5 400.5 409.5 418.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5 553.5 562.5 571.5 580.5 589.5 598.5 607.5 616.5 625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5 697.5 706.5 715.5 724.5 733.5 742.5 751.5 760.5 769.5 778.5 787.5 796.5 805.5 814.5 823.5 832.5 841.5 850.5 859.5 868.5">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒</text>
-<text y="518" fill="#949494" text-anchor="middle" xml:space="preserve" x="877.5">►</text>
-<text y="518" fill="#afaf00" text-anchor="middle" xml:space="preserve" x="886.5 895.5">─┘</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="13.5 22.5 31.5 40.5 49.5">Alt+X</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="67.5 76.5 85.5 94.5 103.5">Выход</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="130.5 139.5">F3</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="157.5 166.5 175.5 184.5 193.5 202.5">Товары</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="229.5 238.5 247.5 256.5 265.5 274.5">Ctrl+F</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="292.5 301.5 310.5 319.5 328.5">Поиск</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="355.5 364.5 373.5">F10</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="391.5 400.5 409.5 418.5">Меню</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="445.5 454.5 463.5">Ins</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5">Добавить</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="571.5 580.5 589.5 598.5 607.5">Enter</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5">Изменить</text>
-<text y="536" fill="#ff8700" text-anchor="middle" xml:space="preserve" x="715.5 724.5 733.5">Del</text>
-<text y="536" fill="#ffd7af" text-anchor="middle" xml:space="preserve" x="751.5 760.5 769.5 778.5 787.5 796.5 805.5">Удалить</text>
+</g>
+<g shape-rendering="crispEdges" fill="#626262" fill-opacity="0.5"><rect x="891" y="72" width="9" height="18"/><rect x="891" y="90" width="9" height="18"/><rect x="891" y="108" width="9" height="18"/><rect x="891" y="126" width="9" height="18"/><rect x="891" y="144" width="9" height="18"/><rect x="891" y="162" width="9" height="18"/><rect x="891" y="180" width="9" height="18"/><rect x="891" y="198" width="9" height="18"/><rect x="891" y="216" width="9" height="18"/><rect x="891" y="234" width="9" height="18"/><rect x="891" y="252" width="9" height="18"/><rect x="891" y="270" width="9" height="18"/><rect x="891" y="288" width="9" height="18"/><rect x="891" y="306" width="9" height="18"/><rect x="891" y="324" width="9" height="18"/><rect x="891" y="342" width="9" height="18"/><rect x="891" y="360" width="9" height="18"/><rect x="891" y="378" width="9" height="18"/><rect x="891" y="396" width="9" height="18"/><rect x="891" y="414" width="9" height="18"/><rect x="891" y="432" width="9" height="18"/><rect x="891" y="450" width="9" height="18"/><rect x="891" y="468" width="9" height="18"/><rect x="36" y="504" width="837" height="18"/></g>
+<path d="M265.5 72L265.5 81M265.5 81L265.5 90M364.5 72L364.5 81M364.5 81L364.5 90M445.5 72L445.5 81M445.5 81L445.5 90M544.5 72L544.5 81M544.5 81L544.5 90M589.5 72L589.5 81M589.5 81L589.5 90M688.5 72L688.5 81M688.5 81L688.5 90" stroke="#262626" stroke-width="1.2" fill="none" stroke-linecap="square"/>
+<path d="M9 63L13.5 63M13.5 63L18 63M18 63L22.5 63M22.5 63L27 63M27 63L31.5 63M31.5 63L36 63M36 63L40.5 63M40.5 63L45 63M45 63L49.5 63M49.5 63L54 63M54 63L58.5 63M58.5 63L63 63M63 63L67.5 63M67.5 63L72 63M72 63L76.5 63M76.5 63L81 63M81 63L85.5 63M85.5 63L90 63M90 63L94.5 63M94.5 63L99 63M99 63L103.5 63M103.5 63L108 63M108 63L112.5 63M112.5 63L117 63M117 63L121.5 63M121.5 63L126 63M126 63L130.5 63M130.5 63L135 63M135 63L139.5 63M139.5 63L144 63M144 63L148.5 63M148.5 63L153 63M153 63L157.5 63M157.5 63L162 63M162 63L166.5 63M166.5 63L171 63M171 63L175.5 63M175.5 63L180 63M180 63L184.5 63M184.5 63L189 63M189 63L193.5 63M193.5 63L198 63M198 63L202.5 63M202.5 63L207 63M207 63L211.5 63M211.5 63L216 63M216 63L220.5 63M220.5 63L225 63M225 63L229.5 63M229.5 63L234 63M234 63L238.5 63M238.5 63L243 63M243 63L247.5 63M247.5 63L252 63M252 63L256.5 63M256.5 63L261 63M265.5 54L265.5 63M265.5 63L265.5 72M261 63L265.5 63M265.5 63L270 63M270 63L274.5 63M274.5 63L279 63M279 63L283.5 63M283.5 63L288 63M288 63L292.5 63M292.5 63L297 63M297 63L301.5 63M301.5 63L306 63M306 63L310.5 63M310.5 63L315 63M315 63L319.5 63M319.5 63L324 63M324 63L328.5 63M328.5 63L333 63M333 63L337.5 63M337.5 63L342 63M342 63L346.5 63M346.5 63L351 63M351 63L355.5 63M355.5 63L360 63M364.5 54L364.5 63M364.5 63L364.5 72M360 63L364.5 63M364.5 63L369 63M369 63L373.5 63M373.5 63L378 63M378 63L382.5 63M382.5 63L387 63M387 63L391.5 63M391.5 63L396 63M396 63L400.5 63M400.5 63L405 63M405 63L409.5 63M409.5 63L414 63M414 63L418.5 63M418.5 63L423 63M423 63L427.5 63M427.5 63L432 63M432 63L436.5 63M436.5 63L441 63M445.5 54L445.5 63M445.5 63L445.5 72M441 63L445.5 63M445.5 63L450 63M450 63L454.5 63M454.5 63L459 63M459 63L463.5 63M463.5 63L468 63M468 63L472.5 63M472.5 63L477 63M477 63L481.5 63M481.5 63L486 63M486 63L490.5 63M490.5 63L495 63M495 63L499.5 63M499.5 63L504 63M504 63L508.5 63M508.5 63L513 63M513 63L517.5 63M517.5 63L522 63M522 63L526.5 63M526.5 63L531 63M531 63L535.5 63M535.5 63L540 63M544.5 54L544.5 63M544.5 63L544.5 72M540 63L544.5 63M544.5 63L549 63M549 63L553.5 63M553.5 63L558 63M558 63L562.5 63M562.5 63L567 63M567 63L571.5 63M571.5 63L576 63M576 63L580.5 63M580.5 63L585 63M589.5 54L589.5 63M589.5 63L589.5 72M585 63L589.5 63M589.5 63L594 63M594 63L598.5 63M598.5 63L603 63M603 63L607.5 63M607.5 63L612 63M612 63L616.5 63M616.5 63L621 63M621 63L625.5 63M625.5 63L630 63M630 63L634.5 63M634.5 63L639 63M639 63L643.5 63M643.5 63L648 63M648 63L652.5 63M652.5 63L657 63M657 63L661.5 63M661.5 63L666 63M666 63L670.5 63M670.5 63L675 63M675 63L679.5 63M679.5 63L684 63M688.5 54L688.5 63M688.5 63L688.5 72M684 63L688.5 63M688.5 63L693 63M693 63L697.5 63M697.5 63L702 63M702 63L706.5 63M706.5 63L711 63M711 63L715.5 63M715.5 63L720 63M720 63L724.5 63M724.5 63L729 63M729 63L733.5 63M733.5 63L738 63M738 63L742.5 63M742.5 63L747 63M747 63L751.5 63M751.5 63L756 63M756 63L760.5 63M760.5 63L765 63M765 63L769.5 63M769.5 63L774 63M774 63L778.5 63M778.5 63L783 63M783 63L787.5 63M787.5 63L792 63M792 63L796.5 63M796.5 63L801 63M801 63L805.5 63M805.5 63L810 63M810 63L814.5 63M814.5 63L819 63M819 63L823.5 63M823.5 63L828 63M828 63L832.5 63M832.5 63L837 63M837 63L841.5 63M841.5 63L846 63M846 63L850.5 63M850.5 63L855 63M855 63L859.5 63M859.5 63L864 63M864 63L868.5 63M868.5 63L873 63M873 63L877.5 63M877.5 63L882 63M882 63L886.5 63M886.5 63L891 63M265.5 90L265.5 99M265.5 99L265.5 108M364.5 90L364.5 99M364.5 99L364.5 108M445.5 90L445.5 99M445.5 99L445.5 108M544.5 90L544.5 99M544.5 99L544.5 108M589.5 90L589.5 99M589.5 99L589.5 108M688.5 90L688.5 99M688.5 99L688.5 108M265.5 108L265.5 117M265.5 117L265.5 126M364.5 108L364.5 117M364.5 117L364.5 126M445.5 108L445.5 117M445.5 117L445.5 126M544.5 108L544.5 117M544.5 117L544.5 126M589.5 108L589.5 117M589.5 117L589.5 126M688.5 108L688.5 117M688.5 117L688.5 126M265.5 126L265.5 135M265.5 135L265.5 144M364.5 126L364.5 135M364.5 135L364.5 144M445.5 126L445.5 135M445.5 135L445.5 144M544.5 126L544.5 135M544.5 135L544.5 144M589.5 126L589.5 135M589.5 135L589.5 144M688.5 126L688.5 135M688.5 135L688.5 144M265.5 144L265.5 153M265.5 153L265.5 162M364.5 144L364.5 153M364.5 153L364.5 162M445.5 144L445.5 153M445.5 153L445.5 162M544.5 144L544.5 153M544.5 153L544.5 162M589.5 144L589.5 153M589.5 153L589.5 162M688.5 144L688.5 153M688.5 153L688.5 162M265.5 162L265.5 171M265.5 171L265.5 180M364.5 162L364.5 171M364.5 171L364.5 180M445.5 162L445.5 171M445.5 171L445.5 180M544.5 162L544.5 171M544.5 171L544.5 180M589.5 162L589.5 171M589.5 171L589.5 180M688.5 162L688.5 171M688.5 171L688.5 180M265.5 180L265.5 189M265.5 189L265.5 198M364.5 180L364.5 189M364.5 189L364.5 198M445.5 180L445.5 189M445.5 189L445.5 198M544.5 180L544.5 189M544.5 189L544.5 198M589.5 180L589.5 189M589.5 189L589.5 198M688.5 180L688.5 189M688.5 189L688.5 198M265.5 198L265.5 207M265.5 207L265.5 216M364.5 198L364.5 207M364.5 207L364.5 216M445.5 198L445.5 207M445.5 207L445.5 216M544.5 198L544.5 207M544.5 207L544.5 216M589.5 198L589.5 207M589.5 207L589.5 216M688.5 198L688.5 207M688.5 207L688.5 216M265.5 216L265.5 225M265.5 225L265.5 234M364.5 216L364.5 225M364.5 225L364.5 234M445.5 216L445.5 225M445.5 225L445.5 234M544.5 216L544.5 225M544.5 225L544.5 234M589.5 216L589.5 225M589.5 225L589.5 234M688.5 216L688.5 225M688.5 225L688.5 234M265.5 234L265.5 243M265.5 243L265.5 252M364.5 234L364.5 243M364.5 243L364.5 252M445.5 234L445.5 243M445.5 243L445.5 252M544.5 234L544.5 243M544.5 243L544.5 252M589.5 234L589.5 243M589.5 243L589.5 252M688.5 234L688.5 243M688.5 243L688.5 252M265.5 252L265.5 261M265.5 261L265.5 270M364.5 252L364.5 261M364.5 261L364.5 270M445.5 252L445.5 261M445.5 261L445.5 270M544.5 252L544.5 261M544.5 261L544.5 270M589.5 252L589.5 261M589.5 261L589.5 270M688.5 252L688.5 261M688.5 261L688.5 270M265.5 270L265.5 279M265.5 279L265.5 288M364.5 270L364.5 279M364.5 279L364.5 288M445.5 270L445.5 279M445.5 279L445.5 288M544.5 270L544.5 279M544.5 279L544.5 288M589.5 270L589.5 279M589.5 279L589.5 288M688.5 270L688.5 279M688.5 279L688.5 288M265.5 288L265.5 297M265.5 297L265.5 306M364.5 288L364.5 297M364.5 297L364.5 306M445.5 288L445.5 297M445.5 297L445.5 306M544.5 288L544.5 297M544.5 297L544.5 306M589.5 288L589.5 297M589.5 297L589.5 306M688.5 288L688.5 297M688.5 297L688.5 306M265.5 306L265.5 315M265.5 315L265.5 324M364.5 306L364.5 315M364.5 315L364.5 324M445.5 306L445.5 315M445.5 315L445.5 324M544.5 306L544.5 315M544.5 315L544.5 324M589.5 306L589.5 315M589.5 315L589.5 324M688.5 306L688.5 315M688.5 315L688.5 324M265.5 324L265.5 333M265.5 333L265.5 342M364.5 324L364.5 333M364.5 333L364.5 342M445.5 324L445.5 333M445.5 333L445.5 342M544.5 324L544.5 333M544.5 333L544.5 342M589.5 324L589.5 333M589.5 333L589.5 342M688.5 324L688.5 333M688.5 333L688.5 342M265.5 342L265.5 351M265.5 351L265.5 360M364.5 342L364.5 351M364.5 351L364.5 360M445.5 342L445.5 351M445.5 351L445.5 360M544.5 342L544.5 351M544.5 351L544.5 360M589.5 342L589.5 351M589.5 351L589.5 360M688.5 342L688.5 351M688.5 351L688.5 360M265.5 360L265.5 369M265.5 369L265.5 378M364.5 360L364.5 369M364.5 369L364.5 378M445.5 360L445.5 369M445.5 369L445.5 378M544.5 360L544.5 369M544.5 369L544.5 378M589.5 360L589.5 369M589.5 369L589.5 378M688.5 360L688.5 369M688.5 369L688.5 378M265.5 378L265.5 387M265.5 387L265.5 396M364.5 378L364.5 387M364.5 387L364.5 396M445.5 378L445.5 387M445.5 387L445.5 396M544.5 378L544.5 387M544.5 387L544.5 396M589.5 378L589.5 387M589.5 387L589.5 396M688.5 378L688.5 387M688.5 387L688.5 396M265.5 396L265.5 405M265.5 405L265.5 414M364.5 396L364.5 405M364.5 405L364.5 414M445.5 396L445.5 405M445.5 405L445.5 414M544.5 396L544.5 405M544.5 405L544.5 414M589.5 396L589.5 405M589.5 405L589.5 414M688.5 396L688.5 405M688.5 405L688.5 414M265.5 414L265.5 423M265.5 423L265.5 432M364.5 414L364.5 423M364.5 423L364.5 432M445.5 414L445.5 423M445.5 423L445.5 432M544.5 414L544.5 423M544.5 423L544.5 432M589.5 414L589.5 423M589.5 423L589.5 432M688.5 414L688.5 423M688.5 423L688.5 432M265.5 432L265.5 441M265.5 441L265.5 450M364.5 432L364.5 441M364.5 441L364.5 450M445.5 432L445.5 441M445.5 441L445.5 450M544.5 432L544.5 441M544.5 441L544.5 450M589.5 432L589.5 441M589.5 441L589.5 450M688.5 432L688.5 441M688.5 441L688.5 450M265.5 450L265.5 459M265.5 459L265.5 468M364.5 450L364.5 459M364.5 459L364.5 468M445.5 450L445.5 459M445.5 459L445.5 468M544.5 450L544.5 459M544.5 459L544.5 468M589.5 450L589.5 459M589.5 459L589.5 468M688.5 450L688.5 459M688.5 459L688.5 468M265.5 468L265.5 477M265.5 477L265.5 486M364.5 468L364.5 477M364.5 477L364.5 486M445.5 468L445.5 477M445.5 477L445.5 486M544.5 468L544.5 477M544.5 477L544.5 486M589.5 468L589.5 477M589.5 477L589.5 486M688.5 468L688.5 477M688.5 477L688.5 486M265.5 486L265.5 495M265.5 495L265.5 504M364.5 486L364.5 495M364.5 495L364.5 504M445.5 486L445.5 495M445.5 495L445.5 504M544.5 486L544.5 495M544.5 495L544.5 504M589.5 486L589.5 495M589.5 495L589.5 504M688.5 486L688.5 495M688.5 495L688.5 504" stroke="#767676" stroke-width="1.2" fill="none" stroke-linecap="square"/>
+<path d="M4.5 504L4.5 513M4.5 513L9 513M9 513L13.5 513M13.5 513L18 513M882 513L886.5 513M886.5 513L891 513M895.5 504L895.5 513M891 513L895.5 513" stroke="#afaf00" stroke-width="1.2" fill="none" stroke-linecap="square"/>
+<path d="M2.5 25L2.5 36M6.5 29L6.5 36M2.5 25L9 25M6.5 29L9 29M9 25L15.5 25M9 29L15.5 29M11.5 25L18 25M11.5 29L18 29M45 25L51.5 25M45 29L51.5 29M47.5 25L54 25M47.5 29L54 29M54 25L60.5 25M54 29L60.5 29M56.5 25L63 25M56.5 29L63 29M63 25L69.5 25M63 29L69.5 29M65.5 25L72 25M65.5 29L72 29M72 25L78.5 25M72 29L78.5 29M74.5 25L81 25M74.5 29L81 29M81 25L87.5 25M81 29L87.5 29M83.5 25L90 25M83.5 29L90 29M90 25L96.5 25M90 29L96.5 29M92.5 25L99 25M92.5 29L99 29M99 25L105.5 25M99 29L105.5 29M101.5 25L108 25M101.5 29L108 29M108 25L114.5 25M108 29L114.5 29M110.5 25L117 25M110.5 29L117 29M117 25L123.5 25M117 29L123.5 29M119.5 25L126 25M119.5 29L126 29M126 25L132.5 25M126 29L132.5 29M128.5 25L135 25M128.5 29L135 29M135 25L141.5 25M135 29L141.5 29M137.5 25L144 25M137.5 29L144 29M144 25L150.5 25M144 29L150.5 29M146.5 25L153 25M146.5 29L153 29M153 25L159.5 25M153 29L159.5 29M155.5 25L162 25M155.5 29L162 29M162 25L168.5 25M162 29L168.5 29M164.5 25L171 25M164.5 29L171 29M171 25L177.5 25M171 29L177.5 29M173.5 25L180 25M173.5 29L180 29M180 25L186.5 25M180 29L186.5 29M182.5 25L189 25M182.5 29L189 29M189 25L195.5 25M189 29L195.5 29M191.5 25L198 25M191.5 29L198 29M198 25L204.5 25M198 29L204.5 29M200.5 25L207 25M200.5 29L207 29M207 25L213.5 25M207 29L213.5 29M209.5 25L216 25M209.5 29L216 29M216 25L222.5 25M216 29L222.5 29M218.5 25L225 25M218.5 29L225 29M225 25L231.5 25M225 29L231.5 29M227.5 25L234 25M227.5 29L234 29M234 25L240.5 25M234 29L240.5 29M236.5 25L243 25M236.5 29L243 29M243 25L249.5 25M243 29L249.5 29M245.5 25L252 25M245.5 29L252 29M252 25L258.5 25M252 29L258.5 29M254.5 25L261 25M254.5 29L261 29M261 25L267.5 25M261 29L267.5 29M263.5 25L270 25M263.5 29L270 29M270 25L276.5 25M270 29L276.5 29M272.5 25L279 25M272.5 29L279 29M279 25L285.5 25M279 29L285.5 29M281.5 25L288 25M281.5 29L288 29M288 25L294.5 25M288 29L294.5 29M290.5 25L297 25M290.5 29L297 29M297 25L303.5 25M297 29L303.5 29M299.5 25L306 25M299.5 29L306 29M306 25L312.5 25M306 29L312.5 29M308.5 25L315 25M308.5 29L315 29M315 25L321.5 25M315 29L321.5 29M317.5 25L324 25M317.5 29L324 29M324 25L330.5 25M324 29L330.5 29M326.5 25L333 25M326.5 29L333 29M558 25L564.5 25M558 29L564.5 29M560.5 25L567 25M560.5 29L567 29M567 25L573.5 25M567 29L573.5 29M569.5 25L576 25M569.5 29L576 29M576 25L582.5 25M576 29L582.5 29M578.5 25L585 25M578.5 29L585 29M585 25L591.5 25M585 29L591.5 29M587.5 25L594 25M587.5 29L594 29M594 25L600.5 25M594 29L600.5 29M596.5 25L603 25M596.5 29L603 29M603 25L609.5 25M603 29L609.5 29M605.5 25L612 25M605.5 29L612 29M612 25L618.5 25M612 29L618.5 29M614.5 25L621 25M614.5 29L621 29M621 25L627.5 25M621 29L627.5 29M623.5 25L630 25M623.5 29L630 29M630 25L636.5 25M630 29L636.5 29M632.5 25L639 25M632.5 29L639 29M639 25L645.5 25M639 29L645.5 29M641.5 25L648 25M641.5 29L648 29M648 25L654.5 25M648 29L654.5 29M650.5 25L657 25M650.5 29L657 29M657 25L663.5 25M657 29L663.5 29M659.5 25L666 25M659.5 29L666 29M666 25L672.5 25M666 29L672.5 29M668.5 25L675 25M668.5 29L675 29M675 25L681.5 25M675 29L681.5 29M677.5 25L684 25M677.5 29L684 29M684 25L690.5 25M684 29L690.5 29M686.5 25L693 25M686.5 29L693 29M693 25L699.5 25M693 29L699.5 29M695.5 25L702 25M695.5 29L702 29M702 25L708.5 25M702 29L708.5 29M704.5 25L711 25M704.5 29L711 29M711 25L717.5 25M711 29L717.5 29M713.5 25L720 25M713.5 29L720 29M720 25L726.5 25M720 29L726.5 29M722.5 25L729 25M722.5 29L729 29M729 25L735.5 25M729 29L735.5 29M731.5 25L738 25M731.5 29L738 29M738 25L744.5 25M738 29L744.5 29M740.5 25L747 25M740.5 29L747 29M747 25L753.5 25M747 29L753.5 29M749.5 25L756 25M749.5 29L756 29M756 25L762.5 25M756 29L762.5 29M758.5 25L765 25M758.5 29L765 29M765 25L771.5 25M765 29L771.5 29M767.5 25L774 25M767.5 29L774 29M774 25L780.5 25M774 29L780.5 29M776.5 25L783 25M776.5 29L783 29M783 25L789.5 25M783 29L789.5 29M785.5 25L792 25M785.5 29L792 29M792 25L798.5 25M792 29L798.5 29M794.5 25L801 25M794.5 29L801 29M801 25L807.5 25M801 29L807.5 29M803.5 25L810 25M803.5 29L810 29M810 25L816.5 25M810 29L816.5 29M812.5 25L819 25M812.5 29L819 29M819 25L825.5 25M819 29L825.5 29M821.5 25L828 25M821.5 29L828 29M828 25L834.5 25M828 29L834.5 29M830.5 25L837 25M830.5 29L837 29M846 25L852.5 25M846 29L852.5 29M848.5 25L855 25M848.5 29L855 29M882 25L888.5 25M882 29L888.5 29M884.5 25L891 25M884.5 29L891 29M893.5 29L893.5 36M897.5 25L897.5 36M891 25L897.5 25M891 29L893.5 29M2.5 36L2.5 47M6.5 36L6.5 47M2.5 43L2.5 54M6.5 43L6.5 54M265.5 36L265.5 45M265.5 45L265.5 54M364.5 36L364.5 45M364.5 45L364.5 54M445.5 36L445.5 45M445.5 45L445.5 54M544.5 36L544.5 45M544.5 45L544.5 54M589.5 36L589.5 45M589.5 45L589.5 54M688.5 36L688.5 45M688.5 45L688.5 54M2.5 54L2.5 65M6.5 54L6.5 65M2.5 61L2.5 72M6.5 61L6.5 72M2.5 72L2.5 83M6.5 72L6.5 83M2.5 79L2.5 90M6.5 79L6.5 90M2.5 90L2.5 101M6.5 90L6.5 101M2.5 97L2.5 108M6.5 97L6.5 108M2.5 108L2.5 119M6.5 108L6.5 119M2.5 115L2.5 126M6.5 115L6.5 126M2.5 126L2.5 137M6.5 126L6.5 137M2.5 133L2.5 144M6.5 133L6.5 144M2.5 144L2.5 155M6.5 144L6.5 155M2.5 151L2.5 162M6.5 151L6.5 162M2.5 162L2.5 173M6.5 162L6.5 173M2.5 169L2.5 180M6.5 169L6.5 180M2.5 180L2.5 191M6.5 180L6.5 191M2.5 187L2.5 198M6.5 187L6.5 198M2.5 198L2.5 209M6.5 198L6.5 209M2.5 205L2.5 216M6.5 205L6.5 216M2.5 216L2.5 227M6.5 216L6.5 227M2.5 223L2.5 234M6.5 223L6.5 234M2.5 234L2.5 245M6.5 234L6.5 245M2.5 241L2.5 252M6.5 241L6.5 252M2.5 252L2.5 263M6.5 252L6.5 263M2.5 259L2.5 270M6.5 259L6.5 270M2.5 270L2.5 281M6.5 270L6.5 281M2.5 277L2.5 288M6.5 277L6.5 288M2.5 288L2.5 299M6.5 288L6.5 299M2.5 295L2.5 306M6.5 295L6.5 306M2.5 306L2.5 317M6.5 306L6.5 317M2.5 313L2.5 324M6.5 313L6.5 324M2.5 324L2.5 335M6.5 324L6.5 335M2.5 331L2.5 342M6.5 331L6.5 342M2.5 342L2.5 353M6.5 342L6.5 353M2.5 349L2.5 360M6.5 349L6.5 360M2.5 360L2.5 371M6.5 360L6.5 371M2.5 367L2.5 378M6.5 367L6.5 378M2.5 378L2.5 389M6.5 378L6.5 389M2.5 385L2.5 396M6.5 385L6.5 396M2.5 396L2.5 407M6.5 396L6.5 407M2.5 403L2.5 414M6.5 403L6.5 414M2.5 414L2.5 425M6.5 414L6.5 425M2.5 421L2.5 432M6.5 421L6.5 432M2.5 432L2.5 443M6.5 432L6.5 443M2.5 439L2.5 450M6.5 439L6.5 450M2.5 450L2.5 461M6.5 450L6.5 461M2.5 457L2.5 468M6.5 457L6.5 468M2.5 468L2.5 479M6.5 468L6.5 479M2.5 475L2.5 486M6.5 475L6.5 486M2.5 486L2.5 497M6.5 486L6.5 497M2.5 493L2.5 504M6.5 493L6.5 504" stroke="#ffd7af" stroke-width="1.2" fill="none" stroke-linecap="square"/>
+<text y="13.5" x="22.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">Ф</text>
+<text y="13.5" x="31.5 40.5 49.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">айл</text>
+<text y="13.5" x="76.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">П</text>
+<text y="13.5" x="85.5 94.5 103.5 112.5 121.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">равка</text>
+<text y="13.5" x="148.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">С</text>
+<text y="13.5" x="157.5 166.5 175.5 184.5 193.5 202.5 211.5 220.5 229.5 238.5 265.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">правочникиС</text>
+<text y="13.5" x="274.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">е</text>
+<text y="13.5" x="283.5 292.5 301.5 310.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">рвис</text>
+<text y="13.5" x="337.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">О</text>
+<text y="13.5" x="346.5 355.5 364.5 391.5 400.5 409.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">кноСпр</text>
+<text y="13.5" x="418.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">а</text>
+<text y="13.5" x="427.5 436.5 445.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">вка</text>
+<text y="31.5" x="22.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">[</text>
+<text y="31.5" x="31.5" fill="#afaf00" text-anchor="middle" xml:space="preserve">■</text>
+<text y="31.5" x="40.5 346.5 355.5 364.5 373.5 382.5 391.5 409.5 427.5 436.5 445.5 454.5 463.5 472.5 481.5 490.5 499.5 508.5 526.5 535.5 544.5 841.5 859.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">]Товары—goods.json(6)1[</text>
+<text y="31.5" x="868.5" fill="#afaf00" text-anchor="middle" xml:space="preserve">↑</text>
+<text y="31.5" x="877.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">]</text>
+<text y="49.5" x="85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 391.5 400.5 409.5 418.5 427.5 436.5 508.5 517.5 526.5 535.5 553.5 562.5 571.5 598.5 607.5 616.5 634.5 643.5 652.5 661.5 670.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">НаименованиеАртикулКол-воЦенаЕд.Подзаказ</text>
+<text y="49.5" x="895.5" fill="#949494" text-anchor="middle" xml:space="preserve">▲</text>
+<text y="67.5" x="895.5" fill="#949494" text-anchor="middle" xml:space="preserve">■</text>
+<text y="85.5" x="13.5 22.5 31.5 40.5 49.5 58.5 76.5 85.5 94.5 103.5 112.5 121.5 130.5 139.5 148.5 157.5 166.5 175.5 184.5 274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5 427.5 436.5 508.5 517.5 526.5 535.5 553.5 562.5" fill="#262626" text-anchor="middle" xml:space="preserve">Чайникэлектрический123-4567122490шт</text>
+<text y="103.5" x="13.5 22.5 31.5 40.5 49.5 58.5 67.5 85.5 94.5 103.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Ноутбук15&quot;</text>
+<text y="103.5" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">210-0042</text>
+<text y="103.5" x="436.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">3</text>
+<text y="103.5" x="499.5 508.5 517.5 526.5 535.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">64990</text>
+<text y="103.5" x="553.5 562.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">шт</text>
+<text y="103.5" x="634.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">✓</text>
+<text y="121.5" x="13.5 22.5 31.5 40.5 49.5 58.5 67.5 76.5 94.5 103.5 112.5 130.5 139.5 148.5 157.5 166.5 175.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Средстводляпосуды</text>
+<text y="121.5" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">305-1180</text>
+<text y="121.5" x="427.5 436.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">40</text>
+<text y="121.5" x="517.5 526.5 535.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">189</text>
+<text y="121.5" x="553.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">л</text>
+<text y="139.5" x="13.5 22.5 31.5 40.5 49.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Сахар</text>
+<text y="139.5" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">410-0007</text>
+<text y="139.5" x="418.5 427.5 436.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">120</text>
+<text y="139.5" x="526.5 535.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">95</text>
+<text y="139.5" x="553.5 562.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">кг</text>
+<text y="157.5" x="13.5 22.5 31.5 40.5 49.5 58.5 67.5 85.5 94.5 112.5 121.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Тетрадь48л.</text>
+<text y="157.5" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">502-3301</text>
+<text y="157.5" x="418.5 427.5 436.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">250</text>
+<text y="157.5" x="526.5 535.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">59</text>
+<text y="157.5" x="553.5 562.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">шт</text>
+<text y="175.5" x="13.5 22.5 31.5 40.5 49.5 58.5 67.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Телефон</text>
+<text y="175.5" x="274.5 283.5 292.5 301.5 310.5 319.5 328.5 337.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">211-7788</text>
+<text y="175.5" x="436.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">7</text>
+<text y="175.5" x="499.5 508.5 517.5 526.5 535.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">18990</text>
+<text y="175.5" x="553.5 562.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">шт</text>
+<text y="175.5" x="634.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">✓</text>
+<text y="499.5" x="895.5" fill="#949494" text-anchor="middle" xml:space="preserve">▼</text>
+<text y="517.5" x="22.5 31.5" fill="#949494" text-anchor="middle" xml:space="preserve">◄■</text>
+<text y="517.5" x="877.5" fill="#949494" text-anchor="middle" xml:space="preserve">►</text>
+<text y="535.5" x="13.5 22.5 31.5 40.5 49.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">Alt+X</text>
+<text y="535.5" x="67.5 76.5 85.5 94.5 103.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Выход</text>
+<text y="535.5" x="130.5 139.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">F3</text>
+<text y="535.5" x="157.5 166.5 175.5 184.5 193.5 202.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Товары</text>
+<text y="535.5" x="229.5 238.5 247.5 256.5 265.5 274.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">Ctrl+F</text>
+<text y="535.5" x="292.5 301.5 310.5 319.5 328.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Поиск</text>
+<text y="535.5" x="355.5 364.5 373.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">F10</text>
+<text y="535.5" x="391.5 400.5 409.5 418.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Меню</text>
+<text y="535.5" x="445.5 454.5 463.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">Ins</text>
+<text y="535.5" x="481.5 490.5 499.5 508.5 517.5 526.5 535.5 544.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Добавить</text>
+<text y="535.5" x="571.5 580.5 589.5 598.5 607.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">Enter</text>
+<text y="535.5" x="625.5 634.5 643.5 652.5 661.5 670.5 679.5 688.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Изменить</text>
+<text y="535.5" x="715.5 724.5 733.5" fill="#ff8700" text-anchor="middle" xml:space="preserve">Del</text>
+<text y="535.5" x="751.5 760.5 769.5 778.5 787.5 796.5 805.5" fill="#ffd7af" text-anchor="middle" xml:space="preserve">Удалить</text>
 </svg>

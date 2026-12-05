@@ -24,7 +24,7 @@ fn classify_kinds() {
 #[cfg(feature = "sqlite")]
 mod db {
     use super::super::*;
-    use tvision_sql::SqlValue;
+    use tvision::sql::SqlValue;
 
     fn base() -> Database {
         let db = Database::open("sqlite::memory:").unwrap();
