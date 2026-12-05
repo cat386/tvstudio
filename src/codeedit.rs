@@ -13,6 +13,7 @@ use crate::highlight::Class;
 mod completion;
 mod editor;
 mod gutter;
+mod menu;
 mod view;
 mod window;
 

@@ -1,6 +1,7 @@
 //! Отрисовка и обработка событий редактора кода.
 
 use tvision::color::{attr, attr256, is_bg256, is_fg256, shade_bg, with_back, with_bg256, with_fg256, with_fore};
+use tvision::event::MB_RIGHT;
 use tvision::widgets::editor::TAB_SIZE;
 use tvision::*;
 
@@ -234,6 +235,20 @@ impl View for CodeEditor {
                 Event::MouseDown(_) => self.completion = None,
                 _ => {}
             }
+        }
+        // Контекстное меню: правая кнопка над текстом или Shift+F10.
+        if let Event::MouseDown(m) = ev {
+            if m.buttons & MB_RIGHT != 0 {
+                let m = *m;
+                ev.clear();
+                self.right_click(m, ctx);
+                return;
+            }
+        }
+        if focused && matches!(ev, Event::KeyDown(k) if (k.key, k.mods) == (Key::F(10), Mods::SHIFT)) {
+            ev.clear();
+            self.menu_at_cursor(ctx);
+            return;
         }
         if let Event::KeyDown(k) = ev {
             // Ctrl+Space — дополнение (в терминалах приходит и как Ctrl+@ / NUL).
