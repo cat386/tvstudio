@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::Kind;
 
 const SRC: &str = r#"
 const CM_GO: u16 = 120;
