@@ -9,6 +9,10 @@ impl Ide {
                 self.command_palette(app);
                 true
             }
+            CM_GOTO_OPEN_WINDOW => {
+                self.goto_open_window(app);
+                true
+            }
             CM_SHOW_PALETTE | CM_SHOW_INSPECTOR | CM_SHOW_PROJECT | CM_SHOW_MESSAGES => {
                 self.ensure_tools(app);
                 let id = match c {

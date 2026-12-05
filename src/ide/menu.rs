@@ -145,7 +145,7 @@ pub fn menu_bar() -> Menu {
             Menu::new()
                 .command(cm::COMMAND_PALETTE)
                 .separator()
-                .item_key("~О~ткрытые окна", CM_GOTO_OPEN_WINDOW, kb::alt('w'), "Alt+W")
+                .command(CM_GOTO_OPEN_WINDOW)
                 .separator()
                 .item("Компо~н~енты", CM_SHOW_PALETTE)
                 .command(CM_SHOW_INSPECTOR)
@@ -179,6 +179,7 @@ pub fn status_line() -> Vec<StatusDef> {
             StatusItem::new("", kb::F5, cm::ZOOM),
             StatusItem::new("", kb::F6, cm::NEXT),
             StatusItem::new("", kb::SHIFT_F6, cm::PREV),
+            StatusItem::new("", crate::ui_commands::spec(CM_GOTO_OPEN_WINDOW).key, CM_GOTO_OPEN_WINDOW),
             StatusItem::new("", kb::CTRL_F5, cm::RESIZE),
             StatusItem::new("", kb::F1, cm::HELP),
         ]

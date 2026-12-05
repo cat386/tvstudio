@@ -476,7 +476,7 @@
 - **[`search.rs`](../src/ide/commands_glue/search.rs)** — Поиск текста по файлам проекта.
 - **[`tree.rs`](../src/ide/commands_glue/tree.rs)** — Файлы в дереве проекта: Ins — создать, Ctrl+R — переименовать, Del — удалить. Для `.rs` объявление `mod имя;` в родительском модуле добавляется, переименовывается и убирается само.
 - **[`ui.rs`](../src/ide/commands_glue/ui.rs)** — Окна инструментов, справка, раскладка.
-  Команды: `cm::COMMAND_PALETTE` (Палитра команд), `CM_SHOW_PALETTE` (Компоненты), `CM_SHOW_INSPECTOR` (Инспектор), `CM_SHOW_PROJECT` (Дерево проекта), `CM_SHOW_MESSAGES` (Сообщения), `CM_SHOW_PROBLEMS` (Ошибки и предупреждения), `CM_PROB_GOTO`, `CM_LAYOUT` (Раскладка по умолчанию), `CM_OPTIONS` (Параметры среды), `CM_ABOUT` (О TV Studio), `CM_KEYS` (Клавиши), `cm::HELP` (Содержание).
+  Команды: `cm::COMMAND_PALETTE` (Палитра команд), `CM_GOTO_OPEN_WINDOW` (Открытые окна), `CM_SHOW_PALETTE` (Компоненты), `CM_SHOW_INSPECTOR` (Инспектор), `CM_SHOW_PROJECT` (Дерево проекта), `CM_SHOW_MESSAGES` (Сообщения), `CM_SHOW_PROBLEMS` (Ошибки и предупреждения), `CM_PROB_GOTO`, `CM_LAYOUT` (Раскладка по умолчанию), `CM_OPTIONS` (Параметры среды), `CM_ABOUT` (О TV Studio), `CM_KEYS` (Клавиши), `cm::HELP` (Содержание).
 
 ## `src/ide/git_glue/`
 
@@ -550,9 +550,18 @@ Git в среде: меню Git, панель изменений, клониро
 - **[`imports.rs`](../src/ide/windows_glue/imports.rs)** — Общие `use` для модулей `windows_glue`.
 - **[`layout.rs`](../src/ide/windows_glue/layout.rs)** — Раскладка панелей и поиск окон на рабочем столе.
 - **[`messages.rs`](../src/ide/windows_glue/messages.rs)** — Окно сообщений и переход к месту ошибки.
-- **[`mod.rs`](../src/ide/windows_glue/mod.rs)** — Раскладка панелей, стартовая страница, сообщения и редактор кода.
+- **[`mod.rs`](../src/ide/windows_glue/mod.rs)** — Раскладка панелей, стартовая страница, сообщения, редактор кода и переключатель открытых файлов.
 - **[`start.rs`](../src/ide/windows_glue/start.rs)** — Стартовая панель.
+- **[`switcher.rs`](../src/ide/windows_glue/switcher.rs)** — Переключатель открытых файлов (Окно → Открытые окна, Alt+W): список окон редакторов кода и дизайнеров форм, Enter — перейти к выбранному.
+  - `OpenFile` — Строка списка открытых файлов.
+  - `open_file_rows` — Строки списка с выровненными столбцами: имя, путь, `*`.
 - **[`tools.rs`](../src/ide/windows_glue/tools.rs)** — Дерево проекта, инспектор и сообщения.
+
+## `src/ide/windows_glue/switcher/`
+
+Части модуля [`switcher.rs`](../src/ide/windows_glue/switcher.rs).
+
+- **[`tests.rs`](../src/ide/windows_glue/switcher/tests.rs)** — Тесты модуля `ide/windows_glue/switcher`.
 
 ## `src/importer/`
 

@@ -15,12 +15,17 @@ pub fn choose_indexed(app: &mut Program, title: &str, rows: Vec<String>, selecte
         return None;
     }
     let area = app.desktop().group.vs.extent();
-    let mut dialog = Dialog::centered((area.width() - 2).clamp(32, 100), (rows.len().min(20) as i32 + 5).min((area.height() - 2).max(7)), title);
+    let height = (rows.len().min(20) as i32 + 5).min((area.height() - 2).max(7));
+    let mut dialog = Dialog::centered((area.width() - 2).clamp(32, 100), height, title);
     let scroll = dialog.win.standard_scroll_bar(true);
     let mut list = ListBox::new(Rect::default(), 1, Some(scroll));
     let count = rows.len();
     list.set_items(rows);
     list.focus_item(selected);
+    // Размер списку даст раскладка позже, а `focus_item` без него ставит
+    // выбранную строку наверх: прокручиваем не дальше, чем нужно.
+    let visible = (height - 4).max(1) as usize;
+    list.top_item = selected.min(count - 1).saturating_sub(visible - 1);
     let list = dialog.add(list);
     dialog.add(Relay::new(list, cm::OK));
     let choose = dialog.add(Button::new(Rect::default(), "~В~ыбрать", cm::OK, bf::DEFAULT));

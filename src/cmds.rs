@@ -99,9 +99,6 @@ pub const CM_DIAGNOSTICS: u16 = 207;
 /// Быстрые исправления под курсором (Alt+Enter, Ctrl+.).
 pub const CM_CODE_ACTIONS: u16 = 208;
 
-/// Перейти к открытому окну
-pub const CM_GOTO_OPEN_WINDOW: u16 = 209;
-
 // --- Всегда разрешённые ---
 pub const CM_NEW_PROJECT: u16 = 1100;
 pub const CM_OPEN_PROJECT: u16 = 1101;
@@ -119,6 +116,8 @@ pub const CM_IMPORT: u16 = 1111;
 pub const CM_LSP_RESTART: u16 = 1112;
 /// Окно «Ошибки и предупреждения» (Ctrl+F8).
 pub const CM_SHOW_PROBLEMS: u16 = 1113;
+/// Список открытых файлов: перейти к выбранному окну (Alt+W).
+pub const CM_GOTO_OPEN_WINDOW: u16 = 1114;
 
 // --- Внутренние ---
 /// Сообщения: перейти к месту (Info::Id списка или Info::Int строки).
