@@ -3,7 +3,7 @@ version: 1
 name: tvstudio
 kind: rust
 forms: []
-open_files: [src/main.rs, src/model.rs, src/ui_commands.rs, src/ide/menu.rs]
+open_files: [src/model.rs, src/cmds.rs, src/ui_commands.rs, src/main.rs, src/ide/menu.rs, src/ide/windows_glue/switcher.rs, src/dialogs/pick.rs]
 app:
   title: tvstudio
   russian: true

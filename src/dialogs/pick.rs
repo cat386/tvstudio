@@ -20,6 +20,7 @@ pub fn choose_indexed(app: &mut Program, title: &str, rows: Vec<String>, selecte
     let scroll = dialog.win.standard_scroll_bar(true);
     let mut list = ListBox::new(Rect::default(), 1, Some(scroll));
     let count = rows.len();
+
     list.set_items(rows);
     list.focus_item(selected);
     // Размер списку даст раскладка позже, а `focus_item` без него ставит
@@ -30,7 +31,17 @@ pub fn choose_indexed(app: &mut Program, title: &str, rows: Vec<String>, selecte
     dialog.add(Relay::new(list, cm::OK));
     let choose = dialog.add(Button::new(Rect::default(), "~В~ыбрать", cm::OK, bf::DEFAULT));
     let cancel = dialog.add(Button::new(Rect::default(), "~О~тмена", cm::CANCEL, bf::NORMAL));
-    dialog.set_layout(VBox::new().add(item(list).expand().stretch(1)).add(HBox::new().spacing(1).add(choose).add(cancel)));
+
+    // Линия
+    let line1 = dialog.add(Line::horizontal(Rect::default()).to_frame());
+
+    dialog.set_layout(
+        VBox::new()
+            .add(item(list).expand().stretch(1)) //.spacing(1)
+            .add(item(line1).expand())
+            .add(HBox::new().stretch(1).add(choose).add(cancel)),
+    );
+
     dialog.select(list);
     let (command, dialog) = exec(app, dialog);
     if command != cm::OK {
